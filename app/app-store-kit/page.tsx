@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const V = "?v=13d";   // bump when images are replaced under the same name
+const V = "?v=14a";   // bump when images are replaced under the same name
 const SHOTS = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15"];
 const RAW = ["01-home", "02-doa-tab", "03-doa", "04-sholat", "05-wudhu", "06-huruf", "07-pulau", "08-tenis", "09-hewan", "10-kebun", "11-dream", "12-susun", "13-ramadan", "14-memory", "15-pray", "16-warnai", "17-katabaik"];
 const BANNER_NAMES = ["Home", "Daily du'as", "Hijaiyah letters", "Hijaiyah Island", "Tennis", "Animal Friends (new)", "Ais's Garden (new)", "Prayer", "Wudhu", "Safe for kids", "Ramadan theme (1.1)", "Build the Word (1.1)", "Play time & prayer (1.3)", "Colour Mo (1.3)", "Good Words (1.3)"];
@@ -122,18 +122,22 @@ const FACTS: { label: string; value: string; where: string; note?: string }[] = 
   { label: "Primary language", value: "Indonesian", where: "App Information", note: "Add English (U.S.) as a second localization." },
   { label: "Bundle ID", value: "id.babymo.app", where: "App Information (from Xcode)" },
   { label: "SKU", value: "babymo-ios-001", where: "New App form (any unique code you like)" },
-  { label: "Version", value: "1.3", where: "Version (MARKETING_VERSION in Xcode; build number goes up by one)" },
+  { label: "Version", value: "1.4", where: "Version (MARKETING_VERSION in Xcode; build number goes up by one)" },
   { label: "Primary category", value: "Education", where: "App Information → Category" },
   { label: "Secondary category", value: "Games — subcategories: Family, Educational", where: "App Information → Category" },
   { label: "Support URL", value: "https://babymo.id/support/", where: "Version → Support URL (required)" },
   { label: "Marketing URL", value: "https://babymo.id/app/", where: "Version → Marketing URL" },
   { label: "Privacy Policy URL", value: "https://babymo.id/privacy/", where: "App Privacy → Privacy Policy URL" },
   { label: "Copyright", value: "2026 Ibra Creative", where: "Version → Copyright", note: "Apple adds the © sign." },
-  { label: "Price", value: "Paid — one-time purchase (choose the price tier in App Store Connect)", where: "Pricing and Availability", note: "No subscriptions or in-app purchases. Apple shows the local price in each country, so never write the price in screenshots, the description or posts. Availability: all countries (China mainland off), EU once the DSA trader status is approved." },
+  { label: "Price", value: "Free — from the day Baby Mo goes free (see “Going free” below). Until then it stays paid.", where: "Pricing and Availability", note: "Everything is unlocked with one in-app purchase, “Unlock everything” (below). No subscriptions. Apple shows the local price in each country, so never write a price in screenshots, the description or posts. Availability: all countries (China mainland off), EU once the DSA trader status is approved." },
   { label: "Sign-in required for review", value: "No — the app has no accounts", where: "App Review Information → Sign-In Information (uncheck)" },
 ];
 
-const REVIEW_NOTES = `Baby Mo is a paid Islamic learning app (one-time purchase) for children aged 2–8 with 19 games: daily and Ramadan du'as, prayer and wudhu guides, Arabic letters and 106 Arabic words, a letter-hunt island, a tennis-learning game, caring for farm animals and a little garden. There are no accounts, ads, subscriptions, in-app purchases, chat or social features.
+const REVIEW_NOTES = `Baby Mo is an Islamic learning app for children aged 2–8 with 19 games: daily and Ramadan du'as, prayer and wudhu guides, Arabic letters and 106 Arabic words, a letter-hunt island, a tennis-learning game, caring for farm animals and a little garden. From version 1.4 it is free to download with one non-consumable in-app purchase, “Unlock everything” (id.babymo.app.unlockall). There are no accounts, ads, subscriptions, chat or social features.
+
+• Free version: Meet Baby Mo, Wudhu with Mo, Memory Match, Forehand Beat and 7 daily du'as are open. Every other game shows a padlock. Tapping one shows Baby Mo asking the child to fetch a grown-up — no price and no buy button at that step.
+• To see the purchase: tap any game with a padlock (for example Hijaiyah Island) → “Get a grown-up” → answer the parental gate (a maths question) → the grown-up screen shows what is included, the price from StoreKit, “Unlock everything” and “Restore purchase”. The same card is in the Parents tab (Parents → The full Baby Mo).
+• The purchase uses StoreKit 2 directly (no third-party SDK) and works with Family Sharing. Families who bought Baby Mo when it was a paid app keep everything: the app checks the App Store's AppTransaction on the device. In TestFlight and App Review (sandbox) that check is skipped, so you see the free version.
 
 • No login is needed: open the app and choose a language.
 • Location is optional and only used for prayer times and the Qibla compass in the Prayer tab. If permission is denied, the user can search for a city by hand — the list of 27,000+ places (GeoNames, credited in the app) is bundled, so the search works offline. Prayer times and the Qibla are calculated on the device; no location or other data ever leaves the device.
@@ -146,6 +150,20 @@ const REVIEW_NOTES = `Baby Mo is a paid Islamic learning app (one-time purchase)
 • Parents tab → Play Time & Prayer (new in 1.3): an optional break timer (every 10/20/30 minutes), a daily play limit (60/120 minutes) and a “Time to pray” reminder at each prayer time. Everything is worked out on the device, and every change, or any extra time, asks the parental gate first. To see the reminder, set a city in the Prayer tab.
 
 Privacy policy: https://babymo.id/privacy/ · Support: https://babymo.id/support/`;
+
+const IAP: { label: string; value: string; where: string; note?: string; lim?: number }[] = [
+  { label: "Type", value: "Non-Consumable", where: "Monetization → In-App Purchases → +" },
+  { label: "Reference name", value: "Unlock everything", where: "Only you see this" },
+  { label: "Product ID", value: "id.babymo.app.unlockall", where: "Must match the app exactly", note: "The app looks for this ID (ios/App/App/BabyMoStore.swift). It can never be reused, so type it carefully." },
+  { label: "Family Sharing", value: "Turn On", where: "In-app purchase page", note: "One purchase covers the whole family. Once on, it can't be turned off." },
+  { label: "Price", value: "Pick a price tier in App Store Connect", where: "Price Schedule", note: "Never write the price in the app, screenshots or posts — the app shows Apple's local price on the grown-up screen." },
+  { label: "Availability", value: "All countries where the app is sold", where: "Availability" },
+  { label: "Display name (Indonesian)", value: "Buka Semua Baby Mo", where: "Localizations → Indonesian", lim: 30 },
+  { label: "Description (Indonesian)", value: "Semua game & doa. Sekali bayar, tanpa iklan.", where: "Localizations → Indonesian", lim: 45 },
+  { label: "Display name (English)", value: "Unlock All of Baby Mo", where: "Localizations → English (U.S.)", lim: 30 },
+  { label: "Description (English)", value: "Every game and du'a. Pay once, no ads.", where: "Localizations → English (U.S.)", lim: 45 },
+  { label: "Review notes", value: "Tap any game with a padlock (for example Hijaiyah Island) → “Get a grown-up” → answer the maths question → this screen, with “Unlock everything” and “Restore purchase”. Also in the Parents tab. Non-consumable, Family Sharing on, StoreKit 2 with no third-party SDK.", where: "Review Information → Review Notes" },
+];
 
 const AGE: [string, string][] = [
   ["Cartoon or fantasy violence", "None"], ["Realistic violence", "None"], ["Prolonged graphic or sadistic violence", "None"],
@@ -176,10 +194,13 @@ const CHECK: { t: string; d: string }[] = [
   { t: "Upload screenshots for iPhone (medium display) and iPad 13\"", d: "Both are required because the app runs on iPad too: iPhone 1206 × 2622, iPad 2064 × 2752 (2048 × 2732 as a fallback). Up to 10 per device and language." },
   { t: "Upload Apple Watch screenshots", d: "The watch app ships in the same archive, so App Store Connect adds an Apple Watch tab: 416 × 496 px, up to 10 per language. Use the two banner sets from the Apple Watch section above (ID and EN, order 01 → 08)." },
   { t: "Complete Age Rating and App Privacy", d: "Use the answers below. The rating should come out as 4+." },
+  { t: "Create the In-App Purchase and add it to 1.4", d: "Monetization → In-App Purchases → + → Non-Consumable, using the fields in the “In-App Purchase” section above (product ID id.babymo.app.unlockall). Turn on Family Sharing, pick the price, add both localizations and the review screenshot. Then on the 1.4 version page, under “In-App Purchases and Subscriptions”, select it — a first purchase must go to review together with a new version." },
+  { t: "Test the purchase in TestFlight", d: "TestFlight uses the sandbox, so the app shows the free version even on your phone. Tap a padlocked game → Get a grown-up → answer → Unlock everything, and try Restore purchase in the Parents tab. Sandbox purchases are not charged." },
   { t: "Choose manual release", d: "Version Release → Manually release this version, so you can launch when babymo.id/app is ready (set APP_STORE_URL then)." },
 ];
 
 const NOTES: string[] = [
+  "Going free, in order: (1) pick the day Baby Mo becomes free and tell Claude — it goes into bm-unlock-config.json before that day, so everyone who bought before it keeps everything and play.babymo.id gets the same free version from that day; (2) get 1.4 approved with manual release; (3) on that day set the price to Free in Pricing and Availability, then press Release. Until a day is set, every App Store copy stays fully open, so nobody who paid can lose anything.",
   "\"File dimensions are invalid\" means the image doesn't match the slot. Check the sizes listed under the upload box: the iPhone slot (Dynamic Island, medium display) takes 1206 × 2622, the iPad 13\" slot takes 2064 × 2752 (or the 2048 × 2732 fallback set). The iPhone Duo slot takes 2007 × 2853. Drop iPhone files only on the iPhone tab, Duo files only on the iPhone Duo tab, and iPad files only on the iPad tab.",
   "Kids Category: the iOS build has a parental gate (a grown-up sum) in front of every link that leaves the app and every share button, collects no data and calls no third-party services, so it meets Guideline 1.3. Paste the review notes above when you re-submit.",
   "iPad: the app is portrait-only (iPhone and iPad) with UIRequiresFullScreen, and on iPad every game is scaled to fill the screen. The iPad screenshots were captured that way. If you later want landscape on iPad, remove UIRequiresFullScreen and add the landscape orientations back in Info.plist — and check the layouts first.",
@@ -288,10 +309,11 @@ export default function AppStoreKit() {
           </div>
           <nav className="toc" aria-label="Sections">
             <a href="#screens">Screenshots</a><a href="#watch">Apple Watch</a><a href="#creative">Header &amp; search</a><a href="#listing">Listing text</a><a href="#history">What&apos;s New by version</a><a href="#info">App information</a>
-            <a href="#age">Age rating</a><a href="#privacy">App privacy</a><a href="#review">Review notes</a><a href="#checklist">Checklist</a><a href="#notes">Heads-up</a>
+            <a href="#iap">In-App Purchase</a><a href="#age">Age rating</a><a href="#privacy">App privacy</a><a href="#review">Review notes</a><a href="#checklist">Checklist</a><a href="#notes">Heads-up</a>
           </nav>
 
           <h2 id="screens">Screenshots &amp; banners</h2>
+          <p className="lead"><b>Version 1.4 (free version):</b> keep the 1.3 screenshots below — they show the whole app, which is what “Unlock everything” opens. The description and promotional text now say which games are free and which need the purchase, as Apple asks (Guideline 2.3.2). The purchase screen for App Review is in the <a href="#iap">In-App Purchase</a> section.</p>
           <p className="lead"><b>Version 1.3 — retaken 5 Dec 2026 from the latest app (games build v414):</b> every screenshot and banner was captured again on every device and in both languages, and only the images that changed were replaced (marked ✨, each with a “↩ versi lama” link to the 25 Nov image). What changed since then: the colouring page now has the game&apos;s storybook look and Mo&apos;s real eye colours, Dreamtime&apos;s front page is new, Pray with Mo, Hijaiyah Island, Memory Match and Good Words were refreshed, and the “Time to pray” card no longer covers its pill. Every portrait banner shows the <b>whole phone</b> inside the frame. Banners <b>13 Play time &amp; prayer</b>, <b>14 Colour Mo</b> and <b>15 Good Words</b> and plain screenshots <b>15–17</b> are new in 1.3 (marked 🆕). Apple shows at most <b>10 images per device</b>; for 1.3 we suggest this order: <b>01, 13, 14, 02, 15, 08, 03, 12, 06, 10</b> (the first three show in search results). If a picture still looks old, reload the page.</p>
           <p className="lead"><b>Retaken 19 Nov 2026 from the latest app (games build v296):</b> every image was captured again and only those that changed were replaced — banners 02, 04, 05, 06 and 09 and plain screenshots 01, 03, 05, 06, 07, 08, 09 and 10 (marked ✨, each with a “↩ versi lama” link), plus the landscape Duo banners 02–04. Everything else already matched the app. <b>Version 1.1:</b> new banners <b>11 Ramadan theme</b> and <b>12 Build the Word</b>, new plain screenshots <b>13 Ramadan home</b> and <b>14 Memory Match</b>, and fresh captures of <b>11 Dreamtime</b> and <b>12 Build the Word</b> (marked 🆕 or ✨ below). Apple shows at most <b>10 images per device</b>, so to use the new banners, remove two of 01–10 in App Store Connect (we suggest 04 Hijaiyah Island and 09 Wudhu) and drag 11 and 12 into the first three places if you want them in search results. The landscape Duo set stays at 01–10.</p>
           <p className="lead">App Store Connect needs at least one image (up to 10) for <b>iPhone with Dynamic Island (medium display)</b> — 1206 × 2622 px — and for <b>iPad 13&quot; display</b> — 2064 × 2752 px — because the app also runs on iPad. Apple scales them for the other devices. App Store Connect now also shows an <b>iPhone Duo</b> tab — 2007 × 2853 px; the Duo set below (added 13 Nov 2026) has the same banners and screenshots, laid out for that taller shape, plus a <b>landscape</b> Duo banner set (2853 × 2007) further down: the app runs upright, so those show two real portrait game screens side by side. Each file is a plain JPG, RGB, no transparency. Upload the banners in order 01 → 10; the first three show in search results. <b>Retaken a seventh time 11 Nov 2026</b> with the latest games build (new Game Hub, Ramadan Du&apos;as series on the Duas tab, new du&apos;a pages, Wudhu step pages, Dreamtime start, Pray with Mo scenery, Baby Mo on the banners in the original high-quality render (12 Nov)): images marked ✨ Baru changed (banners 01, 02, 08, 09, 10; plain screenshots 01, 02, 03, 04, 05, 11) and each keeps a “↩ versi lama” link to the version before this retake; everything else matches the current app and is unchanged. Banners, header and search artwork and the promo text no longer make price claims (no “Gratis / Free”), since Apple discourages price information in screenshots and metadata. Refreshed November 2026 with the latest build: 19 games, 14 daily du&apos;as plus 11 Ramadan du&apos;as, Sahabat Hewan Mo and Kebun Kecil Ais.</p>
@@ -425,6 +447,34 @@ export default function AppStoreKit() {
               </div>
             ))}
           </div>
+
+          <h2 id="iap">In-App Purchase · “Unlock everything”</h2>
+          <p className="lead"><b>New in 1.4:</b> Baby Mo becomes free to download. Kenalan Baby Mo, Wudhu Bareng Mo, Memory Match, Forehand Beat and 7 daily du&apos;as stay free; everything else opens with this one purchase. A child who taps a padlocked game sees Mo asking for a grown-up; the price and the buy button only come after the parental gate. Families who bought the paid app keep everything automatically.</p>
+          <div className="kv">
+            {IAP.map((f, i) => (
+              <div className="field" key={f.label} style={{ marginTop: 0 }}>
+                <div className="fhead"><div><b>{f.label}</b> <small>· {f.where}</small></div>
+                  <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                    {f.lim ? <span className={`count${[...f.value].length > f.lim ? " over" : ""}`}>{[...f.value].length} / {f.lim}</span> : null}
+                    <button className="btn copy" type="button" data-copy={`iap-${i}`}>Copy</button></div></div>
+                <div className="val" id={`iap-${i}`}>{f.value}</div>
+                {f.note ? <small style={{ color: "var(--soft)", display: "block", marginTop: 6 }}>{f.note}</small> : null}
+              </div>
+            ))}
+          </div>
+          <section className="group" id="iap-shots">
+            <div className="ghead"><div><h3>Review screenshot</h3><p>Review Information → Screenshot. The grown-up screen with the purchase (1206 × 2622). Upload the English one; the Indonesian one is for your records.</p></div>
+              <button className="btn" data-zip="iap-shots" type="button">⬇ ZIP</button></div>
+            <div className="grid">
+              {(["en", "id"] as const).map((l) => (
+                <div className="tile" key={l}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={asset(`/app-store-kit/iap-review-${l}.png`) + V} alt={`Unlock everything screen (${l === "en" ? "English" : "Indonesian"})`} loading="lazy" width={1206} height={2622} />
+                  <a href={asset(`/app-store-kit/iap-review-${l}.png`) + V} download={`baby-mo-iap-review-${l}.png`} data-file={`baby-mo-iap-review-${l}.png`}>{l === "en" ? "English" : "Indonesia"} · PNG</a>
+                </div>
+              ))}
+            </div>
+          </section>
 
           <h2 id="age">Age rating</h2>
           <p className="lead">App Information → Age Rating. With these answers the rating comes out as <b>4+</b>.</p>
