@@ -135,7 +135,7 @@ const FACTS: { label: string; value: string; where: string; note?: string }[] = 
 
 const REVIEW_NOTES = `Baby Mo is an Islamic learning app for children aged 2–8 with 19 games: daily and Ramadan du'as, prayer and wudhu guides, Arabic letters and 106 Arabic words, a letter-hunt island, a tennis-learning game, caring for farm animals and a little garden. From version 1.4 it is free to download with one non-consumable in-app purchase, “Unlock everything” (id.babymo.app.unlockall). There are no accounts, ads, subscriptions, chat or social features.
 
-• Free version: every game opens. The first levels of each game are free (for example Kak Adam's Tennis drills 1–3, Hijaiyah Letters lessons 1–3, Colour Baby Mo pages 1–5), and all 23 daily du'as can be read and heard one at a time. Later levels show a small padlock. Tapping one shows Baby Mo asking the child to fetch a grown-up — no price and no buy button at that step.
+• Free version: every game opens. The first levels of each game are free (for example Kak Adam's Tennis drills 1–3, Hijaiyah Letters lessons 1–3, Colour Baby Mo pages 1–5), and all 32 daily du'as can be read and heard one at a time. Later levels show a small padlock. Tapping one shows Baby Mo asking the child to fetch a grown-up — no price and no buy button at that step.
 • To see the purchase: open Kak Adam's Tennis and tap drill 4 (padlock) → “Get a grown-up” → answer the parental gate (a maths question) → the grown-up screen shows what is included, the price from StoreKit, “Unlock everything” and “Restore purchase”. The same card is in the Parents tab (Parents → The full Baby Mo).
 • The purchase uses StoreKit 2 directly (no third-party SDK) and works with Family Sharing. Families who bought Baby Mo when it was a paid app keep everything: the app checks the App Store's AppTransaction on the device. In TestFlight and App Review (sandbox) that check is skipped, so you see the free version.
 
@@ -449,7 +449,7 @@ export default function AppStoreKit() {
           </div>
 
           <h2 id="iap">In-App Purchase · “Unlock everything”</h2>
-          <p className="lead"><b>New in 1.4:</b> Baby Mo becomes free to download. Every game opens with its first levels free, and all 23 daily du&apos;as stay free to read and hear; the later levels, all 40 colouring pages and 🎧 Listen to All open with this one purchase. A child who taps a padlocked level sees Mo asking for a grown-up; the price and the buy button only come after the parental gate. Families who bought the paid app keep everything automatically.</p>
+          <p className="lead"><b>New in 1.4:</b> Baby Mo becomes free to download. Every game opens with its first levels free, and all 32 daily du&apos;as stay free to read and hear; the later levels, all 40 colouring pages and 🎧 Listen to All open with this one purchase. A child who taps a padlocked level sees Mo asking for a grown-up; the price and the buy button only come after the parental gate. Families who bought the paid app keep everything automatically.</p>
           <div className="kv">
             {IAP.map((f, i) => (
               <div className="field" key={f.label} style={{ marginTop: 0 }}>
