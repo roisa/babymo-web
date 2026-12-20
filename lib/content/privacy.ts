@@ -7,7 +7,7 @@
  * the App Store privacy answers before shipping.
  */
 
-export const PRIVACY_UPDATED = { id: "13 November 2026", en: "13 November 2026" } as const;
+export const PRIVACY_UPDATED = { id: "20 Desember 2026", en: "20 December 2026" } as const;
 export const PRIVACY_EMAIL = "roisa.mscdr@icloud.com";
 
 export const PRIVACY_HTML = {
@@ -55,6 +55,7 @@ export const PRIVACY_HTML = {
 
 <h2>4. Location</h2>
 <p>Location is optional and is used only to show prayer times and the Qibla direction. The app asks for permission ("While Using the App") before using it, and you can say no and choose a city by hand instead. The location is saved only on your device, and the Qibla direction is calculated on the device. You can turn location off at any time in your device settings (on iPhone: Settings → Privacy &amp; Security → Location Services → Baby Mo).</p>
+<p><strong>Microphone.</strong> On the "Your turn! Say it with Mo" pages of the storybooks, your child can tap a microphone button, say the words and hear their own voice played back. The app asks for microphone permission first, and you can say no (Mo then says the words instead). The recording is kept only in the device's memory while that page is open and is deleted when the page turns or the book closes. It is never saved to storage, never sent anywhere, and never listened to by us or anyone else. You can turn the microphone off at any time (on iPhone: Settings → Privacy &amp; Security → Microphone → Baby Mo).</p>
 
 <h2>5. How children's information is protected</h2>
 <ul>
@@ -62,7 +63,7 @@ export const PRIVACY_HTML = {
   <li><strong>On-device storage:</strong> nicknames, progress and settings are kept on your device, not on our servers.</li>
   <li><strong>No ads, no profiling, no tracking,</strong> and no selling or sharing of data with anyone.</li>
   <li><strong>Encrypted connections:</strong> our websites and the services above use HTTPS.</li>
-  <li><strong>Nothing leaves the device:</strong> location used for prayer times and the Qibla never leaves your device.</li>
+  <li><strong>Nothing leaves the device:</strong> location used for prayer times and the Qibla, and your child's voice on the "Say it with Mo" pages, never leave your device.</li>
   <li><strong>Parental gate:</strong> in the iOS app, links out of the app and sharing require a grown-up to answer a question first.</li>
   <li><strong>Parents in control:</strong> you can clear everything at any time (see section 7).</li>
 </ul>
@@ -134,6 +135,7 @@ Website: <a href="https://babymo.id">babymo.id</a></p>
 
 <h2>4. Lokasi</h2>
 <p>Lokasi bersifat opsional dan hanya dipakai untuk menampilkan jadwal sholat dan arah kiblat. Aplikasi meminta izin ("Saat Menggunakan App") sebelum memakainya, dan Anda boleh menolak lalu memilih kota secara manual. Lokasi hanya disimpan di perangkat Anda, dan arah kiblat dihitung di perangkat. Anda dapat mematikan lokasi kapan saja di pengaturan perangkat (di iPhone: Pengaturan → Privasi &amp; Keamanan → Layanan Lokasi → Baby Mo).</p>
+<p><strong>Mikrofon.</strong> Di halaman "Giliranmu! Ucapkan bersama Mo" pada buku cerita, si kecil dapat mengetuk tombol mikrofon, mengucapkan kalimatnya, lalu mendengar suaranya sendiri diputar kembali. Aplikasi meminta izin mikrofon terlebih dahulu, dan Anda boleh menolak (Mo yang akan mengucapkannya). Rekaman hanya disimpan di memori perangkat selama halaman itu terbuka dan dihapus saat halaman dibalik atau buku ditutup. Rekaman tidak pernah disimpan, tidak pernah dikirim ke mana pun, dan tidak pernah didengar oleh kami atau siapa pun. Anda dapat mematikan mikrofon kapan saja (di iPhone: Pengaturan → Privasi &amp; Keamanan → Mikrofon → Baby Mo).</p>
 
 <h2>5. Cara kami melindungi informasi anak</h2>
 <ul>
@@ -141,7 +143,7 @@ Website: <a href="https://babymo.id">babymo.id</a></p>
   <li><strong>Disimpan di perangkat:</strong> nama panggilan, kemajuan, dan pengaturan tersimpan di perangkat Anda, bukan di server kami.</li>
   <li><strong>Tanpa iklan, tanpa profil, tanpa pelacakan,</strong> dan tanpa menjual atau membagikan data kepada siapa pun.</li>
   <li><strong>Koneksi terenkripsi:</strong> situs kami dan layanan di atas menggunakan HTTPS.</li>
-  <li><strong>Tidak ada yang keluar dari perangkat:</strong> lokasi untuk jadwal sholat dan kiblat tidak pernah meninggalkan perangkat Anda.</li>
+  <li><strong>Tidak ada yang keluar dari perangkat:</strong> lokasi untuk jadwal sholat dan kiblat, serta suara si kecil di halaman "Ucapkan bersama Mo", tidak pernah meninggalkan perangkat Anda.</li>
   <li><strong>Gerbang orang tua:</strong> di aplikasi iOS, tautan ke luar aplikasi dan fitur berbagi memerlukan jawaban pertanyaan dari orang dewasa terlebih dahulu.</li>
   <li><strong>Orang tua memegang kendali:</strong> Anda dapat menghapus semuanya kapan saja (lihat bagian 7).</li>
 </ul>
