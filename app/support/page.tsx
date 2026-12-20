@@ -42,8 +42,8 @@ const GROUPS: Group[] = [
       {
         q: { id: "Berapa harga Baby Mo?", en: "How much does Baby Mo cost?" },
         a: {
-          id: <p>Baby Mo dibeli sekali di App Store; harganya tertera di halaman App Store untuk negara Anda. Setelah itu semua game terbuka: tanpa langganan, tanpa pembelian dalam aplikasi, dan tanpa iklan. Label seperti &ldquo;PRO&rdquo; atau &ldquo;Juara&rdquo; di beberapa game hanyalah tingkat kesulitan, bukan fitur berbayar.</p>,
-          en: <p>Baby Mo is a one-time purchase on the App Store; the price for your country is shown on its App Store page. After that every game is open: no subscription, no in-app purchases and no ads. Labels such as &ldquo;PRO&rdquo; or &ldquo;Champion&rdquo; in some games are just difficulty levels, not paid features.</p>,
+          id: <p>Baby Mo gratis diunduh. Level-level awal setiap game, semua doa harian, dan buku cerita bisa dimainkan tanpa membayar. Semua level dibuka dengan satu pembelian sekali bayar di dalam aplikasi (&ldquo;Buka semua&rdquo;), hanya setelah pertanyaan untuk orang tua; harganya tertera di App Store untuk negara Anda. Berlaku untuk sekeluarga lewat Family Sharing, tanpa langganan dan tanpa iklan. Sudah membeli sebelumnya? Ketuk &ldquo;Pulihkan pembelian&rdquo; di tab Orang Tua jika ada yang masih terkunci. Label seperti &ldquo;PRO&rdquo; atau &ldquo;Juara&rdquo; di beberapa game hanyalah tingkat kesulitan, bukan fitur berbayar.</p>,
+          en: <p>Baby Mo is free to download. The first levels of every game, every daily du&apos;a and the storybooks can be played without paying. All the levels open with one optional purchase inside the app (&ldquo;Unlock everything&rdquo;), only after a question for grown-ups; the price for your country is shown on the App Store. It covers the whole family through Family Sharing, with no subscription and no ads. Bought Baby Mo before? Tap &ldquo;Restore purchase&rdquo; in the Parents tab if anything still shows a lock. Labels such as &ldquo;PRO&rdquo; or &ldquo;Champion&rdquo; in some games are just difficulty levels, not paid features.</p>,
         },
       },
       {
