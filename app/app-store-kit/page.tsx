@@ -169,7 +169,7 @@ const IAP: { label: string; value: string; where: string; note?: string; lim?: n
   { label: "Display name (English)", value: "Unlock All of Baby Mo", where: "Localizations → English (U.S.)", lim: 30 },
   { label: "Description (English)", value: "Every level and extra. Pay once, no ads.", where: "Localizations → English (U.S.)", lim: 45 },
   { label: "Review notes", value: "Parents tab (bottom right) → “Baby Mo free version” → “Unlock everything” → answer the maths question (parental gate) → this screen, with the price, “Unlock everything” and “Restore purchase”. Children also reach it from padlocked extras such as Daily Du'as → 🎧 Listen to All. After buying, the card reads “The full Baby Mo ✓” and every padlock disappears. Non-consumable, Family Sharing on, StoreKit 2 with no third-party SDK.", where: "Review Information → Review Notes", lim: 4000 },
-  { label: "Promotional image", value: "Leave empty", where: "App Store Promotion (optional)", note: "Only needed if you want Apple to feature the purchase on the product page. Not required for review." },
+  { label: "Promotional image", value: "baby-mo-iap-promo-1024.png (below)", where: "In-app purchase page → Image (Optional)", note: "1024 × 1024 PNG, square corners (Apple rounds them), no text so it works in every language. Shown when someone redeems an offer code, and on the product page if you turn on App Store Promotion. Optional: review doesn't need it." },
 ];
 
 const AGE: [string, string][] = [
@@ -485,6 +485,17 @@ export default function AppStoreKit() {
                   <a href={asset(`/app-store-kit/iap-review-${l}.png`) + V} download={`baby-mo-iap-review-${l}.png`} data-file={`baby-mo-iap-review-${l}.png`}>{l === "en" ? "English" : "Indonesia"} · PNG</a>
                 </div>
               ))}
+            </div>
+          </section>
+
+          <section className="group" id="iap-promo">
+            <div className="ghead"><div><h3>Promotional image · 1024 × 1024</h3><p>In-app purchase page → <b>Image (Optional)</b>. Render-1 Baby Mo cheering under an open golden padlock, with the app's worlds around him (stories, du'as, hijaiyah letters, tennis, stars, garden). No text and no price, so one image fits every language. It appears when someone redeems an offer code and, if you turn on App Store Promotion, as a tile on the product page.</p></div></div>
+            <div className="grid">
+              <div className="tile">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset("/app-store-kit/iap-promo-1024.png") + V} alt="Unlock everything promotional image" loading="lazy" width={1024} height={1024} />
+                <a href={asset("/app-store-kit/iap-promo-1024.png") + V} download="baby-mo-iap-promo-1024.png" data-file="baby-mo-iap-promo-1024.png">PNG · 1024 × 1024</a>
+              </div>
             </div>
           </section>
 
