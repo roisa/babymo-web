@@ -142,6 +142,7 @@ IN-APP PURCHASE
 
 PRIVACY AND NETWORK
 • Location is optional, only for prayer times and the Qibla in the Prayer tab. If denied, a parent can pick a city by hand from a bundled offline list (GeoNames, credited in the app). Everything is calculated on the device; no location or other data leaves it.
+• Microphone (optional): on the “Say it together” pages of Mo's storybooks the child can say the words and hear their own voice played back. The few seconds of audio stay in memory on that page only — never saved or sent; if permission is denied, Mo says the words instead.
 • The child's nickname, stars and progress stay on the device. No analytics or third-party SDKs. Every link out of the app and every share option is behind the parental gate.
 • All games work offline. Besides Apple's StoreKit, the app makes two small requests with no user data: the update check on the Version row in the Parents tab (itunes.apple.com/lookup with the bundle ID, at most once a day; opening the App Store is behind the gate), and a tiny public file, play.babymo.id/bm-unlock-config.json, which holds only the date Baby Mo becomes free. Offline both do nothing.
 
@@ -186,6 +187,7 @@ const PRIVACY: [string, string][] = [
   ["Used for", "App Functionality (prayer times and Qibla)"],
   ["Linked to the user's identity?", "No"],
   ["Used for tracking?", "No"],
+  ["Audio (microphone, “Say it together”)", "Not collected — played back on the device and never saved or sent"],
   ["Everything else (contact info, health, identifiers, usage data, diagnostics…)", "Not collected"],
 ];
 
