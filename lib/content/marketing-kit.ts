@@ -17,6 +17,8 @@ export const POSITIONING: Bi = {
 export const MESSAGES: { t: Bi; d: Bi }[] = [
   { t: { id: "Screen time yang menenangkan hati", en: "Screen time you feel good about" },
     d: { id: "Tanpa iklan, tanpa chat, tanpa akun. Progres hanya di perangkat.", en: "No ads, no chat, no accounts. Progress stays on the device." } },
+  { t: { id: "Tidak perlu bisa membaca — Mo yang membimbing", en: "No reading needed — Mo shows the way" },
+    d: { id: "Di setiap game Mo mengucapkan apa yang harus dilakukan, jadi si kecil 2–8 tahun bisa bermain sendiri.", en: "In every game Mo says what to do, so children aged 2–8 can play on their own." } },
   { t: { id: "Belajar Islam sambil bermain", en: "Learning Islam through play" },
     d: { id: "19 game: doa harian, sholat, wudhu, huruf hijaiyah, Susun Huruf, berkebun, merawat hewan, tenis.", en: "19 games: daily du'as, prayer, wudu, Arabic letters, Build the Word, gardening, caring for animals, tennis." } },
   { t: { id: "Suara Arab yang jelas dan pelan", en: "A clear, slow Arabic voice" },
@@ -26,6 +28,42 @@ export const MESSAGES: { t: Bi; d: Bi }[] = [
   { t: { id: "Merayakan Ramadan bersama", en: "Celebrating Ramadan together" },
     d: { id: "Saat Ramadan tampilan app berganti otomatis, plus 11 doa Ramadan.", en: "The app dresses up for Ramadan automatically, plus 11 Ramadan du'as." } },
 ];
+
+/** What makes a parent buy (honest review, 20 Dec 2026). Shown first on the kit page: every post, Reel and ad starts here. */
+export const BUY_FOCUS = {
+  lead: { id: "Orang tua membeli masalah yang terselesaikan, bukan jumlah game. Janji kita: rutinitas Islami si kecil dari doa pagi sampai doa tidur — aman, tanpa iklan, dan Mo yang membimbing.",
+          en: "Parents buy a solved problem, not a number of games. Our promise: a child's daily Islamic routine from the morning du'a to the bedtime du'a — safe, ad-free, with Mo showing the way." } as Bi,
+  show: [
+    { icon: "🛡️", t: { id: "Aman, Ayah Bunda tenang", en: "Safe, so parents relax" },
+      d: { id: "Tanpa iklan, tanpa chat, tanpa akun, tidak ada data anak yang dikirim. Gerbang orang tua sebelum link dan berbagi. Di tab Orang Tua: jeda istirahat, batas waktu main, dan jeda waktu sholat.", en: "No ads, no chat, no accounts, no child data sent anywhere. A parental gate before links and sharing. In the Parents tab: breaks, a daily play limit and a pause at prayer times." },
+      proof: "Film the Parents tab (play-time limit + prayer pause) in at least one Reel a week." },
+    { icon: "🗣️", t: { id: "Tidak perlu bisa membaca", en: "No reading needed" },
+      d: { id: "Di setiap game Mo mengucapkan apa yang harus dilakukan dan membacakan petunjuknya. Doa dibacakan dengan suara Arab yang jelas dan bisa diperlambat.", en: "In every game Mo says what to do and reads the hints aloud. Du'as are read in a clear Arabic voice that can be slowed down." },
+      proof: "Film with sound on: a small child opens a game, hears Mo and plays without help (hands only)." },
+    { icon: "🧒", t: { id: "Cocok untuk umur 2 sampai 8", en: "Right for ages 2 to 8" },
+      d: { id: "Game mulai dari yang mudah dan naik pelan-pelan: Memory Match menyarankan level berikutnya, Dua Journey punya Si Kecil dan Si Besar, Susun Huruf dari Mudah sampai Sulit. Orang tua tidak perlu mengatur apa pun.", en: "Games start easy and step up gently: Memory Match suggests the next level, Dua Journey has Little Ones and Big Kids, Build the Word goes from Easy to Hard. Parents don't need to set anything up." },
+      proof: "Show the same game with a 3-year-old and a 6-year-old (siblings work well)." },
+    { icon: "🌙", t: { id: "Rutinitas tidur yang tidak drama", en: "Bedtime without the battle" },
+      d: { id: "Dreamtime: gosok gigi, ganti piyama, doa tidur, lalu tidur bersama Mo. Ini masalah nomor satu orang tua setiap malam — jadikan pahlawan cerita.", en: "Dreamtime: brush teeth, pyjamas, the sleep du'a, then bed with Mo. It's every parent's hardest moment of the day — make it the hero of the story." },
+      proof: "Our lead Reel: \u201cSusah tidur? Mo bantu rutinitas malam\u201d — problem in the first 2 seconds, Mo solving it by second 5." },
+    { icon: "📅", t: { id: "Kebiasaan setiap hari", en: "A habit every day" },
+      d: { id: "Misi Hari Ini memberi 3 misi kecil dan streak, Mo Ingat mengulang huruf dan doa yang sudah dipelajari, doa pagi menyambut di beranda.", en: "Today's Missions give 3 small missions and a streak, Mo Remembers reviews letters and du'as already learned, and the morning du'a greets the child on the home screen." },
+      proof: "Story set: Monday to Friday, one mission a day, the streak flame growing." },
+    { icon: "📈", t: { id: "Progres yang bisa dilihat orang tua", en: "Progress parents can see" },
+      d: { id: "Ringkasan mingguan di tab Orang Tua: doa yang dibaca, misi yang selesai, game favorit. Inilah bukti bahwa pembelian itu berharga.", en: "A weekly summary in the Parents tab: du'as read, missions done, favourite game. This is the proof that the purchase was worth it." },
+      proof: "Screenshot the weekly summary (with the sample name Aisyah) for carousels and WhatsApp." },
+  ] as { icon: string; t: Bi; d: Bi; proof: string }[],
+  watch: [
+    "Lead with the routine (morning to bedtime) and safety. Never lead with “19 games” — a long game list reads like a toy box, not a solution.",
+    "Tennis, gardening, animals and Forehand Beat are “break-time” extras: show them as rewards, never as the headline.",
+    "Apple Watch and CarPlay are bonus lines for parents (their own dzikir, the travel du'a). Don't make them the headline of a kids ad.",
+    "Show a child playing without help, sound on. A silent screen recording doesn't show what makes Baby Mo different.",
+    "Don't promise child profiles or age settings yet: they are still being built. Say “games start easy and grow with your child”.",
+    "Before filming the new spoken start screens, run the voice clips (tools/voice/cloudshell.sh lines) so Mo sounds the same everywhere.",
+    "The App Store page talks to parents: screenshot captions are outcomes (“Hafal doa harian tanpa dipaksa”, “Tanpa iklan, aman untuk anak”), not feature names.",
+    "Ask for a rating only after a good moment (after Dreamtime or a 3/3 mission day), never with a reward — Apple's rules.",
+  ],
+};
 
 export const TONE: Bi = {
   id: "Hangat, sederhana, seperti teman sesama orang tua. Kalimat pendek. Sapa dengan 'Ayah Bunda'. Pakai emoji secukupnya (🌙🤲✨). Hindari klaim berlebihan dan nada menggurui.",
