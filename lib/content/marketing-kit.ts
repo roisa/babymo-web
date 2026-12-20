@@ -21,6 +21,8 @@ export const MESSAGES: { t: Bi; d: Bi }[] = [
     d: { id: "Di setiap game Mo mengucapkan apa yang harus dilakukan, jadi si kecil 2–8 tahun bisa bermain sendiri.", en: "In every game Mo says what to do, so children aged 2–8 can play on their own." } },
   { t: { id: "Belajar Islam sambil bermain", en: "Learning Islam through play" },
     d: { id: "19 game: doa harian, sholat, wudhu, huruf hijaiyah, Susun Huruf, berkebun, merawat hewan, tenis.", en: "19 games: daily du'as, prayer, wudu, Arabic letters, Build the Word, gardening, caring for animals, tennis." } },
+  { t: { id: "Cerita bergambar yang dibacakan", en: "Picture books that read aloud" },
+    d: { id: "165 buku cerita Islami dalam 11 seri, plus Cerita Mo 7 bab dengan suara Mo. Kata menyala satu per satu, jadi yang belum bisa membaca tetap bisa ikut.", en: "165 Islamic picture books in 11 series, plus a 7-chapter Mo's Story in Mo's voice. Each word lights up, so pre-readers can follow along." } },
   { t: { id: "Suara Arab yang jelas dan pelan", en: "A clear, slow Arabic voice" },
     d: { id: "Setiap doa dibacakan suara Mo, bisa diperlambat dan diulang.", en: "Every du'a is read aloud in Mo's voice, can be slowed down and repeated." } },
   { t: { id: "Ikut keseharian keluarga", en: "Part of the family's day" },
@@ -44,8 +46,11 @@ export const BUY_FOCUS = {
       d: { id: "Game mulai dari yang mudah dan naik pelan-pelan: Memory Match menyarankan level berikutnya, Dua Journey punya Si Kecil dan Si Besar, Susun Huruf dari Mudah sampai Sulit. Orang tua tidak perlu mengatur apa pun.", en: "Games start easy and step up gently: Memory Match suggests the next level, Dua Journey has Little Ones and Big Kids, Build the Word goes from Easy to Hard. Parents don't need to set anything up." },
       proof: "Show two siblings: each taps their own name in “Siapa yang main?” and gets their own stars and level." },
     { icon: "🌙", t: { id: "Rutinitas tidur yang tidak drama", en: "Bedtime without the battle" },
-      d: { id: "Dreamtime: gosok gigi, ganti piyama, doa tidur, lalu tidur bersama Mo. Ini masalah nomor satu orang tua setiap malam — jadikan pahlawan cerita.", en: "Dreamtime: brush teeth, pyjamas, the sleep du'a, then bed with Mo. It's every parent's hardest moment of the day — make it the hero of the story." },
+      d: { id: "Dreamtime: gosok gigi, ganti piyama, doa tidur, lalu satu buku cerita tidur bergambar yang baru setiap malam. Ini masalah nomor satu orang tua setiap malam — jadikan pahlawan cerita.", en: "Dreamtime: brush teeth, pyjamas, the sleep du'a, then a new bedtime picture book every night. It's every parent's hardest moment of the day — make it the hero of the story." },
       proof: "Our lead Reel: \u201cSusah tidur? Mo bantu rutinitas malam\u201d — problem in the first 2 seconds, Mo solving it by second 5." },
+    { icon: "📚", t: { id: "Perpustakaan cerita Islami di saku", en: "A library of Islamic stories in your pocket" },
+      d: { id: "Buku Cerita di beranda: 165 buku bergambar dari babymo.id dalam 11 seri (tenis Kak Adam, bersama Abi dan Umi, Tanya Iman, Ramadan…), dibacakan dengan kata yang menyala dan kartu untuk Ayah Bunda di akhir. Cerita Mo: 7 bab dengan suara Mo, nama si kecil di dalam cerita, dan satu game untuk membantu Mo. Pengganti buku cerita yang tidak pernah habis — dan bisa dibawa ke mana saja.", en: "Storybooks on the home screen: 165 picture books from babymo.id in 11 series (Kak Adam's tennis, with Abi and Umi, Little Questions of Faith, Ramadan…), read aloud with each word lighting up and a parents' card at the end. Mo's Story: 7 chapters in Mo's voice, the child's name in the story and one game to help Mo. A bookshelf that never runs out — and goes everywhere." },
+      proof: "Film the shelf scroll, then one Cerita Mo page with sound on: the words light up as Mo reads and the child's name shows on the page." },
     { icon: "📅", t: { id: "Kebiasaan setiap hari", en: "A habit every day" },
       d: { id: "Misi Hari Ini memberi 3 misi kecil dan streak, Mo Ingat mengulang huruf dan doa yang sudah dipelajari, doa pagi menyambut di beranda.", en: "Today's Missions give 3 small missions and a streak, Mo Remembers reviews letters and du'as already learned, and the morning du'a greets the child on the home screen." },
       proof: "Story set: Monday to Friday, one mission a day, the streak flame growing." },
@@ -61,6 +66,7 @@ export const BUY_FOCUS = {
     "Child profiles ship with 1.4 (up to 4 children, each with their own stars and progress, switch with one tap). Say “setiap anak punya progresnya sendiri” and “games start easy and grow with your child” — never “set the age first”: the age is optional.",
     "Before filming the new spoken start screens, run the voice clips (tools/voice/cloudshell.sh lines) so Mo sounds the same everywhere.",
     "The App Store page talks to parents: screenshot captions are outcomes (“Hafal doa harian tanpa dipaksa”, “Tanpa iklan, aman untuk anak”), not feature names.",
+    "Stories: the 7 Cerita Mo chapters are read in Mo's recorded voice; the 165 shelf books and Dreamtime's nightly book use the device's voice. For a read-aloud Reel, film a Cerita Mo chapter, or film a shelf book with a parent reading along.",
     "Ask for a rating only after a good moment (after Dreamtime or a 3/3 mission day), never with a reward — Apple's rules.",
   ],
 };
@@ -176,6 +182,12 @@ export const REEL_SCRIPTS: { id: string; title: string; who: string; hook: Bi; s
     text: { id: "Dipakai di kelas, bisa offline", en: "Used in class, works offline" },
     cap: { id: "Terima kasih Bu Guru yang sudah mengenalkan wudhu dengan Baby Mo di kelas 💚 Mau dipakai di sekolah? DM kami.", en: "Thank you to the teachers introducing wudu with Baby Mo in class 💚 Want it for your school? Send us a message." },
     tags: { id: "#guruPAUD #TKislam #TPA #BabyMo", en: "#IslamicSchool #MuslimTeacher #BabyMo" } },
+  { id: "r11", title: "“Satu cerita lagi, Bun!”", who: "Bunda urban · bedtime", asset: "screen recording: Buku Cerita shelf → Cerita Mo chapter (sound on) → Dreamtime tonight's story",
+    hook: { id: "“Satu cerita lagi, Bun…” 😅📚", en: "“Just one more story, Mum…” 😅📚" },
+    scenes: ["0–2s: hook text over a child holding the iPad in bed (hands only)", "2–6s: scroll the Buku Cerita shelf: tennis, Abi, Umi, Ramadan rows", "6–10s: a Cerita Mo page with sound on — words light up as Mo reads, the child's name on the page", "10–13s: Dreamtime → tonight's story in the night look → “Selamat tidur”", "13–15s: end card with the App Store button"],
+    text: { id: "165 buku cerita bergambar · dibacakan · bisa offline", en: "165 picture books · read aloud · works offline" },
+    cap: { id: "Rak buku cerita yang tidak pernah habis 📚🌙 Di Baby Mo ada 165 buku cerita Islami bergambar yang dibacakan, plus Cerita Mo 7 bab dengan suara Mo. Cerita apa yang paling disukai si kecil? Cari “Baby Mo” di App Store.", en: "A bookshelf that never runs out 📚🌙 Baby Mo has 165 Islamic picture books that read aloud, plus a 7-chapter Mo's Story in Mo's voice. What's your little one's favourite story? Search “Baby Mo” on the App Store." },
+    tags: { id: "#ceritaanak #dongenganak #ceritaislami #anakmuslim #BabyMo", en: "#KidsStories #IslamicStories #BedtimeStory #MuslimKids #BabyMo" } },
 ];
 
 export const STORY_SETS: { id: string; title: string; frames: Bi[] }[] = [
@@ -204,6 +216,7 @@ export const POST_CAPTIONS: { key: string; cap: Bi }[] = [
   { key: "wudhu", cap: { id: "Belajar wudhu 10 langkah bareng Mo 💧 Lengkap dengan niat dan doa setelah wudhu.", en: "Learn wudu in 10 steps with Mo 💧 With the intention and the du'a after wudu." } },
   { key: "watch", cap: { id: "Baru: Baby Mo di Apple Watch ⌚ Doa, tasbih (putar Digital Crown), jadwal sholat, dan Mimi si kucing.", en: "New: Baby Mo on Apple Watch ⌚ Du'as, tasbih (turn the Digital Crown), prayer times and Mimi the cat." } },
   { key: "parents", cap: { id: "Untuk Ayah & Bunda: Baby Mo tanpa iklan, tanpa chat, tanpa akun. Progres hanya tersimpan di perangkat, dan semua game bisa dimainkan tanpa internet 💚", en: "For parents: Baby Mo has no ads, no chat and no accounts. Progress stays on the device, and every game works offline 💚" } },
+  { key: "cerita", cap: { id: "Baru di Baby Mo: Buku Cerita 📚 165 buku cerita Islami bergambar dalam 11 seri, dibacakan dengan kata yang menyala — dan Cerita Mo, kisah keluarga Mo dalam 7 bab dengan suara Mo sendiri.", en: "New in Baby Mo: Storybooks 📚 165 Islamic picture books in 11 series, read aloud with each word lighting up — and Mo's Story, Mo's family in 7 chapters in Mo's own voice." } },
   { key: "carousel", cap: { id: "5 alasan Ayah Bunda memilih Baby Mo 💚 Geser sampai akhir, lalu simpan untuk nanti. Alasan nomor berapa yang paling penting buat kamu?", en: "5 reasons parents choose Baby Mo 💚 Swipe to the end and save it for later. Which reason matters most to you?" } },
 ];
 
@@ -212,6 +225,8 @@ export const ADS: { label: string; primary: Bi; headline: Bi }[] = [
     headline: { id: "Baby Mo — belajar Islam sambil bermain", en: "Baby Mo — learn Islam through play" } },
   { label: "Du'a voice", primary: { id: "Doa harian dibacakan pelan dengan suara Mo — bisa diulang sampai si kecil hafal. Untuk anak 2–8 tahun.", en: "Daily du'as read slowly in Mo's voice — repeat until your little one knows them. For ages 2–8." },
     headline: { id: "14 doa harian dengan suara Mo", en: "14 daily du'as in Mo's voice" } },
+  { label: "Storybooks", primary: { id: "165 buku cerita Islami bergambar yang dibacakan, plus satu cerita tidur setiap malam. Untuk anak 2–8 tahun, tanpa iklan, bisa offline.", en: "165 Islamic picture books that read aloud, plus a bedtime story every night. For ages 2–8, no ads, works offline." },
+    headline: { id: "Buku cerita Islami yang dibacakan", en: "Islamic stories, read aloud" } },
   { label: "Ramadan (Feb)", primary: { id: "Ramadan pertama si kecil? Baby Mo ikut berhias: lentera, hitungan hari, dan 11 doa Ramadan.", en: "Your little one's first Ramadan? Baby Mo dresses up too: lanterns, a daily countdown and 11 Ramadan du'as." },
     headline: { id: "Ramadan bareng Baby Mo", en: "Ramadan with Baby Mo" } },
 ];
