@@ -16,6 +16,7 @@ import { StoryArt } from "../components/story-art/StoryArt";
 import { getBookPages } from "../lib/cerita/picture-books";
 import { getAllCatatan } from "../lib/content/catatan";
 import { SERIES } from "../lib/cerita/series";
+import { TAP_NAMES } from "../lib/cerita/find-it";
 
 const out = process.argv[2] ?? "../babymo-app/www/rak";
 const only = process.argv[3];
@@ -55,7 +56,7 @@ for (const [series, slug] of order) {
   shelf.push({ slug, series, title: st.title, pose: st.pose, n: bp.pages.length });
 }
 if (!only) {
-  fs.writeFileSync(path.join(out, "shelf.json"), JSON.stringify({ series: SERIES.map((s) => ({ key: s.key, emoji: s.emoji, title: s.title, age: s.age })), books: shelf }));
+  fs.writeFileSync(path.join(out, "shelf.json"), JSON.stringify({ series: SERIES.map((s) => ({ key: s.key, emoji: s.emoji, title: s.title, age: s.age })), books: shelf, tap: TAP_NAMES }));
 }
 fs.writeFileSync(path.join(out, "_images.txt"), [...imgs].sort().map((p) => p + " " + local(p)).join("\n"));
 // the story-art rules from globals.css (top-level blocks that mention sa- / story-art)
