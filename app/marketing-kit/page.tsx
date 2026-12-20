@@ -49,7 +49,7 @@ for (const lang of ["id", "en"] as const) {
     note: "Upload in order 1 → 7 as one carousel post. Carousels get saved and shared: ask “Which reason matters most to you?”.",
     files: Array.from({ length: 7 }, (_, i) => f("carousel", `carousel-${lang}-${i + 1}`, "jpg", `Slide ${i + 1}`)) });
   GROUPS.push({ id: `reels-${lang}`, title: `Reels ready to post · ${L}`, size: "1080 × 1920 · MP4 · 12 s (9 s gameplay + 3 s App Store end card) · silent", cls: "tall",
-    note: "Real gameplay with the App Store end card, for Instagram/Facebook. They are silent: add a soft sound or Mo's voice in the Instagram editor, and keep one no-music version. For TikTok use the three TikTok videos above. Captions and hooks are in “Reel scripts”.",
+    note: "Real gameplay with the App Store end card, for Instagram/Facebook. They are silent: add a soft sound or a voice-over in the Instagram editor, and keep one no-music version. For TikTok use the three TikTok videos above. Captions and hooks are in “Reel scripts”.",
     files: REELS.map((r) => f("reels", `reel-${lang}-${r.k}`, "mp4", r.n, true)) });
 }
 GROUPS.push({ id: "banners", title: "Banners & ads · both languages", size: "1200 × 628 · 1080 × 1080 · 1640 × 624 · JPG", cls: "wide",

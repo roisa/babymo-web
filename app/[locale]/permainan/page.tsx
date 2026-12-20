@@ -218,8 +218,8 @@ export default async function GamesIndex({
               </h2>
               <p className="mt-2 max-w-xl text-[15.5px] leading-relaxed text-ink-soft">
                 {l === "id"
-                  ? "Bisa offline, tanpa iklan, tanpa akun — plus doa dengan suara Mo, tasbih, dan jadwal sholat di Apple Watch."
-                  : "Works offline, no ads, no account — plus du'as in Mo's voice, tasbih and prayer times on Apple Watch."}
+                  ? "Bisa offline, tanpa iklan, tanpa akun — plus doa yang dibacakan, tasbih, dan jadwal sholat di Apple Watch."
+                  : "Works offline, no ads, no account — plus du'as read aloud, tasbih and prayer times on Apple Watch."}
               </p>
             </div>
             <div className="flex flex-col items-start gap-3 md:items-center">
