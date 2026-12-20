@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { STORE_FONT_VARS } from "@/lib/content/store-fonts";
 import { asset } from "@/lib/i18n/config";
 import {
-  ADS, APP_ID, APP_URL, BIG_PICTURE, CALENDAR, CORE_MESSAGE, FOUNDATION, FUNNEL, GOALS, IDEAL, LINKS, PHASES, SERIES, TARGETS, THE_GOAL, VISION, CHANNELS, KPIS, MESSAGES, PERSONAS, POSITIONING, POST_CAPTIONS,
+  BUY_FOCUS, ADS, APP_ID, APP_URL, BIG_PICTURE, CALENDAR, CORE_MESSAGE, FOUNDATION, FUNNEL, GOALS, IDEAL, LINKS, PHASES, SERIES, TARGETS, THE_GOAL, VISION, CHANNELS, KPIS, MESSAGES, PERSONAS, POSITIONING, POST_CAPTIONS,
   REEL_SCRIPTS, RULES_DO, RULES_DONT, SEARCH_KEYWORDS, STORY_SETS, TEMPLATES, TIKTOK, TIKTOK_FIXES, TIKTOK_POSTING, TIKTOK_RISKS, TONE, type Bi,
 } from "@/lib/content/marketing-kit";
 
@@ -319,7 +319,7 @@ export default function MarketingKit() {
           </header>
 
           <nav className="toc" aria-label="Sections">
-            <a href="#big">Big picture</a><a href="#message">Message</a><a href="#who">Audience</a><a href="#plan">90-day plan</a><a href="#targets">Targets</a>
+            <a href="#big">Big picture</a><a href="#buy">Why parents buy</a><a href="#message">Message</a><a href="#who">Audience</a><a href="#plan">90-day plan</a><a href="#targets">Targets</a>
             <a href="#foundation">Foundation</a><a href="#content">Content engine</a><a href="#tiktok">TikTok</a><a href="#designs">Designs &amp; Reels</a><a href="#captions">Captions</a>
             <a href="#buyers">Get buyers</a><a href="#calendar">Calendar</a><a href="#rules">Rules</a><a href="#measure">Measure</a><a href="#vision">Vision</a><a href="#links">Links</a>
           </nav>
@@ -336,6 +336,28 @@ export default function MarketingKit() {
                   <span className="how">→ {s.how.en}</span>
                 </div>
               ))}
+            </div>
+          </section>
+
+          <section className="sec" id="buy">
+            <Sh c="#E8590C" icon="🎯" t="Why Parents Buy" small="pay attention to this first" />
+            <p className="lead" style={{ fontSize: 17 }}>{BUY_FOCUS.lead.en}</p>
+            <p className="muted" lang="id">{BUY_FOCUS.lead.id}</p>
+            <div className="cards three">
+              {BUY_FOCUS.show.map((x) => (
+                <div className="card" key={x.t.en}>
+                  <p className="k"><span aria-hidden="true">{x.icon}</span> Always show</p>
+                  <h3 style={{ marginTop: 4 }}>{x.t.id}</h3>
+                  <p className="muted">{x.t.en}</p>
+                  <p lang="id">{x.d.id}</p>
+                  <p className="muted">{x.d.en}</p>
+                  <p><b>Proof to film:</b> {x.proof}</p>
+                </div>
+              ))}
+            </div>
+            <div className="card tint" style={{ ["--c" as string]: "#E8590C", marginTop: 16 }}>
+              <p className="k">Watch out</p>
+              <ul>{BUY_FOCUS.watch.map((w) => <li key={w}>{w}</li>)}</ul>
             </div>
           </section>
 
