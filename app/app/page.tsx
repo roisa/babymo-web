@@ -120,6 +120,10 @@ const STORIES: { k: string; tint: string; tag: Bi; title: Bi; body: Bi }[] = [
     title: { id: "Satu bab sehari, dibacakan Mo.", en: "A chapter a day, read by Mo." },
     body: { id: "Kisah keluarga Mo dalam 7 buku bergambar dengan suara Mo sendiri. Si kecil memilih apa yang Mo lakukan, mengucapkan “Giliranmu!” bersama Mo, lalu memainkan satu game untuk membantu Mo — dan mendapat stiker di akhir bab. Nama si kecil muncul di dalam cerita.",
             en: "Mo's family story in 7 picture books, in Mo's own voice. Your child chooses what Mo does, says the “Your turn!” line with Mo, then plays one game to help him — and earns a sticker at the end. Your child's name appears in the story." } },
+  { k: "18-suara", tint: "linear-gradient(160deg,#FFE0EC,#FFE9C7)", tag: { id: "Baru · Rekam suaramu", en: "New · Record your voice" },
+    title: { id: "Ucapkan bersama Mo — lalu dengar suaramu.", en: "Say it with Mo — then hear yourself." },
+    body: { id: "Di halaman “Giliranmu!”, Mo mengucapkan kalimatnya dulu, lalu si kecil bicara ke mikrofon sambil melihat gelombang suaranya bergerak. Suaranya langsung diputar kembali — selalu bikin tertawa. Rekaman hanya ada di halaman itu: tidak disimpan dan tidak dikirim ke mana pun.",
+            en: "On the “Your turn!” pages, Mo says the words first, then your child speaks into the microphone and watches their sound wave dance. Their voice plays straight back — always a giggle. The recording lives only on that page: it is never saved or sent anywhere." } },
   { k: "17-malam", tint: "linear-gradient(160deg,#2E2A78,#5B4FC9)", tag: { id: "Cerita malam ini", en: "Tonight's story" },
     title: { id: "“Satu cerita lagi…” — boleh.", en: "“One more story…” — yes." },
     body: { id: "Di Dreamtime, setelah gosok gigi dan doa tidur, ada satu buku cerita tidur yang tenang setiap malam — dengan tampilan malam yang lembut di mata.",
@@ -157,6 +161,9 @@ const FAQ: { q: Bi; a: Bi }[] = [
     a: { id: <>Bisa. Mainkan versi web di <a href="https://play.babymo.id/">play.babymo.id</a> langsung di browser.</>, en: <>Yes. Play the web version at <a href="https://play.babymo.id/">play.babymo.id</a> right in your browser.</> } },
   { q: { id: "Apakah ceritanya dibacakan?", en: "Are the stories read aloud?" },
     a: { id: "Ya. Ke-7 bab Cerita Mo dibacakan dengan suara Mo, dan ke-165 buku di rak dibacakan dengan suara perangkat — kata menyala satu per satu, jadi si kecil bisa mengikuti. Bisa juga dibaca bersama tanpa suara, dan ukuran hurufnya bisa diperbesar.", en: "Yes. The 7 chapters of Mo's Story are read in Mo's voice, and the 165 books on the shelf are read in the device's voice — each word lights up so your child can follow along. You can also read together with the sound off, and make the text bigger." } },
+  { q: { id: "Apakah suara anak saya direkam?", en: "Is my child's voice recorded?" },
+    a: { id: "Hanya sesaat, dan hanya jika si kecil mengetuk tombol mikrofon di halaman “Giliranmu!”. iPhone atau iPad akan meminta izin mikrofon dulu. Suaranya diputar kembali saat itu juga, lalu hilang begitu halaman dibalik atau buku ditutup — tidak disimpan di perangkat dan tidak dikirim ke mana pun. Jika izin ditolak, Mo tetap mengucapkannya dan bersorak.",
+         en: "Only for a moment, and only when your child taps the microphone button on a “Your turn!” page. The iPhone or iPad asks for microphone permission first. The voice plays back right away, then it's gone as soon as the page turns or the book closes — it is never saved on the device or sent anywhere. If permission is declined, Mo still says the words and cheers." } },
   { q: { id: "Data apa yang disimpan?", en: "What data is stored?" },
     a: { id: "Hanya nama panggilan (jika diisi), bintang, progres, dan pengaturan — semuanya di perangkat Anda, tidak pernah dikirim ke kami.", en: "Only the nickname (if you add one), stars, progress and settings — all on your device, never sent to us." } },
   { q: { id: "Butuh internet?", en: "Does it need the internet?" },
@@ -275,7 +282,8 @@ html[data-lang="id"] .seg [data-set-lang="id"],html[data-lang="en"] .seg [data-s
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(18px,calc((100vw - 1160px)/2 + 18px)) 30px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
 .newgrid{display:grid;gap:16px;margin-top:22px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:820px){.newgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:820px){.newgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.newgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){.newgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .newc{position:relative;border-radius:34px;overflow:hidden;padding:24px 24px 0;display:flex;flex-direction:column;color:#152230;min-width:0}
 .newc .tag{font-size:13px;font-weight:800;letter-spacing:.02em;color:#5B4FC9}
 .newc h3{font-size:24px;margin:6px 0 6px;line-height:1.1}.newc p{margin:0 0 18px;color:#3E4A5C;font-size:15.5px;line-height:1.5}
@@ -536,7 +544,7 @@ export default function AppMarketingPage() {
               <div className="eyebrow"><B t={{ id: "Baru · Buku Cerita", en: "New · Storybooks" }} /></div>
               <h2><B t={{ id: "Perpustakaan cerita Islami di saku.", en: "A library of Islamic stories in your pocket." }} /></h2>
               <p className="lede"><B t={{ id: "Cerita bergambar yang dibacakan — jadi si kecil yang belum bisa membaca tetap bisa menikmatinya sendiri, dan Ayah Bunda bisa membaca bersama.", en: "Picture books that read themselves aloud — so children who can't read yet can enjoy them on their own, and parents can read along." }} /></p>
-              <div className="newgrid">
+              <div className="newgrid four">
                 {STORIES.map((n) => (
                   <article className={`newc full${n.k === "17-malam" ? " night" : ""}`} key={n.k} style={{ background: n.tint }}>
                     <div className="tag"><B t={n.tag} /></div>
