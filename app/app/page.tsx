@@ -19,12 +19,12 @@ import { APP_STORE_URL, LANG_SCRIPT, SUPPORT_EMAIL } from "@/lib/content/store-p
 export const metadata: Metadata = {
   title: "Baby Mo — Aplikasi Belajar Islam untuk Anak · Islamic learning app for kids",
   description:
-    "Baby Mo for iPhone, iPad and Apple Watch: 19 Islamic games and activities, 25 du'as with real Arabic audio, wudhu and prayer guides, the 28 hijaiyah letters, kindness to animals, a bedtime routine and a Ramadan series — for children aged 2–8. One purchase, no ads, no account, works offline.",
+    "Baby Mo for iPhone, iPad and Apple Watch: 19 Islamic games and activities, 165 read-aloud picture books, 25 du'as with real Arabic audio, wudhu and prayer guides, the 28 hijaiyah letters, kindness to animals, a bedtime routine and a Ramadan series — for children aged 2–8. One purchase, no ads, no account, works offline.",
   alternates: { canonical: "https://babymo.id/app/" },
   robots: { index: true, follow: true },
   openGraph: {
     title: "Baby Mo — Belajar Islam sambil bermain",
-    description: "19 game & aktivitas islami, 25 doa dengan suara Arab, wudhu & sholat, huruf hijaiyah, Ramadan, dan Apple Watch. Sekali beli, tanpa iklan, tanpa akun.",
+    description: "19 game & aktivitas islami, 165 buku cerita bergambar, 25 doa dengan suara Arab, wudhu & sholat, huruf hijaiyah, Ramadan, dan Apple Watch. Sekali beli, tanpa iklan, tanpa akun.",
     url: "https://babymo.id/app/",
     images: [{ url: "https://babymo.id/app-store/v5/id-01-home.webp" }],
   },
@@ -69,6 +69,7 @@ const Mo = ({ f, cls }: { f: string; cls?: string }) => (
 const STATS: { n: string; c: string; t: Bi }[] = [
   { n: "19", c: "#FF9F1C", t: { id: "game & aktivitas islami", en: "Islamic games & activities" } },
   { n: "25", c: "#1FA35A", t: { id: "doa dengan suara Arab asli", en: "du'as with real Arabic audio" } },
+  { n: "165", c: "#E8590C", t: { id: "buku cerita bergambar", en: "picture books" } },
   { n: "28", c: "#2D8CFF", t: { id: "huruf hijaiyah", en: "hijaiyah letters" } },
   { n: "2", c: "#8B6CF6", t: { id: "bahasa: Indonesia & Inggris", en: "languages: Indonesian & English" } },
   { n: "0", c: "#FF5C7A", t: { id: "iklan, akun & pelacak", en: "ads, accounts & trackers" } },
@@ -106,7 +107,23 @@ const DAY: { when: Bi; tint: string; k: string; title: Bi; body: Bi }[] = [
     body: { id: "Tanam, siram, panen, lalu berbagi dengan tetangga.", en: "Plant, water, harvest, then share with the neighbours." } },
   { when: { id: "Malam", en: "Night" }, tint: "linear-gradient(160deg,#2E2A78,#5B4FC9)", k: "11-dream",
     title: { id: "Waktunya tidur", en: "Time for bed" },
-    body: { id: "4 langkah malam: gosok gigi, ganti baju, baca doa, lalu tidur.", en: "4 bedtime steps: brush teeth, change clothes, read the du'a, then sleep." } },
+    body: { id: "4 langkah malam: gosok gigi, ganti baju, baca doa, lalu tidur — dan satu buku cerita bergambar setiap malam.", en: "4 bedtime steps: brush teeth, change clothes, read the du'a, then sleep — and a new picture book every night." } },
+];
+
+/* Buku Cerita (1.4): the bookshelf, Cerita Mo as picture books, and tonight's story in Dreamtime. */
+const STORIES: { k: string; tint: string; tag: Bi; title: Bi; body: Bi }[] = [
+  { k: "15-rak", tint: "linear-gradient(160deg,#FFE7C7,#FFD9B8)", tag: { id: "Rak Buku Cerita", en: "The bookshelf" },
+    title: { id: "165 buku cerita bergambar.", en: "165 picture books." },
+    body: { id: "Satu ketuk di beranda membuka rak berisi 11 seri: perjalanan tenis Kak Adam, Ruang Main, bersama Abi dan Umi, Tanya Iman, Ramadan, dan banyak lagi. Setiap buku dibacakan halaman demi halaman dengan kata yang menyala, ada bintang tersembunyi di setiap halaman, dan kartu untuk Ayah & Bunda di akhir.",
+            en: "One tap on the home screen opens a shelf of 11 series: Kak Adam's tennis journey, Playroom Adventures, with Abi and Umi, Little Questions of Faith, Ramadan and more. Every book is read aloud page by page with each word lighting up, a hidden star on every page and a card for parents at the end." } },
+  { k: "16-bab", tint: "linear-gradient(160deg,#FFF1C2,#FFD9C9)", tag: { id: "Cerita Mo · 7 bab", en: "Mo's Story · 7 chapters" },
+    title: { id: "Satu bab sehari, dibacakan Mo.", en: "A chapter a day, read by Mo." },
+    body: { id: "Kisah keluarga Mo dalam 7 buku bergambar dengan suara Mo sendiri. Si kecil memilih apa yang Mo lakukan, mengucapkan “Giliranmu!” bersama Mo, lalu memainkan satu game untuk membantu Mo — dan mendapat stiker di akhir bab. Nama si kecil muncul di dalam cerita.",
+            en: "Mo's family story in 7 picture books, in Mo's own voice. Your child chooses what Mo does, says the “Your turn!” line with Mo, then plays one game to help him — and earns a sticker at the end. Your child's name appears in the story." } },
+  { k: "17-malam", tint: "linear-gradient(160deg,#2E2A78,#5B4FC9)", tag: { id: "Cerita malam ini", en: "Tonight's story" },
+    title: { id: "“Satu cerita lagi…” — boleh.", en: "“One more story…” — yes." },
+    body: { id: "Di Dreamtime, setelah gosok gigi dan doa tidur, ada satu buku cerita tidur yang tenang setiap malam — dengan tampilan malam yang lembut di mata.",
+            en: "In Dreamtime, after brushing teeth and the sleep du'a, there's one calm bedtime book every night — with a soft night look that's easy on the eyes." } },
 ];
 
 const LITTLE: { ic: string; t: Bi; d: Bi }[] = [
@@ -138,6 +155,8 @@ const FAQ: { q: Bi; a: Bi }[] = [
     a: { id: "Baby Mo dibeli sekali di App Store; harganya tertera di halaman App Store untuk negara Anda. Setelah itu semua game terbuka — tanpa langganan, tanpa pembelian dalam aplikasi, dan tanpa iklan.", en: "Baby Mo is a one-time purchase on the App Store; the price for your country is shown on its App Store page. After that every game is open — no subscription, no in-app purchases and no ads." } },
   { q: { id: "Bisa dicoba dulu?", en: "Can we try it first?" },
     a: { id: <>Bisa. Mainkan versi web di <a href="https://play.babymo.id/">play.babymo.id</a> langsung di browser.</>, en: <>Yes. Play the web version at <a href="https://play.babymo.id/">play.babymo.id</a> right in your browser.</> } },
+  { q: { id: "Apakah ceritanya dibacakan?", en: "Are the stories read aloud?" },
+    a: { id: "Ya. Ke-7 bab Cerita Mo dibacakan dengan suara Mo, dan ke-165 buku di rak dibacakan dengan suara perangkat — kata menyala satu per satu, jadi si kecil bisa mengikuti. Bisa juga dibaca bersama tanpa suara, dan ukuran hurufnya bisa diperbesar.", en: "Yes. The 7 chapters of Mo's Story are read in Mo's voice, and the 165 books on the shelf are read in the device's voice — each word lights up so your child can follow along. You can also read together with the sound off, and make the text bigger." } },
   { q: { id: "Data apa yang disimpan?", en: "What data is stored?" },
     a: { id: "Hanya nama panggilan (jika diisi), bintang, progres, dan pengaturan — semuanya di perangkat Anda, tidak pernah dikirim ke kami.", en: "Only the nickname (if you add one), stars, progress and settings — all on your device, never sent to us." } },
   { q: { id: "Butuh internet?", en: "Does it need the internet?" },
@@ -261,7 +280,9 @@ html[data-lang="id"] .seg [data-set-lang="id"],html[data-lang="en"] .seg [data-s
 .newc .tag{font-size:13px;font-weight:800;letter-spacing:.02em;color:#5B4FC9}
 .newc h3{font-size:24px;margin:6px 0 6px;line-height:1.1}.newc p{margin:0 0 18px;color:#3E4A5C;font-size:15.5px;line-height:1.5}
 .newc .ph{margin-top:auto;padding:0 18px}.newc .ph .phone{border-radius:40px 40px 0 0;padding:9px 9px 0}
-.newc .ph .phone .scr{border-radius:32px 32px 0 0;aspect-ratio:540/760}.newc .ph .phone .isl{top:18px;height:18px}
+.newc .ph .phone .scr{border-radius:32px 32px 0 0;aspect-ratio:540/760}
+.newc.full .ph{padding:0 24px 24px}.newc.full .ph .phone{border-radius:40px;padding:9px}.newc.full .ph .phone .scr{border-radius:32px;aspect-ratio:540/1174}
+.newc.night,.newc.night h3{color:#fff}.newc.night p{color:#E6E3FF}.newc.night .tag{color:#FFD27A}.newc .ph .phone .isl{top:18px;height:18px}
 .today{flex:0 0 min(300px,78vw);scroll-snap-align:center;border-radius:34px;overflow:hidden;position:relative;display:flex;flex-direction:column;
   box-shadow:var(--sh);border:1px solid var(--edge);min-height:520px}
 .today .tx{padding:20px 20px 0;color:#151A33}
@@ -507,6 +528,25 @@ export default function AppMarketingPage() {
               ))}
             </div>
             <div className="hint"><B t={{ id: "← geser →", en: "← swipe →" }} /></div>
+          </section>
+
+          {/* ── stories (1.4) ── */}
+          <section id="cerita" style={{ paddingTop: 30, paddingBottom: 30 }}>
+            <div className="wrap">
+              <div className="eyebrow"><B t={{ id: "Baru · Buku Cerita", en: "New · Storybooks" }} /></div>
+              <h2><B t={{ id: "Perpustakaan cerita Islami di saku.", en: "A library of Islamic stories in your pocket." }} /></h2>
+              <p className="lede"><B t={{ id: "Cerita bergambar yang dibacakan — jadi si kecil yang belum bisa membaca tetap bisa menikmatinya sendiri, dan Ayah Bunda bisa membaca bersama.", en: "Picture books that read themselves aloud — so children who can't read yet can enjoy them on their own, and parents can read along." }} /></p>
+              <div className="newgrid">
+                {STORIES.map((n) => (
+                  <article className={`newc full${n.k === "17-malam" ? " night" : ""}`} key={n.k} style={{ background: n.tint }}>
+                    <div className="tag"><B t={n.tag} /></div>
+                    <h3><B t={n.title} /></h3>
+                    <p><B t={n.body} /></p>
+                    <div className="ph"><Phone k={n.k} /></div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </section>
 
           {/* ── new in 1.1 ── */}

@@ -562,7 +562,7 @@ export default function MarketingKit() {
             <div className="cards">
               {POST_CAPTIONS.map((c) => (
                 <div className="card" key={c.key}>
-                  <h3>{c.key === "carousel" ? "Carousel “5 alasan”" : DESIGN_NAMES[c.key as (typeof DESIGNS)[number]]}</h3>
+                  <h3>{c.key === "carousel" ? "Carousel “5 alasan”" : c.key === "cerita" ? "Buku Cerita (use the /app storybook screenshots)" : DESIGN_NAMES[c.key as (typeof DESIGNS)[number]]}</h3>
                   <Both id={`pc-${c.key}`} t={c.cap} />
                 </div>
               ))}
