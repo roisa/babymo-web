@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const V = "?v=14b";   // bump when images are replaced under the same name
+const V = "?v=14c";   // bump when images are replaced under the same name
 const SHOTS = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15"];
 const RAW = ["01-home", "02-doa-tab", "03-doa", "04-sholat", "05-wudhu", "06-huruf", "07-pulau", "08-tenis", "09-hewan", "10-kebun", "11-dream", "12-susun", "13-ramadan", "14-memory", "15-pray", "16-warnai", "17-katabaik"];
 const BANNER_NAMES = ["Home", "Daily du'as", "Hijaiyah letters", "Hijaiyah Island", "Tennis", "Animal Friends (new)", "Ais's Garden (new)", "Prayer", "Wudhu", "Safe for kids", "Ramadan theme (1.1)", "Build the Word (1.1)", "Play time & prayer (1.3)", "Colour Mo (1.3)", "Good Words (1.3)"];
@@ -133,37 +133,42 @@ const FACTS: { label: string; value: string; where: string; note?: string }[] = 
   { label: "Sign-in required for review", value: "No — the app has no accounts", where: "App Review Information → Sign-In Information (uncheck)" },
 ];
 
-const REVIEW_NOTES = `Baby Mo is an Islamic learning app for children aged 2–8 with 19 games: daily and Ramadan du'as, prayer and wudhu guides, Arabic letters and 106 Arabic words, a letter-hunt island, a tennis-learning game, caring for farm animals and a little garden. From version 1.4 it is free to download with one non-consumable in-app purchase, “Unlock everything” (id.babymo.app.unlockall). There are no accounts, ads, subscriptions, chat or social features.
+const REVIEW_NOTES = `Baby Mo is an Islamic learning app for children aged 2–8 with 19 games: du'as, prayer and wudhu guides, Arabic letters and words, picture books, a tennis game, farm animals and a little garden. From 1.4 it is free to download with one non-consumable in-app purchase, “Unlock everything” (id.babymo.app.unlockall). No accounts, ads, subscriptions, chat or social features. No login is needed: open the app and choose a language.
 
-• Free version: every game opens. The first levels of each game are free (for example Kak Adam's Tennis drills 1–3, Hijaiyah Letters lessons 1–3, Colour Baby Mo pages 1–5), and all 32 daily du'as can be read and heard one at a time. Later levels show a small padlock. Tapping one shows Baby Mo asking the child to fetch a grown-up — no price and no buy button at that step.
-• To see the purchase: open Kak Adam's Tennis and tap drill 4 (padlock) → “Get a grown-up” → answer the parental gate (a maths question) → the grown-up screen shows what is included, the price from StoreKit, “Unlock everything” and “Restore purchase”. The same card is in the Parents tab (Parents → The full Baby Mo).
-• The purchase uses StoreKit 2 directly (no third-party SDK) and works with Family Sharing. Families who bought Baby Mo when it was a paid app keep everything: the app checks the App Store's AppTransaction on the device. In TestFlight and App Review (sandbox) that check is skipped, so you see the free version.
+IN-APP PURCHASE
+• Free version: every game opens with its first levels free, and all 32 daily du'as can be read and heard one at a time. Later levels and extras show a small padlock; a child who taps one sees Mo asking for a grown-up — no price or buy button at that step.
+• To see the purchase: Parents tab (bottom right) → “Baby Mo free version” → “Unlock everything” → answer the parental gate (a maths question) → the grown-up screen with the price, “Unlock everything” and “Restore purchase”. Children reach it from padlocked extras too, e.g. Daily Du'as → 🎧 Listen to All (game levels also unlock by playing in order).
+• StoreKit 2 directly, no third-party SDK, Family Sharing on. Families who bought the paid app keep everything (AppTransaction on the device); in TestFlight and App Review (sandbox) that check is skipped, so you see the free version.
 
-• No login is needed: open the app and choose a language.
-• Location is optional and only used for prayer times and the Qibla compass in the Prayer tab. If permission is denied, the user can search for a city by hand — the list of 27,000+ places (GeoNames, credited in the app) is bundled, so the search works offline. Prayer times and the Qibla are calculated on the device; no location or other data ever leaves the device.
-• The child's nickname, stars and progress are stored only on the device.
-• Arabic read-aloud plays recordings bundled with the app (the device's speech voice is a fallback). There are no analytics or third-party SDKs, and every link out of the app and every share option is behind a parental gate (a maths question for grown-ups).
-• All games work offline. The app's only network request is the update check on the Version row in the Parents tab: at most once a day it asks Apple's App Store lookup service (itunes.apple.com/lookup, with the app's bundle ID only — no user data) whether a newer version exists. Offline it simply does nothing, and opening the App Store from there is behind the parental gate.
-• The archive includes a small Apple Watch app: five daily du'as in the same recorded voice, a tasbih and the after-prayer dhikr (counted by tapping, the Digital Crown or wrist movement, or read aloud with a Play button), “Bedtime with Mo” (sleep du'a, tasbih, good night), on-device prayer times (the parent picks a city by hand — the watch never uses location), a Qibla compass for that city (compass heading only, no location permission), Ramadan countdowns with a practice-fast tracker, a simple pet check-in, watch-face complications and Siri / App Shortcuts that open those screens. Optional reminders — wudu, dhikr after prayer, suhoor/iftar and the “Wake up with Mo” morning alarm — are local notifications; the watch asks for notification permission only when a parent turns one on. Stars earned on the watch are passed to the paired iPhone with WatchConnectivity and added to the app's star jar there; nothing goes to a server. Like the iPhone app it is fully offline, has no accounts and collects no data.
-• “Baby Mo Du'a” is also a Shortcuts action: it plays the travel du'a from the bundled recordings, and a parent can add it to a CarPlay automation. It sends nothing off the device.
-• During Ramadan (Umm al-Qura calendar on the device) the home screen shows a Ramadan look; it switches on and off by itself.
-• New in 1.4 and all on the device: Mo's Room (stars from the games decorate Mo's room — stars are earned only by playing, never bought), Mo's Story (a 7-chapter family story, one chapter a day), Mo Remembers (a short daily review of learned letters and du'as) and a This Week summary in the Parents tab.
-• Parents tab → Play Time & Prayer (new in 1.3): an optional break timer (every 10/20/30 minutes), a daily play limit (60/120 minutes) and a “Time to pray” reminder at each prayer time. Everything is worked out on the device, and every change, or any extra time, asks the parental gate first. To see the reminder, set a city in the Prayer tab.
+PRIVACY AND NETWORK
+• Location is optional, only for prayer times and the Qibla in the Prayer tab. If denied, a parent can pick a city by hand from a bundled offline list (GeoNames, credited in the app). Everything is calculated on the device; no location or other data leaves it.
+• The child's nickname, stars and progress stay on the device. No analytics or third-party SDKs. Every link out of the app and every share option is behind the parental gate.
+• All games work offline. Besides Apple's StoreKit, the app makes two small requests with no user data: the update check on the Version row in the Parents tab (itunes.apple.com/lookup with the bundle ID, at most once a day; opening the App Store is behind the gate), and a tiny public file, play.babymo.id/bm-unlock-config.json, which holds only the date Baby Mo becomes free. Offline both do nothing.
+
+APPLE WATCH, SHORTCUTS
+• The archive includes a small Apple Watch app: du'as in the same recorded voice, a tasbih and after-prayer dhikr (tap, Digital Crown or wrist movement, or a Play button), Bedtime with Mo, prayer times for a city the parent picks (the watch never uses location), a Qibla for that city (compass heading only), Ramadan countdowns with a practice-fast tracker, a pet check-in, complications and Siri / App Shortcuts. Optional reminders are local notifications, asked for only when a parent turns one on. Watch stars go to the paired iPhone's star jar over WatchConnectivity; nothing goes to a server.
+• “Baby Mo Du'a” is a Shortcuts action that plays the travel du'a from bundled recordings (a parent can add it to a CarPlay automation).
+
+ALSO ON THE DEVICE
+• Ramadan look on the home screen (Umm al-Qura calendar), switching on and off by itself.
+• New in 1.4: Mo's Room (stars from games decorate it — earned only by playing, never bought), Mo's Story and 165 picture books (bundled), Mo Remembers, child profiles and a This Week summary for parents.
+• Parents → Play Time & Prayer: optional break timer, daily play limit and a “Time to pray” reminder; every change asks the parental gate. To see the reminder, set a city in the Prayer tab.
 
 Privacy policy: https://babymo.id/privacy/ · Support: https://babymo.id/support/`;
 
 const IAP: { label: string; value: string; where: string; note?: string; lim?: number }[] = [
   { label: "Type", value: "Non-Consumable", where: "Monetization → In-App Purchases → +" },
   { label: "Reference name", value: "Unlock everything", where: "Only you see this" },
-  { label: "Product ID", value: "id.babymo.app.unlockall", where: "Must match the app exactly", note: "The app looks for this ID (ios/App/App/BabyMoStore.swift). It can never be reused, so type it carefully." },
+  { label: "Product ID", value: "id.babymo.app.unlockall", where: "Must match the app exactly", note: "The app looks for this ID (babymo-ios BabyMo/App/NativeBridges.swift). It can never be changed or reused, so type it carefully." },
   { label: "Family Sharing", value: "Turn On", where: "In-app purchase page", note: "One purchase covers the whole family. Once on, it can't be turned off." },
-  { label: "Price", value: "Pick a price tier in App Store Connect", where: "Price Schedule", note: "Never write the price in the app, screenshots or posts — the app shows Apple's local price on the grown-up screen." },
+  { label: "Price", value: "Same price as the paid app today", where: "Price Schedule → Add Pricing → base country Indonesia", note: "Families who buy later then pay what earlier families paid. Pick Indonesia as the base country and let Apple set the other countries. Never write the price in the app, screenshots or posts — the app shows Apple's local price on the button." },
   { label: "Availability", value: "All countries where the app is sold", where: "Availability" },
   { label: "Display name (Indonesian)", value: "Buka Semua Baby Mo", where: "Localizations → Indonesian", lim: 30 },
   { label: "Description (Indonesian)", value: "Semua level & fitur. Sekali bayar, tanpa iklan.", where: "Localizations → Indonesian", lim: 45 },
   { label: "Display name (English)", value: "Unlock All of Baby Mo", where: "Localizations → English (U.S.)", lim: 30 },
   { label: "Description (English)", value: "Every level and extra. Pay once, no ads.", where: "Localizations → English (U.S.)", lim: 45 },
-  { label: "Review notes", value: "Open Kak Adam's Tennis, tap drill 4 (padlock) → “Get a grown-up” → answer the maths question → this screen, with “Unlock everything” and “Restore purchase”. Also in the Parents tab. Non-consumable, Family Sharing on, StoreKit 2 with no third-party SDK.", where: "Review Information → Review Notes" },
+  { label: "Review notes", value: "Parents tab (bottom right) → “Baby Mo free version” → “Unlock everything” → answer the maths question (parental gate) → this screen, with the price, “Unlock everything” and “Restore purchase”. Children also reach it from padlocked extras such as Daily Du'as → 🎧 Listen to All. After buying, the card reads “The full Baby Mo ✓” and every padlock disappears. Non-consumable, Family Sharing on, StoreKit 2 with no third-party SDK.", where: "Review Information → Review Notes", lim: 4000 },
+  { label: "Promotional image", value: "Leave empty", where: "App Store Promotion (optional)", note: "Only needed if you want Apple to feature the purchase on the product page. Not required for review." },
 ];
 
 const AGE: [string, string][] = [
@@ -197,7 +202,9 @@ const CHECK: { t: string; d: string }[] = [
   { t: "Upload Apple Watch screenshots", d: "The watch app ships in the same archive, so App Store Connect adds an Apple Watch tab: 416 × 496 px, up to 10 per language. Use the two banner sets from the Apple Watch section above (ID and EN, order 01 → 08)." },
   { t: "Complete Age Rating and App Privacy", d: "Use the answers below. The rating should come out as 4+." },
   { t: "Create the In-App Purchase and add it to 1.4", d: "Monetization → In-App Purchases → + → Non-Consumable, using the fields in the “In-App Purchase” section above (product ID id.babymo.app.unlockall). Turn on Family Sharing, pick the price, add both localizations and the review screenshot. Then on the 1.4 version page, under “In-App Purchases and Subscriptions”, select it — a first purchase must go to review together with a new version." },
-  { t: "Test the purchase in TestFlight", d: "TestFlight uses the sandbox, so the app shows the free version even on your phone. Tap a padlocked level (Tennis drill 4) → Get a grown-up → answer → Unlock everything, and try Restore purchase in the Parents tab. Sandbox purchases are not charged." },
+  { t: "Check the Paid Apps Agreement", d: "Business → Agreements, Tax and Banking: the Paid Apps agreement must say Active (it already is while Baby Mo is a paid app). Without it the purchase can't load." },
+  { t: "Select build 39 (or later), not 38", d: "Build 39 keeps everything open while the purchase doesn't exist yet and switches to the free version + “Unlock everything” as soon as it does. Build 38 would show padlocks with a purchase that can't load." },
+  { t: "Test the purchase in TestFlight", d: "Once the in-app purchase is created, TestFlight (sandbox) shows the free version even on your phone. Parents tab → Baby Mo free version → Unlock everything → answer → buy (sandbox purchases are not charged), then try Restore purchase. Before the purchase is created, TestFlight shows everything open — that's expected." },
   { t: "Choose manual release", d: "Version Release → Manually release this version, so you can launch when babymo.id/app is ready (set APP_STORE_URL then)." },
 ];
 
@@ -466,7 +473,7 @@ export default function AppStoreKit() {
             ))}
           </div>
           <section className="group" id="iap-shots">
-            <div className="ghead"><div><h3>Review screenshot</h3><p>Review Information → Screenshot. The grown-up screen with the purchase (1206 × 2622). Upload the English one; the Indonesian one is for your records.</p></div>
+            <div className="ghead"><div><h3>Review screenshot</h3><p>Review Information → Screenshot. ✨ <b>Retaken 20 Dec 2026 from the real iOS app (build 39)</b> with StoreKit: the grown-up screen after the parental gate, with the price on the button (Xcode test price $4.99 — App Review sees your real price). 1206 × 2622. Upload the English one; the Indonesian one is for your records.</p></div>
               <button className="btn" data-zip="iap-shots" type="button">⬇ ZIP</button></div>
             <div className="grid">
               {(["en", "id"] as const).map((l) => (
@@ -489,7 +496,7 @@ export default function AppStoreKit() {
 
           <h2 id="review">Notes for App Review</h2>
           <div className="field">
-            <div className="fhead"><div><b>Notes</b> <small>· App Review Information → Notes</small></div><button className="btn copy" type="button" data-copy="review-notes">Copy</button></div>
+            <div className="fhead"><div><b>Notes</b> <small>· App Review Information → Notes</small></div><div style={{ display: "flex", gap: 10, alignItems: "center" }}><span className={`count${[...REVIEW_NOTES].length > 4000 ? " over" : ""}`}>{[...REVIEW_NOTES].length} / 4000</span><button className="btn copy" type="button" data-copy="review-notes">Copy</button></div></div>
             <div className="val" id="review-notes">{REVIEW_NOTES}</div>
           </div>
           <div className="field">
