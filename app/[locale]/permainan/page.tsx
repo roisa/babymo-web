@@ -166,6 +166,37 @@ export default async function GamesIndex({
           </section>
         )}
 
+        {/* ── Mo Games: the collection at babymo.id/mogames/ (its own site, copied in by deploy.yml) ── */}
+        <section className="mb-16 overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#E85A00,#CC6400_55%,#138A28)] p-6 text-white [text-shadow:0_1px_2px_rgba(0,0,0,.22)] sm:p-10" aria-labelledby="mogames">
+          <div className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset("/mogames/brand/icon-512.png")}
+              alt=""
+              width={168}
+              height={168}
+              className="mx-auto h-32 w-32 rounded-[28%] shadow-[0_18px_36px_-14px_rgba(0,0,0,.45)] sm:h-40 sm:w-40"
+            />
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/25 px-3 py-1 text-[13px] font-bold">
+                🎮 {l === "id" ? "Koleksi game Baby Mo" : "The Baby Mo game collection"}
+              </p>
+              <h2 id="mogames" className="font-display mt-3 text-[32px] leading-tight sm:text-[40px]">Mo Games</h2>
+              <p className="font-display mt-2 text-[20px] leading-snug">
+                {l === "id" ? "25 game islami dalam satu tempat." : "25 Islamic games in one place."}
+              </p>
+              <p className="mt-2 max-w-xl text-[15.5px] leading-relaxed text-white/95">
+                {l === "id"
+                  ? "Puzzle, menggambar, musik, memanah, memancing, ular tangga dan lainnya, bersama Baby Mo dan Baby Ais. Mulai dengan Bismillah, berhenti saat waktu sholat, tanpa iklan."
+                  : "Puzzles, drawing, music, archery, fishing, snakes and ladders and more, with Baby Mo and Baby Ais. Start with Bismillah, pause at prayer time, no ads."}
+              </p>
+              <a href={asset("/mogames/")} className="tap mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15.5px] font-bold text-[#E05A00] shadow-[0_10px_24px_-12px_rgba(0,0,0,.45)]">
+                ▶ {l === "id" ? "Main Mo Games" : "Play Mo Games"}
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* ── Games grouped by what children learn ── */}
         {GAME_GROUPS.map((grp) => {
           const items = grp.slugs.map((sl) => bySlug[sl]).filter((g): g is (typeof games)[number] => Boolean(g));

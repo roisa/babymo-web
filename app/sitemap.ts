@@ -75,9 +75,15 @@ const STATIC_PATHS = [
   "/syarat",
 ];
 
+/** Sites copied into babymo.id by deploy.yml (not Next.js pages, so not per-locale). */
+const COPIED_SITES = ["/mogames/", "/mogames/privacy/", "/mogames/support/"];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = [];
   const now = new Date();
+  for (const p of COPIED_SITES) {
+    out.push({ url: `${siteUrl}${p}`, lastModified: now, changeFrequency: "weekly", priority: p === "/mogames/" ? 0.9 : 0.4 });
+  }
 
   // Trailing-slash URL builder — matches Next.js `trailingSlash: true` output
   // and the canonical tag in every rendered page.

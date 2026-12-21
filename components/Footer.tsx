@@ -53,6 +53,12 @@ export function Footer({ locale, currentPath }: Props) {
               {locale === "id" ? "Momen" : "Moments"}
             </FooterLink>
             <FooterLink locale={locale} href="/permainan">{dict.nav.games}</FooterLink>
+            {/* Mo Games is its own site copied in at /mogames/ (deploy.yml), not a Next.js page: plain link. */}
+            <li>
+              <a href={asset("/mogames/")} className="text-whisper transition hover:text-ink">
+                Mo Games
+              </a>
+            </li>
             <FooterLink locale={locale} href="/teman-tumbuh">
               {locale === "id" ? "Teman Tumbuh" : "Teman Tumbuh"}
             </FooterLink>
