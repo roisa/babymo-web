@@ -10,8 +10,9 @@ import { APP_STORE_URL, LANG_SCRIPT, SUPPORT_EMAIL } from "@/lib/content/store-p
  * soft sky, large rounded titles, widget-style tiles, swipeable cards and settings-style toggles.
  *
  * Every claim is checked against the app (babymo-app) and the privacy policy — keep it that way.
- * Baby Mo is a paid app: one purchase, no in-app purchases, no subscription, no ads. The price is
- * never written here (Apple shows it per country on the App Store button/page).
+ * From version 1.4 Baby Mo is a free download: the first levels of every game, every du'a and the
+ * storybooks are free; "Unlock everything" is one optional in-app purchase (non-consumable, Family
+ * Sharing), behind a parental gate. No subscription, no ads. The price is never written here (Apple shows it per country on the App Store button/page).
  * Screenshots are real captures from the App Store kit (public/app-store/v5, versioned folder
  * because the service worker caches images).
  */
@@ -147,7 +148,6 @@ const AGES: { age: string; c: string; t: Bi; g: Bi }[] = [
 
 const OFF: Bi[] = [
   { id: "Iklan", en: "Ads" },
-  { id: "Pembelian dalam aplikasi", en: "In-app purchases" },
   { id: "Langganan", en: "Subscriptions" },
   { id: "Akun & login", en: "Accounts & login" },
   { id: "Pelacakan & analitik", en: "Tracking & analytics" },
@@ -156,9 +156,9 @@ const OFF: Bi[] = [
 
 const FAQ: { q: Bi; a: Bi }[] = [
   { q: { id: "Berapa harganya?", en: "How much does it cost?" },
-    a: { id: "Baby Mo dibeli sekali di App Store; harganya tertera di halaman App Store untuk negara Anda. Setelah itu semua game terbuka — tanpa langganan, tanpa pembelian dalam aplikasi, dan tanpa iklan.", en: "Baby Mo is a one-time purchase on the App Store; the price for your country is shown on its App Store page. After that every game is open — no subscription, no in-app purchases and no ads." } },
+    a: { id: "Baby Mo gratis diunduh. Setiap game bisa dimainkan dengan level-level awalnya, dan semua doa harian serta buku cerita bisa dibaca dan didengar tanpa membayar. Semua level dibuka dengan satu pembelian sekali bayar di dalam aplikasi (“Buka semua”), yang hanya muncul setelah pertanyaan untuk orang tua; harganya tertera di App Store untuk negara Anda. Berlaku untuk seluruh keluarga lewat Family Sharing — tanpa langganan dan tanpa iklan. Keluarga yang sudah membeli Baby Mo sebelumnya tetap mendapatkan semuanya.", en: "Baby Mo is free to download. Every game can be played through its first levels, and every daily du'a and storybook can be read and heard without paying. All the levels open with one optional purchase inside the app (“Unlock everything”), which only appears after a question for grown-ups; the price for your country is shown on the App Store. It covers the whole family through Family Sharing — no subscription and no ads. Families who already bought Baby Mo keep everything." } },
   { q: { id: "Bisa dicoba dulu?", en: "Can we try it first?" },
-    a: { id: <>Bisa. Mainkan versi web di <a href="https://play.babymo.id/">play.babymo.id</a> langsung di browser.</>, en: <>Yes. Play the web version at <a href="https://play.babymo.id/">play.babymo.id</a> right in your browser.</> } },
+    a: { id: <>Bisa. Unduh Baby Mo dari App Store dan mainkan level-level awal setiap game sebelum memutuskan membuka semuanya. Ada juga versi web di <a href="https://play.babymo.id/">play.babymo.id</a> yang langsung jalan di browser.</>, en: <>Yes. Download Baby Mo from the App Store and play the first levels of every game before deciding to unlock everything. There is also a web version at <a href="https://play.babymo.id/">play.babymo.id</a> that runs right in your browser.</> } },
   { q: { id: "Apakah ceritanya dibacakan?", en: "Are the stories read aloud?" },
     a: { id: "Ya. Setiap buku dibacakan. Ke-7 bab Cerita Mo dan 15 buku cerita tidur memakai suara narator yang jelas dan alami; buku lain di rak dibacakan dengan suara perangkat — kata menyala satu per satu, jadi si kecil bisa mengikuti. Bisa juga dibaca bersama tanpa suara, dan ukuran hurufnya bisa diperbesar.", en: "Yes. Every book is read aloud. The 7 chapters of Mo's Story and the 15 bedtime books use a clear, natural-sounding narrator voice; the other books on the shelf use the device's voice — each word lights up so your child can follow along. You can also read together with the sound off, and make the text bigger." } },
   { q: { id: "Apakah suara anak saya direkam?", en: "Is my child's voice recorded?" },
@@ -720,16 +720,17 @@ export default function AppMarketingPage() {
               <div className="price glass">
                 <div>
                   <div className="eyebrow"><B t={{ id: "Harga", en: "Pricing" }} /></div>
-                  <h2><B t={{ id: "Sekali beli. Semuanya terbuka.", en: "One purchase. Everything unlocked." }} /></h2>
+                  <h2><B t={{ id: "Unduh dan coba dulu. Sekali beli, semuanya terbuka.", en: "Download and try it first. One purchase unlocks it all." }} /></h2>
                   <ul className="inc">
-                    <li><B t={{ id: "Semua 19 game & aktivitas, untuk iPhone dan iPad", en: "All 19 games & activities, on iPhone and iPad" }} /></li>
+                    <li><B t={{ id: "Langsung bisa: level awal setiap game, 32 doa harian & 165 buku cerita", en: "Ready to play: the first levels of every game, 32 daily du'as & 165 storybooks" }} /></li>
+                    <li><B t={{ id: "“Buka semua”: semua level dari 19 game & aktivitas, untuk iPhone dan iPad", en: "“Unlock everything”: every level of all 19 games & activities, on iPhone and iPad" }} /></li>
                     <li><B t={{ id: "Aplikasi Apple Watch sudah termasuk", en: "The Apple Watch app is included" }} /></li>
-                    <li><B t={{ id: "Tanpa langganan, tanpa pembelian dalam aplikasi", en: "No subscription, no in-app purchases" }} /></li>
+                    <li><B t={{ id: "Sekali bayar untuk sekeluarga (Family Sharing), tanpa langganan", en: "One payment for the whole family (Family Sharing), no subscription" }} /></li>
                     <li><B t={{ id: "Tanpa iklan, tanpa akun, bisa offline", en: "No ads, no account, works offline" }} /></li>
                   </ul>
                   <div className="cta"><StoreButton /><TryButton /></div>
                   <p style={{ margin: 0, color: "var(--soft)", fontSize: 14, fontWeight: 600 }}>
-                    <B t={{ id: "Harga untuk negara Anda tertera di halaman App Store.", en: "The price for your country is shown on the App Store page." }} />
+                    <B t={{ id: "Pembelian hanya bisa dibuka orang tua. Harga untuk negara Anda tertera di App Store.", en: "Only a grown-up can open the purchase. The price for your country is shown on the App Store." }} />
                   </p>
                 </div>
                 <Mo f="yeyy" cls="mo-p" />
