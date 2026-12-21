@@ -87,7 +87,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Pukulan kedua. Raketnya mengayun kencang… tapi bolanya lewat begitu saja. Tuk… tuk… tuk.", en: "Second hit. The racket swung hard… but the ball sailed right past. Tok… tok… tok." },
-        scene: { focus: 350, bg: "court", props: [{ k: "ballbounce", x: 300 }], mo: [{ who: "adam", pose: fh(4), x: 400 }, { pose: "pose-05", x: 250 }] },
+        scene: { focus: 350, bg: "court", props: [{ k: "ballbounce", x: 300 }], mo: [{ who: "adam", pose: "tennis-oops-1", x: 400 }, { pose: "pose-05", x: 250 }] },
       },
       {
         text: { id: "Pukulan ketiga memantul dari pagar, lalu… TUK! Mendarat tepat di kepala Kak Adam sendiri.", en: "The third hit bounced off the fence and then… BONK! It landed right on Kak Adam's own head." },
@@ -555,7 +555,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "\"Kak Adam, besok latihan lagi?\" \"Pasti. Pelatih kalian tidak akan menyerah!\" Kak Adam memeluk keduanya.", en: "\"Kak Adam, practise again tomorrow?\" \"Definitely. Your coach never gives up!\" Kak Adam hugged them both." },
-        scene: { focus: 330, bg: "court", time: "dusk", mo: [{ pose: "pose-41", x: 390 }, { who: "ais", pose: "arms-open-welcome", x: 280 }], fx: ["hearts"] },
+        scene: { focus: 365, bg: "court", time: "dusk", mo: [{ who: "adam", pose: "kneel-arms-open", x: 365 }, { pose: "pose-41", x: 455 }, { who: "ais", pose: "arms-open-welcome", x: 275 }], fx: ["hearts"] },
       },
       {
         text: { id: "Malam itu Kak Adam berdoa, \"Ya Allah, jadikan aku kakak yang sabar.\" Siapa yang sudah sabar mengajarimu sesuatu? 🎈", en: "That night Kak Adam prayed, \"O Allah, make me a patient big brother.\" Who has patiently taught you something? 🎈" },
@@ -665,7 +665,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Malam itu Baby Mo berdoa, \"Ya Allah, jagalah Abi yang capek bekerja.\" Apa yang bisa kamu lakukan saat Abi atau Umi pulang? 🏠", en: "That night Baby Mo prayed, \"O Allah, look after Abi, who works so hard.\" What could you do when Abi or Umi gets home? 🏠" },
-        scene: { bg: "bedroom", time: "night", props: [{ k: "teddy", x: 480 }, { k: "lamp", x: 560, s: 0.85 }], mo: [{ pose: "pose-35", x: 360 }], fx: ["stars"] },
+        scene: { bg: "bedroom", time: "night", props: [{ k: "teddy", x: 480 }, { k: "lamp", x: 560, s: 0.85 }], mo: [{ pose: "pose-12", x: 360 }], fx: ["stars"] },
       },
     ],
   },
@@ -840,7 +840,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Semut pertama, Baby Mo, membawa segelas air hangat dengan dua tangan. Pelan… jangan tumpah…", en: "Ant number one, Baby Mo, carried a glass of warm water with both hands. Slowly… don't spill…" },
-        scene: { focus: 320, bg: "living", props: [{ k: "cup", x: 420 }], mo: [{ pose: "pose-04", x: 390 }, { who: "ayah", pose: "drink-cup-sit", x: 260 }] },
+        scene: { focus: 320, bg: "living", props: [{ k: "cup", x: 420 }], mo: [{ pose: "pose-42", x: 390 }, { who: "ayah", pose: "drink-cup-sit", x: 260 }] },
       },
       {
         text: { id: "Semut kedua, Baby Ais, membawa bantal kecil dan menaruhnya di belakang punggung Abi.", en: "Ant number two, Baby Ais, brought a little cushion and tucked it behind Abi's back." },
@@ -861,7 +861,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       {
         text: { id: "Sebelum tidur siang, si kembar berdoa untuk Abi: \"Rabbighfirlii wa li waalidayya, warhamhumaa kamaa rabbayaanii shaghiiraa.\"", en: "Before their nap, the twins prayed for Abi: \"Rabbighfirlii wa li waalidayya, warhamhumaa kamaa rabbayaanii shaghiiraa.\"" },
         quote: { id: "\"Ya Tuhanku, sayangilah keduanya sebagaimana mereka berdua telah mendidikku waktu kecil.\" (QS. Al-Isra: 24)", en: "\"My Lord, have mercy on them both, as they raised me when I was small.\" (Qur'an, Al-Isra 17:24)" },
-        scene: { focus: 330, bg: "bedroom", props: [{ k: "heart", x: 470, y: 240, s: 0.6 }], mo: [{ pose: "pose-35", x: 390 }, { who: "ais", pose: "dua-hands-closed", x: 275 }], fx: ["sparkle"] },
+        scene: { focus: 330, bg: "bedroom", props: [{ k: "heart", x: 470, y: 240, s: 0.6 }], mo: [{ pose: "thank-you", x: 390 }, { who: "ais", pose: "dua-hands-closed", x: 275 }], fx: ["sparkle"] },
       },
       {
         text: { id: "Sore harinya, Abi bangun dan meregangkan badan. \"Masya Allah… kepala Abi sudah ringan!\"", en: "That afternoon, Abi woke up and stretched. \"Masha Allah… my head feels light again!\"" },
@@ -938,7 +938,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Baby Mo mengajak Baby Ais menyelidiki. Mereka bersembunyi di balik sofa dengan kaca pembesar.", en: "Baby Mo got Baby Ais to investigate. They hid behind the sofa with a magnifying glass." },
-        scene: { focus: 330, bg: "living", props: [{ k: "magnifier", x: 470 }], mo: [{ pose: "pose-09", x: 390 }, { who: "ais", pose: "magnifier-peek", x: 275 }] },
+        scene: { focus: 330, bg: "living", props: [{ k: "magnifier", x: 470 }], mo: [{ pose: "pose-34", x: 390 }, { who: "ais", pose: "magnifier-peek", x: 275 }] },
       },
       {
         text: { id: "Mereka mengamati. Setiap Abi berhenti, selalu ada suara yang sama dari kejauhan: \"Allaahu Akbar, Allaahu Akbar…\"", en: "They watched. Every time Abi stopped, the same sound came from far away: \"Allaahu Akbar, Allaahu Akbar…\"" },
@@ -1073,11 +1073,11 @@ export const FAMILY_BOOKS: PictureBook[] = [
       {
         text: { id: "\"Kita belum berdoa,\" kata Baby Ais. Mereka berbaring dan berdoa pelan: \"Bismika Allaahumma ahyaa wa amuut.\"", en: "\"We haven't said our du'a,\" said Baby Ais. They lay down and prayed softly: \"Bismika Allaahumma ahyaa wa amuut.\"" },
         quote: { id: "\"Dengan nama-Mu ya Allah, aku hidup dan aku mati.\" (HR. Bukhari)", en: "\"In Your name, O Allah, I live and I die.\" (Bukhari)" },
-        scene: { focus: 330, bg: "bedroom", time: "night", mo: [{ pose: "pose-35", x: 390 }, { who: "ais", pose: "dua-hands-closed", x: 280 }], fx: ["stars", "sparkle"] },
+        scene: { focus: 330, bg: "bedroom", time: "night", mo: [{ pose: "pose-12", x: 390 }, { who: "ais", pose: "dua-hands-closed", x: 280 }], fx: ["stars", "sparkle"] },
       },
       {
         text: { id: "\"Dan doa untuk Abi juga,\" tambah Baby Mo. \"Ya Allah, semoga Abi mimpi jerapahnya sampai.\"", en: "\"And one for Abi too,\" added Baby Mo. \"O Allah, let Abi dream the giraffe gets there.\"" },
-        scene: { focus: 330, bg: "bedroom", time: "night", props: [{ k: "giraffe", x: 500, s: 0.5 }], mo: [{ pose: "pose-07", x: 390 }, { who: "ais", pose: "heart-hands", x: 280 }], fx: ["stars"] },
+        scene: { focus: 330, bg: "bedroom", time: "night", props: [{ k: "giraffe", x: 500, s: 0.5 }], mo: [{ pose: "thank-you", x: 390 }, { who: "ais", pose: "heart-hands", x: 280 }], fx: ["stars"] },
       },
       {
         text: { id: "Tengah malam Abi terbangun. Ada bantal, selimut, boneka beruang… dan dua anak yang tidur pulas.", en: "At midnight Abi woke up. There was a pillow, a blanket, a teddy… and two children fast asleep." },
@@ -1170,7 +1170,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Waktu Baby Mo sedih, Kak Adam mengajaknya mencoret kalender. \"Lihat, Mo. Tinggal satu kotak lagi!\"", en: "When Baby Mo felt sad, Kak Adam helped him cross off the calendar. \"Look, Mo. Only one box left!\"" },
-        scene: { focus: 340, bg: "living", props: [{ k: "card", x: 360, y: 300, s: 1.3 }], mo: [{ pose: "pose-08", x: 280 }, { who: "adam", pose: "kneel-talk", x: 420 }] },
+        scene: { focus: 340, bg: "living", props: [{ k: "card", x: 360, y: 300, s: 1.3 }], mo: [{ pose: "pose-39", x: 280 }, { who: "adam", pose: "kneel-talk", x: 420 }] },
       },
       {
         text: { id: "Hari ketiga, mereka membuat kartu besar bertuliskan: SELAMAT DATANG, ABI! Penuh gambar bintang dan hati.", en: "On day three, they made a big card that said: WELCOME HOME, ABI! It was covered in stars and hearts." },
@@ -1264,7 +1264,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "\"Tungguuu!\" Baby Mo terengah-engah. \"Aku paling lambat. Aku nggak mau lari lagi!\"", en: "\"Waaait!\" Baby Mo panted. \"I'm the slowest. I don't want to run any more!\"" },
-        scene: { bg: "park", props: [{ k: "bench", x: 500 }], mo: [{ pose: "pose-37", x: 360 }] },
+        scene: { bg: "park", props: [{ k: "bench", x: 500 }], mo: [{ pose: "pose-33", x: 360 }] },
       },
       {
         text: { id: "Kak Adam berhenti, lalu berlari kembali. \"Ayo, Mo! Kita lari bareng. Kakak jadi kura-kura juga!\"", en: "Kak Adam stopped, then ran back. \"Come on, Mo! Let's run together. I'll be a tortoise too!\"" },
@@ -1375,7 +1375,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "\"Allahu Akbar.\" Semua mulai sholat. Rumah jadi hening. Hanya ada suara hujan dan bacaan Abi.", en: "\"Allahu Akbar.\" Everyone began to pray. The house went quiet. Just the rain and Abi's recitation." },
-        scene: { bg: "living", time: "night", props: [{ k: "mat", x: 360 }], mo: [{ pose: "pose-35", x: 360 }], fx: ["rain"] },
+        scene: { bg: "living", time: "night", props: [{ k: "mat", x: 360 }], mo: [{ pose: "thank-you", x: 360 }], fx: ["rain"] },
       },
       {
         text: { id: "Di tengah sholat, seekor kepik merah merayap di dinding. Baby Mo ingin menunjuknya… tapi ia ingat: gerbong kereta tidak boleh lepas!", en: "In the middle of the prayer, a little red ladybird crawled up the wall. Baby Mo wanted to point… but he remembered: the train carriages mustn't come loose!" },
@@ -1383,7 +1383,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Mereka sujud bersama — Abi, Kak Adam, Baby Ais, dan Baby Mo — dahi di sajadah, berbaris rapi.", en: "They went into sujud together — Abi, Kak Adam, Baby Ais and Baby Mo — foreheads on the mats, in a neat row." },
-        scene: { focus: 320, bg: "living", time: "night", props: [{ k: "mat", x: 390 }], mo: [{ pose: "pose-17", x: 390 }, { who: "ayah", pose: "sujud", x: 250 }], fx: ["sparkle"] },
+        scene: { focus: 395, bg: "living", time: "night", mo: [{ who: "ayah", pose: "sujud", x: 290 }, { who: "adam", pose: "sholat-sujud", x: 370 }, { pose: "pose-17", x: 440 }, { who: "ais", pose: "sujud", x: 505 }], fx: ["sparkle"] },
       },
       {
         text: { id: "\"Assalamu'alaikum warahmatullah.\" Selesai! Lalu semua bersalaman, dari yang paling kecil sampai Abi.", en: "\"Assalamu'alaikum warahmatullah.\" Done! Then everyone shook hands, from the littlest all the way to Abi." },
@@ -1395,7 +1395,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Abi lalu memimpin doa, dan semua tangan terangkat bersama. \"Aamiin!\"", en: "Then Abi led the du'a, and every hand went up together. \"Aamiin!\"" },
-        scene: { focus: 320, bg: "living", time: "night", mo: [{ pose: "pose-35", x: 390 }, { who: "ayah", pose: "dua-kneel", x: 260 }], fx: ["sparkle"] },
+        scene: { focus: 320, bg: "living", time: "night", mo: [{ pose: "pose-12", x: 390 }, { who: "ayah", pose: "dua-kneel", x: 260 }], fx: ["sparkle"] },
       },
       {
         text: { id: "\"Besok Subuh aku mau jadi lokomotifnya!\" kata Baby Mo. Kak Adam tertawa. \"Lokomotif itu imam, Mo. Nanti kalau sudah besar!\"", en: "\"At Fajr I want to be the engine!\" said Baby Mo. Kak Adam laughed. \"The engine is the imam, Mo. When you're bigger!\"" },
@@ -1475,7 +1475,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "\"Semua sayang Kak Adam. Aku nggak,\" isak Baby Mo. Abi mengangguk pelan. \"Mo merasa cemburu, ya. Itu perasaan yang wajar.\"", en: "\"Everyone loves Kak Adam. Not me,\" sniffed Baby Mo. Abi nodded gently. \"You're feeling jealous. That's a normal feeling.\"" },
-        scene: { focus: 320, bg: "living", time: "dusk", mo: [{ pose: "pose-37", x: 390 }, { who: "ayah", pose: "hand-heart-kneel", x: 265 }] },
+        scene: { focus: 320, bg: "living", time: "dusk", mo: [{ pose: "pose-09", x: 390 }, { who: "ayah", pose: "hand-heart-kneel", x: 265 }] },
       },
       {
         text: { id: "Abi memeluknya erat. \"Sayang Abi untuk Kak Adam tidak mengambil sayang Abi untuk Mo. Hati Abi muat untuk semua.\"", en: "Abi hugged him tight. \"My love for Kak Adam doesn't take away my love for you. My heart has room for everyone.\"" },
@@ -1594,7 +1594,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Kebaikan ketiga: membantu Abi membawa belanjaan. Berat sekali — tapi berdua dengan Kak Adam, jadi ringan. \"Tiga!\"", en: "Good deed three: helping Abi carry the shopping. Very heavy — but shared with Kak Adam, it felt light. \"Three!\"" },
-        scene: { focus: 320, bg: "street", props: [{ k: "veggies", x: 470 }], mo: [{ pose: "pose-04", x: 370 }, { who: "ayah", pose: "thumbs-up-stand", x: 250 }] },
+        scene: { focus: 365, bg: "street", mo: [{ pose: "pose-04", x: 365 }, { who: "ayah", pose: "thumbs-up-stand", x: 270 }, { who: "adam", pose: "carry-bags", x: 455 }] },
       },
       {
         text: { id: "Kebaikan keempat: berbagi kue dengan Baby Ais, padahal kuenya tinggal dua. \"Empat!\"", en: "Good deed four: sharing a biscuit with Baby Ais, even though there were only two left. \"Four!\"" },
@@ -1687,7 +1687,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Hari kedua, Baby Mo tertukar ba dan ta. Hari ketiga, ia lupa tsa. Ia menutup bukunya. \"Susah, Kak!\"", en: "On day two, Baby Mo mixed up ba and ta. On day three, he forgot tha. He closed the book. \"It's hard, Kak!\"" },
-        scene: { bg: "living", props: [{ k: "books", x: 470 }], mo: [{ pose: "pose-27", x: 360 }] },
+        scene: { bg: "living", props: [{ k: "books", x: 470 }], mo: [{ pose: "pose-38", x: 360 }] },
       },
       {
         text: { id: "Kak Adam ingat waktu ia kesulitan forehand. \"Mo, Kakak punya rahasia: kita bikin lagu titik!\"", en: "Kak Adam remembered struggling with his forehand. \"Mo, I've got a secret: let's make up a dot song!\"" },
@@ -1818,7 +1818,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "\"Skor terakhir?\" tanya Baby Mo. Tidak ada yang ingat — karena semua terlalu sibuk tertawa.", en: "\"What's the final score?\" asked Baby Mo. Nobody remembered — everyone was too busy laughing." },
-        scene: { focus: 330, bg: "living", time: "rain", props: [{ k: "balloon", x: 470, y: 230 }], mo: [{ pose: "pose-33", x: 390 }, { who: "ayah", pose: "cheer-kneel", x: 265 }] },
+        scene: { focus: 330, bg: "living", time: "rain", props: [{ k: "balloon", x: 470, y: 230 }], mo: [{ pose: "pose-23", x: 390 }, { who: "ayah", pose: "cheer-kneel", x: 265 }] },
       },
       {
         text: { id: "Sore harinya hujan berhenti. Di langit muncul pelangi besar di atas lapangan tenis.", en: "In the afternoon the rain stopped. A big rainbow appeared over the tennis court." },
@@ -1984,7 +1984,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Siang itu, Baby Mo melihat bola itu di meja. \"Cuma pinjam sebentar,\" bisiknya. Ia membawanya ke halaman.", en: "That noon, Baby Mo saw the ball on the table. \"Just borrowing it for a bit,\" he whispered. He took it to the garden." },
-        scene: { bg: "garden", props: [{ k: "tennisball", x: 450 }], mo: [{ pose: "pose-09", x: 350 }] },
+        scene: { bg: "garden", props: [{ k: "tennisball", x: 450 }], mo: [{ pose: "pose-34", x: 350 }] },
       },
       {
         text: { id: "Ia memantulkannya tinggi sekali. Duk… duk… DUK! Bolanya melambung, lalu jatuh ke dalam semak-semak.", en: "He bounced it really high. Bonk… bonk… BONK! The ball flew up, then dropped into the bushes." },
@@ -2004,7 +2004,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "\"Mo, kamu lihat bolanya?\" tanya Kak Adam. Baby Mo menggeleng cepat. \"Nggak, Kak.\" Tapi perutnya langsung sakit.", en: "\"Mo, have you seen it?\" asked Kak Adam. Baby Mo shook his head fast. \"No, Kak.\" But his tummy suddenly ached." },
-        scene: { focus: 340, bg: "living", time: "dusk", mo: [{ pose: "pose-32", x: 290 }, { who: "adam", pose: "kneel-talk", x: 420 }] },
+        scene: { focus: 340, bg: "living", time: "dusk", mo: [{ pose: "pose-33", x: 290 }, { who: "adam", pose: "kneel-talk", x: 420 }] },
       },
       {
         text: { id: "Malam itu Baby Mo tidak bisa tidur. Kata \"nggak\" itu terasa berat, seperti batu di dalam perut.", en: "That night Baby Mo couldn't sleep. That word \"no\" felt heavy, like a stone in his tummy." },
@@ -2016,7 +2016,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Baby Mo menarik napas, lalu semuanya keluar: \"Aku yang ambil bolanya… lalu hilang di semak… lalu aku bilang nggak…\"", en: "Baby Mo took a breath, and it all came out: \"I took the ball… it got lost in the bushes… and then I said no…\"" },
-        scene: { focus: 320, bg: "bedroom", time: "night", mo: [{ pose: "pose-37", x: 390 }, { who: "ayah", pose: "hand-heart-kneel", x: 265 }] },
+        scene: { focus: 320, bg: "bedroom", time: "night", mo: [{ pose: "pose-14", x: 390 }, { who: "ayah", pose: "hand-heart-kneel", x: 265 }] },
       },
       {
         text: { id: "Abi tidak marah. Abi memeluknya. \"Terima kasih sudah jujur, Mo. Jujur itu berat, tapi kamu berani.\"", en: "Abi wasn't cross. He hugged him. \"Thank you for being honest, Mo. Honesty is hard, but you were brave.\"" },
@@ -2118,7 +2118,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Kak Adam mengikat tali sepatunya. Baby Mo meniup lututnya. \"Sudah sembuh?\" Baby Ais tertawa. \"Sudah!\"", en: "Kak Adam tied her shoelace. Baby Mo blew on her knee. \"Better?\" Baby Ais giggled. \"Better!\"" },
-        scene: { focus: 330, bg: "court", mo: [{ who: "ais", pose: "giggle", x: 280 }, { who: "adam", pose: "crouch-pat", x: 410 }], fx: ["hearts"] },
+        scene: { focus: 330, bg: "court", mo: [{ who: "ais", pose: "giggle", x: 280 }, { who: "adam", pose: "tie-shoes", x: 410 }], fx: ["hearts"] },
       },
       {
         text: { id: "Babak berikutnya pakai balon! Balonnya melayang pelan, dan semua sempat memukulnya. Puk… puk… puk!", en: "Next round: balloons! They floated slowly, so everyone got a hit. Pok… pok… pok!" },
@@ -2433,7 +2433,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Di bangku penonton, Baby Mo menghitung: \"Sembilan… sepuluh… sebelas…\" Baby Ais menutup matanya dengan tangan.", en: "In the stands, Baby Mo counted: \"Nine… ten… eleven…\" Baby Ais covered her eyes with her hands." },
-        scene: { focus: 330, bg: "court", props: [{ k: "bench", x: 330 }, { k: "ballrally", x: 120, y: 280 }], mo: [{ pose: "idea", x: 390 }, { who: "ais", pose: "peek-wall", x: 280 }] },
+        scene: { focus: 330, bg: "court", props: [{ k: "bench", x: 330 }, { k: "ballrally", x: 120, y: 280 }], mo: [{ pose: "idea", x: 390 }, { who: "ais", pose: "scared-hide", x: 280 }] },
       },
       {
         text: { id: "Skornya 3–3. Satu poin lagi menentukan pemenang. Lapangan jadi hening sekali.", en: "Three all. One more point would decide it. The court went very quiet." },
@@ -2770,7 +2770,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       {
         text: { id: "Abi duduk di sampingnya. \"Hari ini kamu kalah skor, tapi menang yang paling penting. Kamu jujur saat tidak ada yang melihat.\"", en: "Abi sat beside him. \"Today you lost the score, but you won the most important thing. You were honest when nobody was watching.\"" },
         quote: { id: "\"Wahai orang-orang yang beriman, bertakwalah kepada Allah dan hendaklah kamu bersama orang-orang yang benar (jujur).\" (QS. At-Taubah: 119)", en: "\"O you who believe, be mindful of Allah and be with those who are truthful.\" (Qur'an, At-Tawbah 9:119)" },
-        scene: { focus: 340, bg: "court", time: "dusk", mo: [{ who: "ayah", pose: "hand-heart-kneel", x: 280 }, { who: "adam", pose: "sad-head-down", x: 420 }], fx: ["sparkle"] },
+        scene: { focus: 340, bg: "court", time: "dusk", mo: [{ who: "ayah", pose: "grateful-heart-sit", x: 280 }, { who: "adam", pose: "tennis-rest-sit", x: 420 }], fx: ["sparkle"] },
       },
       {
         text: { id: "Lalu Dimas datang dengan dua botol air. \"Minggu depan latihan bareng, yuk? Aku suka main sama pemain jujur.\"", en: "Then Dimas came over with two water bottles. \"Want to practise together next week? I like playing with honest players.\"" },
@@ -3076,7 +3076,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Seorang pria tak dikenal berkata, \"Ayo ikut Om keluar, kita cari ayahmu di parkiran.\" Baby Mo menggeleng keras. \"Tidak. Aku tunggu di dalam!\"", en: "A man he didn't know said, \"Come outside with me, we'll find your dad in the car park.\" Baby Mo shook his head hard. \"No. I'm waiting inside!\"" },
-        scene: { focus: 360, bg: "supermarket", mo: [{ pose: "pose-10", x: 360 }] },
+        scene: { focus: 360, bg: "supermarket", mo: [{ pose: "pose-27", x: 360 }] },
       },
       {
         text: { id: "Ia berjalan ke meja kasir berseragam biru. \"Kak, aku terpisah dari Abi.\" Kakak kasir tersenyum dan berjongkok. \"Kamu pintar sekali datang ke sini.\"", en: "He walked to the cashier's desk, to the lady in the blue uniform. \"Excuse me, I got separated from Abi.\" She smiled and crouched down. \"You were so clever to come here.\"" },
@@ -3202,7 +3202,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Malamnya Baby Mo berdoa, \"Terima kasih, ya Allah, untuk tubuhku. Aku akan menjaganya.\"", en: "That night Baby Mo prayed, \"Thank you, ya Allah, for my body. I'll look after it.\"" },
-        scene: { bg: "bedroom", time: "night", mo: [{ pose: "pose-35", x: 360 }], fx: ["stars"] },
+        scene: { bg: "bedroom", time: "night", mo: [{ pose: "pose-12", x: 360 }], fx: ["stars"] },
       },
       {
         text: { id: "Ayo ingat bersama: apa aturan baju renang? Dan apa bedanya rahasia dengan kejutan? 💛", en: "Let's remember together: what's the swimsuit rule? And what's the difference between a secret and a surprise? 💛" },
@@ -4345,7 +4345,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Mo kembali ke lubang kepiting dan berjongkok. \"Maaf ya, kepiting. Mo tidak akan mengejek lagi.\"", en: "Mo went back to the crab's hole and crouched down. \"I'm sorry, crab. I won't make fun of you again.\"" },
-        scene: { focus: 370, bg: "beach", props: [{ k: "puddle", x: 460, s: 0.6 }], mo: [{ pose: "pose-14", x: 340 }] },
+        scene: { focus: 370, bg: "beach", props: [{ k: "puddle", x: 460, s: 0.6 }], mo: [{ pose: "pose-36", x: 340 }] },
       },
       {
         text: { id: "Pelan-pelan kepiting itu keluar lagi, dan menggerak-gerakkan capitnya seperti sedang melambai.", en: "Slowly the crab came out again, and waved its claws as if to say hello." },
@@ -4453,7 +4453,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Mo menggali tanah, Kak Adam memasukkan bibit, dan Ais menyiramnya. \"Bismillah. Tumbuh yang besar, ya, pohon!\"", en: "Mo dug the soil, Kak Adam put the seedling in, and Ais watered it. \"Bismillah. Grow big and strong, little tree!\"" },
-        scene: { focus: 340, bg: "garden", props: [{ k: "seedling", x: 400 }], mo: [{ who: "adam", pose: "watering-can", x: 300 }, { pose: "pose-11", x: 460 }], fx: ["sparkle"] },
+        scene: { focus: 340, bg: "garden", props: [{ k: "seedling", x: 400 }], mo: [{ who: "ais", pose: "watering-can", x: 300 }, { pose: "pose-36", x: 460 }], fx: ["sparkle"] },
       },
       {
         text: { id: "Mo mendapat ide. \"Abi, kertas juga dari pohon, kan? Mulai sekarang Mo menggambar di dua sisi kertas!\"", en: "Mo had an idea. \"Abi, paper comes from trees too, doesn't it? From now on I'll draw on both sides of the paper!\"" },
@@ -4635,7 +4635,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       {
         text: { id: "Mo melihat mata Abi basah. \"Abi menangis?\" \"Iya. Abi sedih karena rindu. Rasulullah ﷺ juga menangis ketika putranya wafat. Menangis itu tidak apa-apa.\"", en: "Mo saw that Abi's eyes were wet. \"Abi, are you crying?\" \"Yes. I'm sad because I miss him. The Prophet ﷺ cried too when his little son died. It's okay to cry.\"" },
         quote: { id: "\"Mata boleh menangis dan hati boleh bersedih, tetapi kami tidak mengucapkan kecuali yang diridai Tuhan kami.\" (HR. Bukhari)", en: "\"The eyes shed tears and the heart grieves, but we say only what pleases our Lord.\" (Bukhari)" },
-        scene: { focus: 340, bg: "living", mo: [{ who: "ayah", pose: "grateful-hug-sit", x: 290 }, { pose: "pose-14", x: 420 }] },
+        scene: { focus: 340, bg: "living", mo: [{ who: "ayah", pose: "hand-heart-kneel", x: 290 }, { pose: "pose-14", x: 420 }] },
       },
       {
         text: { id: "Di rumah Nenek, banyak orang datang untuk mendoakan Kakek. Ais menangis di pangkuan Umi. Umi membiarkannya menangis sampai lega.", en: "At Nenek's house, many people came to pray for Kakek. Ais cried in Umi's lap. Umi let her cry until she felt better." },
@@ -4737,7 +4737,7 @@ export const FAMILY_BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Di bukit, mereka berbaring di atas tikar dan menengadah ke atas… \"MASYA ALLAH!\" Langit penuh bintang!", en: "On the hill, they lay on a mat and looked up… \"MASYA ALLAH!\" The sky was full of stars!" },
-        scene: { focus: 350, bg: "hill", time: "night", props: [{ k: "mat", x: 360 }], mo: [{ pose: "pose-31", x: 330 }, { who: "ais", pose: "point-star", x: 440 }], fx: ["stars", "milkyway"] },
+        scene: { focus: 350, bg: "hill", time: "night", props: [{ k: "mat", x: 360 }], mo: [{ pose: "pose-18", x: 330 }, { who: "ais", pose: "point-star", x: 440 }], fx: ["stars", "milkyway"] },
       },
       {
         text: { id: "\"Garis bercahaya itu namanya Bima Sakti,\" kata Abi. \"Ada miliaran bintang di sana. Kalau lampu kota menyala, kita tidak bisa melihatnya.\"", en: "\"That glowing band is called the Milky Way,\" said Abi. \"There are billions of stars in it. When the city lights are on, we can't see it.\"" },

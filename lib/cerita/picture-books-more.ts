@@ -199,7 +199,7 @@ const RAW: PictureBook[] = [
       {
         text: { id: "Umi duduk di samping Mo. \"Rasulullah ﷺ mengajarkan, perut itu seperti rumah dengan tiga kamar: sepertiga untuk makanan, sepertiga untuk minum, dan sepertiga untuk napas.\"", en: "Umi sat beside Mo. \"The Prophet ﷺ taught that the tummy is like a house with three rooms: a third for food, a third for drink and a third for breathing.\"" },
         quote: { id: "\"Tidaklah anak Adam memenuhi wadah yang lebih buruk daripada perutnya. Cukuplah beberapa suap untuk menegakkan punggungnya. Jika harus lebih, maka sepertiga untuk makanannya, sepertiga untuk minumnya, dan sepertiga untuk napasnya.\" (HR. Tirmidzi 2380; hasan sahih)", en: "\"No human fills a vessel worse than his stomach. A few bites are enough to keep his back straight. If he must, then a third for food, a third for drink and a third for breath.\" (Tirmidhi 2380; hasan sahih)" },
-        scene: { focus: 380, bg: "icecreamshop", mo: [{ who: "umi", pose: "teach-book", x: 280 }, { pose: "pose-06", x: 400, move: "still" }] },
+        scene: { focus: 380, bg: "icecreamshop", mo: [{ who: "umi", pose: "kneel-smile", x: 280 }, { pose: "pose-06", x: 400, move: "still" }] },
       },
       {
         text: { id: "\"Jadi kamar napas Mo tadi penuh es krim,\" kata Mo. Umi tertawa. \"Iya! Makanya sesak.\"", en: "\"So my breathing room got filled with ice cream,\" said Mo. Umi laughed. \"Yes! That's why it felt so tight.\"" },
@@ -386,7 +386,7 @@ const RAW: PictureBook[] = [
       },
       {
         text: { id: "\"Allahu Akbar!\" Mo berdiri lurus di saf, di antara Abi dan Kak Adam. Rakaat pertama. Rakaat kedua. Mudah!", en: "\"Allahu Akbar!\" Mo stood straight in the row, between Abi and Kak Adam. First rakaat. Second rakaat. Easy!" },
-        scene: { focus: 380, bg: "mosque", time: "night", mo: [{ who: "adam", pose: "sholat-qiyam", x: 280 }, { pose: "pose-12", x: 400, move: "still" }] },
+        scene: { focus: 380, bg: "mosque", time: "night", mo: [{ who: "adam", pose: "sholat-qiyam", x: 280 }, { pose: "thank-you", x: 400, move: "still" }] },
       },
       {
         text: { id: "Rakaat keempat. Rakaat keenam. Kaki Mo mulai pegal. Ia menguap — haaam — lalu cepat-cepat menutup mulutnya.", en: "Fourth rakaat. Sixth rakaat. Mo's legs began to ache. He yawned — haaaw — then quickly covered his mouth." },
@@ -398,7 +398,7 @@ const RAW: PictureBook[] = [
       },
       {
         text: { id: "Saat salam, Mo duduk di sajadahnya… dan tanpa sadar ia tertidur. Kepalanya bersandar di dinding masjid. Zzz.", en: "At the salam, Mo sat down on his mat… and without meaning to, he fell asleep. His head rested against the mosque wall. Zzz." },
-        scene: { focus: 390, bg: "mosque", time: "night", props: [{ k: "mat", x: 400 }], mo: [{ pose: "pose-17", x: 390, move: "still" }], fx: ["zzz"] },
+        scene: { focus: 390, bg: "mosque", time: "night", props: [{ k: "mat", x: 400 }], mo: [{ pose: "pose-39", x: 390, move: "still" }], fx: ["zzz"] },
       },
       {
         text: { id: "Mo terbangun saat orang-orang membaca doa witir. Wajahnya memerah. \"Abi… Mo tertidur. Mo gagal.\"", en: "Mo woke up as everyone was reciting the witr dua. His face went red. \"Abi… I fell asleep. I failed.\"" },
