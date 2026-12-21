@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { STORE_FONT_VARS } from "@/lib/content/store-fonts";
-import { asset } from "@/lib/i18n/config";
+import { asset, kitAsset } from "@/lib/i18n/config";
 import {
   BUY_FOCUS, ADS, APP_ID, APP_URL, BIG_PICTURE, CALENDAR, CORE_MESSAGE, FOUNDATION, FUNNEL, GOALS, IDEAL, LINKS, PHASES, SERIES, TARGETS, THE_GOAL, VISION, CHANNELS, KPIS, MESSAGES, PERSONAS, POSITIONING, POST_CAPTIONS,
   REEL_SCRIPTS, RULES_DO, RULES_DONT, SEARCH_KEYWORDS, STORY_SETS, TEMPLATES, TIKTOK, TIKTOK_FIXES, TIKTOK_POSTING, TIKTOK_RISKS, TONE, type Bi,
@@ -294,7 +294,7 @@ export default function MarketingKit() {
               <div>
                 <div className="brand">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset("/app-store-kit/app-icon-1024.png")} alt="" width={44} height={44} />
+                  <img src={kitAsset("/app-store-kit/app-icon-1024.png")} alt="" width={44} height={44} />
                   Baby Mo · Marketing Kit
                 </div>
                 <h1>Baby Mo <span>Growth Strategy</span></h1>
@@ -511,10 +511,10 @@ export default function MarketingKit() {
                   <div className="ttv">
                     {(["id", "en"] as const).map((l) => (
                       <figure key={l}>
-                        <video src={asset(`/marketing-kit/tiktok/${v.files[l]}.mp4`)} poster={asset(`/marketing-kit/thumbs/${v.files[l]}.webp`)} controls playsInline preload="none" />
+                        <video src={kitAsset(`/marketing-kit/tiktok/${v.files[l]}.mp4`)} poster={kitAsset(`/marketing-kit/thumbs/${v.files[l]}.webp`)} controls playsInline preload="none" />
                         <figcaption>
                           <b>{l === "id" ? "Bahasa Indonesia" : "English"}</b> · {v.len[l]}<br />
-                          <a href={asset(`/marketing-kit/tiktok/${v.files[l]}.mp4`)} download>⬇ MP4</a> · <a href={asset(`/marketing-kit/tiktok/${v.files[l]}-cover.jpg`)} download>⬇ Cover</a>
+                          <a href={kitAsset(`/marketing-kit/tiktok/${v.files[l]}.mp4`)} download>⬇ MP4</a> · <a href={kitAsset(`/marketing-kit/tiktok/${v.files[l]}-cover.jpg`)} download>⬇ Cover</a>
                         </figcaption>
                       </figure>
                     ))}
@@ -543,12 +543,12 @@ export default function MarketingKit() {
                 <div className={`grid ${g.cls}`}>
                   {g.files.map((x) => (
                     <div className="tile" key={x.src}>
-                      <a href={asset("/" + x.src)} target="_blank" rel="noopener">
+                      <a href={kitAsset("/" + x.src)} target="_blank" rel="noopener">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={asset("/" + x.thumb)} alt={x.name} loading="lazy" />
+                        <img src={kitAsset("/" + x.thumb)} alt={x.name} loading="lazy" />
                       </a>
-                      {x.video ? <a className="play" href={asset("/" + x.src)} target="_blank" rel="noopener">▶ 12 s</a> : null}
-                      <a className="dl" href={asset("/" + x.src)} download data-file={x.file}>⬇ {x.name}</a>
+                      {x.video ? <a className="play" href={kitAsset("/" + x.src)} target="_blank" rel="noopener">▶ 12 s</a> : null}
+                      <a className="dl" href={kitAsset("/" + x.src)} download data-file={x.file}>⬇ {x.name}</a>
                     </div>
                   ))}
                 </div>

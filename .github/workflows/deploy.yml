@@ -46,6 +46,9 @@ jobs:
         run: |
           git clone -q --depth 1 --branch gh-pages https://github.com/roisa/island-craft.git /tmp/island-craft
           rm -rf /tmp/island-craft/.git /tmp/island-craft/CNAME /tmp/island-craft/.nojekyll
+          # Its App Store kit's full-size screenshots and ZIPs (about 46 MB) are linked from GitHub's raw files instead.
+          rm -rf /tmp/island-craft/appstore/full /tmp/island-craft/appstore/zip
+          sed -i 's#"\(full\|zip\)/#"https://raw.githubusercontent.com/roisa/island-craft/gh-pages/appstore/\1/#g' /tmp/island-craft/appstore/index.html
           mkdir -p out/island-craft
           cp -R /tmp/island-craft/. out/island-craft/
 
@@ -62,6 +65,14 @@ jobs:
             --exclude '/NurConnect/store/' --exclude '/NurConnect/store-kit/' --exclude '/NurConnect/tools/' \
             --exclude '/NurConnect/voice/compare/' --exclude '/MoFashionShow/' --exclude '/MoOceanExplorer/' \
             /tmp/mogames/ out/mogames/
+
+      # The heavy App Store / marketing kit files (about 366 MB) stay in the repo but are not published: the kit
+      # pages load them from GitHub's raw files (kitAsset() in lib/i18n/config.ts). Keep this list equal to KIT_OFFSITE.
+      - name: Keep heavy kit files off babymo.id
+        run: |
+          rm -rf out/app-store-kit/banners out/app-store-kit/raw out/app-store-kit/prev out/app-store-kit/creative
+          rm -rf out/marketing-kit/tiktok out/marketing-kit/reels
+          du -sh out
 
       - name: Stamp .nojekyll + CNAME on output
         run: |

@@ -26,6 +26,9 @@ jobs:
           git clone -q --depth 1 --branch gh-pages https://github.com/roisa/island-craft.git game
           GAME_SHA="$(git -C game rev-parse --short HEAD)"
           rm -rf game/.git game/CNAME game/.nojekyll
+          # Same as deploy.yml: the App Store kit's full-size files are linked from GitHub's raw files instead.
+          rm -rf game/appstore/full game/appstore/zip
+          sed -i 's#"\(full\|zip\)/#"https://raw.githubusercontent.com/roisa/island-craft/gh-pages/appstore/\1/#g' game/appstore/index.html
           rm -rf site/island-craft && mkdir -p site/island-craft && cp -R game/. site/island-craft/
           cd site
           git add -A island-craft

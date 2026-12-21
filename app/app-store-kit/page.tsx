@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { STORE_FONT_VARS } from "@/lib/content/store-fonts";
 import { LISTING, VERSION_HISTORY } from "@/lib/content/app-store-kit";
-import { asset } from "@/lib/i18n/config";
+import { asset, kitAsset } from "@/lib/i18n/config";
 
 /**
  * babymo.id/app-store-kit — team page for the App Store submission:
@@ -308,7 +308,7 @@ export default function AppStoreKit() {
         <main className="w">
           <div className="top">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/app-store-kit/app-icon-1024.png") + V} alt="Baby Mo app icon" width={84} height={84} />
+            <img src={kitAsset("/app-store-kit/app-icon-1024.png") + V} alt="Baby Mo app icon" width={84} height={84} />
             <div>
               <h1>Baby Mo · App Store Kit</h1>
               <p className="lead">Everything for the App Store Connect submission: screenshots at Apple&apos;s sizes, caption banners, and every listing field ready to copy. All facts are checked against the app.</p>
@@ -316,7 +316,7 @@ export default function AppStoreKit() {
           </div>
           <div className="bar">
             <button className="btn pri" data-zip="all" type="button">⬇ Download everything (ZIP)</button>
-            <a className="btn" href={asset("/app-store-kit/app-icon-1024.png") + V} download="baby-mo-app-icon-1024.png">App icon 1024 px</a>
+            <a className="btn" href={kitAsset("/app-store-kit/app-icon-1024.png") + V} download="baby-mo-app-icon-1024.png">App icon 1024 px</a>
           </div>
           <nav className="toc" aria-label="Sections">
             <a href="#screens">Screenshots</a><a href="#watch">Apple Watch</a><a href="#creative">Header &amp; search</a><a href="#listing">Listing text</a><a href="#history">What&apos;s New by version</a><a href="#info">App information</a>
@@ -339,14 +339,14 @@ export default function AppStoreKit() {
                 {g.files.map((f) => (
                   <div className="tile" key={f.src}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={asset("/" + f.thumb) + V} alt={f.name} loading="lazy" />
-                    <a href={asset("/" + f.src) + V} download data-file={f.src.split("/").pop()}>⬇ {f.name}</a>
+                    <img src={kitAsset("/" + f.thumb) + V} alt={f.name} loading="lazy" />
+                    <a href={kitAsset("/" + f.src) + V} download data-file={f.src.split("/").pop()}>⬇ {f.name}</a>
                     {(() => { const k = f.src.split("/").pop()!.replace(/\.jpg$/, "").split("-").slice(2).join("-");
                       if (f.src.includes("/duol-")) return null;
                       return ADDED.has(k) ? <span className="new">🆕 Versi 1.3: {CHANGE_NOTE[k]}</span>
                         : CHANGED.has(k) && existsSync(join(process.cwd(), "public", "app-store-kit", "prev", f.src.replace("app-store-kit/", ""))) ? (<>
                         <span className="new">✨ Baru: {CHANGE_NOTE[k]}</span>
-                        <a className="old" href={asset("/app-store-kit/prev/" + f.src.replace("app-store-kit/", ""))} download>↩ versi lama</a>
+                        <a className="old" href={kitAsset("/app-store-kit/prev/" + f.src.replace("app-store-kit/", ""))} download>↩ versi lama</a>
                       </>) : null; })()}
                   </div>
                 ))}
@@ -369,8 +369,8 @@ export default function AppStoreKit() {
                     return (
                       <div className="tile" key={file}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={asset(`/app-store-kit/watch/${file}`)} alt={`${s.name} (${lang.toUpperCase()})`} loading="lazy" />
-                        <a href={asset(`/app-store-kit/watch/${file}`)} download data-file={file}>⬇ {s.name}</a>
+                        <img src={kitAsset(`/app-store-kit/watch/${file}`)} alt={`${s.name} (${lang.toUpperCase()})`} loading="lazy" />
+                        <a href={kitAsset(`/app-store-kit/watch/${file}`)} download data-file={file}>⬇ {s.name}</a>
                       </div>
                     );
                   })}
@@ -396,8 +396,8 @@ export default function AppStoreKit() {
                     return (
                       <div className="tile" key={file}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={asset(`/app-store-kit/thumbs/${c.base}-${lang}.webp`)} alt={`${c.title} ${lang.toUpperCase()}`} loading="lazy" />
-                        <a href={asset(`/app-store-kit/creative/${file}`)} download data-file={file}>⬇ {lang === "id" ? "Bahasa Indonesia" : "English (U.S.)"}</a>
+                        <img src={kitAsset(`/app-store-kit/thumbs/${c.base}-${lang}.webp`)} alt={`${c.title} ${lang.toUpperCase()}`} loading="lazy" />
+                        <a href={kitAsset(`/app-store-kit/creative/${file}`)} download data-file={file}>⬇ {lang === "id" ? "Bahasa Indonesia" : "English (U.S.)"}</a>
                       </div>
                     );
                   })}
@@ -481,8 +481,8 @@ export default function AppStoreKit() {
               {(["en", "id"] as const).map((l) => (
                 <div className="tile" key={l}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={asset(`/app-store-kit/iap-review-${l}.png`) + V} alt={`Unlock everything screen (${l === "en" ? "English" : "Indonesian"})`} loading="lazy" width={1206} height={2622} />
-                  <a href={asset(`/app-store-kit/iap-review-${l}.png`) + V} download={`baby-mo-iap-review-${l}.png`} data-file={`baby-mo-iap-review-${l}.png`}>{l === "en" ? "English" : "Indonesia"} · PNG</a>
+                  <img src={kitAsset(`/app-store-kit/iap-review-${l}.png`) + V} alt={`Unlock everything screen (${l === "en" ? "English" : "Indonesian"})`} loading="lazy" width={1206} height={2622} />
+                  <a href={kitAsset(`/app-store-kit/iap-review-${l}.png`) + V} download={`baby-mo-iap-review-${l}.png`} data-file={`baby-mo-iap-review-${l}.png`}>{l === "en" ? "English" : "Indonesia"} · PNG</a>
                 </div>
               ))}
             </div>
@@ -493,8 +493,8 @@ export default function AppStoreKit() {
             <div className="grid">
               <div className="tile">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset("/app-store-kit/iap-promo-1024.png") + V} alt="Unlock everything promotional image" loading="lazy" width={1024} height={1024} />
-                <a href={asset("/app-store-kit/iap-promo-1024.png") + V} download="baby-mo-iap-promo-1024.png" data-file="baby-mo-iap-promo-1024.png">PNG · 1024 × 1024</a>
+                <img src={kitAsset("/app-store-kit/iap-promo-1024.png") + V} alt="Unlock everything promotional image" loading="lazy" width={1024} height={1024} />
+                <a href={kitAsset("/app-store-kit/iap-promo-1024.png") + V} download="baby-mo-iap-promo-1024.png" data-file="baby-mo-iap-promo-1024.png">PNG · 1024 × 1024</a>
               </div>
             </div>
           </section>

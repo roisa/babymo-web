@@ -67,3 +67,21 @@ export function asset(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
   return `${basePath}${clean}`;
 }
+
+/** Heavy App Store / marketing kit files (full-size screenshots, banners, creative, TikTok and Reels videos) are
+ *  not published on babymo.id, to keep the site under GitHub Pages' 1 GB limit: deploy.yml deletes these folders
+ *  from the build. The kit pages load them from the repo's raw files on GitHub instead. Keep this list equal to
+ *  the folders removed in deploy.yml. Everything else falls back to asset(). */
+const KIT_RAW = "https://raw.githubusercontent.com/roisa/babymo-web/main/public";
+const KIT_OFFSITE = [
+  "/app-store-kit/banners/",
+  "/app-store-kit/raw/",
+  "/app-store-kit/prev/",
+  "/app-store-kit/creative/",
+  "/marketing-kit/tiktok/",
+  "/marketing-kit/reels/",
+];
+export function kitAsset(path: string): string {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  return KIT_OFFSITE.some((dir) => clean.startsWith(dir)) ? `${KIT_RAW}${clean}` : asset(clean);
+}
