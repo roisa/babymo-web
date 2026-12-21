@@ -49,6 +49,20 @@ jobs:
           mkdir -p out/island-craft
           cp -R /tmp/island-craft/. out/island-craft/
 
+      # Mo Games lives at babymo.id/mogames/: the roisa/mogames repo (branch main) copied in, minus what the
+      # website does not need (App Store art, tools, iOS project, unfinished games), to stay under GitHub
+      # Pages' 1 GB limit. sync-mogames.yml refreshes it hourly between deploys. Keep both exclude lists equal.
+      - name: Add Mo Games at /mogames/
+        run: |
+          git clone -q --depth 1 --branch main https://github.com/roisa/mogames.git /tmp/mogames
+          mkdir -p out/mogames
+          rsync -a --delete \
+            --exclude '.git' --exclude '.github' --exclude 'CNAME' --exclude '.nojekyll' \
+            --exclude '/ios/' --exclude '/docs/' --exclude '/tools/' --exclude '/store/' --exclude '/store-kit/' \
+            --exclude '/NurConnect/store/' --exclude '/NurConnect/store-kit/' --exclude '/NurConnect/tools/' \
+            --exclude '/NurConnect/voice/compare/' --exclude '/MoFashionShow/' --exclude '/MoOceanExplorer/' \
+            /tmp/mogames/ out/mogames/
+
       - name: Stamp .nojekyll + CNAME on output
         run: |
           touch out/.nojekyll
