@@ -429,7 +429,7 @@ const RAW: PictureBook[] = [
       },
       {
         text: { id: "Poin terakhir. Bola Dio menyangkut di net. \"Game, set, and match — Adam!\" Kak Adam jatuh berlutut. \"Alhamdulillah!\"", en: "Match point. Dio's ball caught the net. \"Game, set and match — Adam!\" Kak Adam dropped to his knees. \"Alhamdulillah!\"" },
-        scene: { focus: 390, bg: "court-stadium", mo: [{ who: "adam", pose: "tennis-celebrate-1", seq: CELEBRATE, fps: 6, x: 400, move: "still" }], fx: ["confetti"] },
+        scene: { focus: 390, bg: "court-stadium", mo: [{ who: "adam", pose: "kneel-arms-open", x: 400, move: "still" }], fx: ["confetti"] },
       },
       {
         text: { id: "Lalu ia berlari ke net dan memeluk Dio. \"Pertandinganmu luar biasa. Kamu membuatku bermain lebih baik.\"", en: "Then he ran to the net and hugged Dio. \"You played amazingly. You made me play better.\"" },

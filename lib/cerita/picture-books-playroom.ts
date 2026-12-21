@@ -405,7 +405,7 @@ const RAW: PictureBook[] = [
       },
       {
         text: { id: "Lalu Komandan Abi duduk serius. \"Sekarang pelajaran pemadam sungguhan. Api itu panas dan berbahaya. Korek api, kompor, dan lilin bukan mainan. Kalau melihat api, jangan didekati — panggil orang dewasa.\"", en: "Then Chief Abi sat down seriously. \"Now a real firefighter lesson. Fire is hot and dangerous. Matches, stoves and candles are not toys. If you see fire, don't go near it — call a grown-up.\"" },
-        scene: { focus: 370, bg: "play-firefighter", mo: [{ who: "ayah", pose: "stern-gentle", x: 260 }, { pose: "pose-22", x: 400 }, { who: "ais", pose: "sit-chin-hands", x: 510, move: "still" }] },
+        scene: { focus: 370, bg: "play-firefighter", mo: [{ who: "ayah", pose: "teach-point-kneel", x: 260 }, { pose: "pose-22", x: 400 }, { who: "ais", pose: "sit-chin-hands", x: 510, move: "still" }] },
       },
       {
         text: { id: "\"Kalau ada asap, merangkak rendah di bawahnya, lalu keluar bersama-sama,\" kata Abi. Si kembar berlatih merangkak seperti kura-kura. Lucu sekali!", en: "\"If there's smoke, crawl low underneath it and get out together,\" said Abi. The twins practised crawling like turtles. It was so funny!" },

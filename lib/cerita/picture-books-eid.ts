@@ -313,7 +313,7 @@ const RAW: PictureBook[] = [
       },
       {
         text: { id: "Hari ketiga, Ais lemas. Ia duduk lesu di karpet. \"Ternyata puasa sendirian lebih berat daripada waktu Ramadan…\"", en: "On day three, Ais felt weak. She sat slumped on the rug. \"Fasting on my own is much harder than in Ramadan…\"" },
-        scene: { focus: 390, bg: "living", mo: [{ who: "ais", pose: "sit-chin-hands", x: 390, move: "still" }] },
+        scene: { focus: 390, bg: "living", mo: [{ who: "ais", pose: "sad-tears", x: 390, move: "still" }] },
       },
       {
         text: { id: "Mo melihat kembarannya sedih. Ia berpikir keras… berpikir… lalu, ting! Mo punya ide.", en: "Mo saw his twin looking sad. He thought hard… and harder… then, ding! Mo had an idea." },

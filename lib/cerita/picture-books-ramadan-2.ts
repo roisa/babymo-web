@@ -423,7 +423,7 @@ const RAW: PictureBook[] = [
           id: "\"Orang yang mahir membaca Al-Qur'an bersama para malaikat yang mulia lagi taat. Dan orang yang membaca Al-Qur'an dengan terbata-bata dan merasa kesulitan, baginya dua pahala.\" (HR. Bukhari 4937, Muslim 798)",
           en: "\"The one who is skilled in the Qur'an is with the noble, righteous scribes. And the one who reads it haltingly, finding it difficult, has a double reward.\" (Bukhari 4937, Muslim 798)",
         },
-        scene: { focus: 390, bg: "living", mo: [{ who: "adam", pose: "kneel-talk", x: 330 }, { pose: "pose-31", x: 450 }] },
+        scene: { focus: 390, bg: "living", mo: [{ who: "adam", pose: "hug-side", x: 330 }, { pose: "pose-31", x: 450 }] },
       },
       {
         text: { id: "\"Dua pahala? Untuk Mo yang belum lancar?\" Mo melompat tinggi. \"Yeyy! Mo semangat lagi!\"", en: "\"A double reward? For me, even though I'm not fluent yet?\" Mo jumped up high. \"Yay! I feel excited again!\"" },

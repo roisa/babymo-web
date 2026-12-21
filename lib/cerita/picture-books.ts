@@ -192,11 +192,11 @@ const BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Ia menempelkan hidungnya ke jendela. \"Umi, hujannya deras sekali! Aku nggak bisa main di luar.\"", en: "He pressed his nose to the window. \"Umi, it's raining so hard! I can't play outside.\"" },
-        scene: { bg: "living", time: "rain", focus: 560, props: [{ k: "teddy", x: 420 }], mo: [{ pose: "pose-37", x: 600 }] },
+        scene: { bg: "living", time: "rain", focus: 560, props: [{ k: "teddy", x: 420 }], mo: [{ pose: "pose-38", x: 600 }] },
       },
       {
         text: { id: "Umi duduk di sampingnya. \"Kalau hujan turun, itu waktu yang baik untuk berdoa, Mo.\"", en: "Umi sat down beside him. \"When rain falls, it's a good time to make du'a, Mo.\"" },
-        scene: { bg: "living", time: "rain", focus: 540, props: [{ k: "books", x: 680 }], mo: [{ pose: "pose-12", x: 560 }] },
+        scene: { bg: "living", time: "rain", focus: 515, props: [{ k: "books", x: 640 }], mo: [{ pose: "pose-12", x: 560 }, { who: "umi", pose: "kneel-smile", x: 475 }] },
       },
       {
         text: { id: "Umi mengajarinya doa: \"Allahumma shayyiban nafi'an\" — Ya Allah, jadikan hujan ini hujan yang bermanfaat.", en: "Umi taught him the du'a: \"Allahumma shayyiban nafi'an\" — O Allah, make this a beneficial rain." },
@@ -225,7 +225,7 @@ const BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Ciprat! Ciprat! Baby Mo melompat ke genangan air — hati-hati, pelan-pelan, supaya tidak terpeleset.", en: "Splash! Splash! Baby Mo jumped in the puddles — carefully, gently, so he wouldn't slip." },
-        scene: { bg: "garden", props: [{ k: "puddle", x: 400, s: 1.3 }, { k: "frog", x: 560 }], mo: [{ pose: "yeyy", x: 400, move: "hop" }], fx: ["bubbles"] },
+        scene: { bg: "garden", props: [{ k: "puddle", x: 400, s: 1.3 }, { k: "frog", x: 560 }], mo: [{ pose: "pose-11", x: 400, move: "hop" }], fx: ["bubbles"] },
       },
       {
         text: { id: "Lalu Baby Mo melihat ke langit… dan terdiam. \"Umi… lihat!\"", en: "Then Baby Mo looked up at the sky… and went quiet. \"Umi… look!\"" },
@@ -241,7 +241,7 @@ const BOOKS: PictureBook[] = [
       },
       {
         text: { id: "Baby Mo dan katak kecil memandangi pelangi bersama sampai warnanya pelan-pelan menghilang.", en: "Baby Mo and the little frog watched the rainbow together until its colours slowly faded." },
-        scene: { bg: "garden", time: "dusk", props: [{ k: "rainbow", x: 420, y: 260, s: 0.9 }, { k: "frog", x: 500 }], mo: [{ pose: "pose-12", x: 360 }] },
+        scene: { bg: "garden", time: "dusk", props: [{ k: "rainbow", x: 420, y: 260, s: 0.9 }, { k: "frog", x: 500 }], mo: [{ pose: "pose-18", x: 360 }] },
       },
       {
         text: { id: "Sejak hari itu, setiap hujan turun, Baby Mo yang pertama berdoa: \"Allahumma shayyiban nafi'an!\" Siapa yang senang saat hujan turun? 🌈", en: "From that day on, whenever it rained, Baby Mo was the first to pray: \"Allahumma shayyiban nafi'an!\" Who is happy when it rains? 🌈" },
