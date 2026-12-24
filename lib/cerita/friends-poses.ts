@@ -50,6 +50,16 @@ export const FRIEND_SCALE: Record<Friend, number> = { adam: 1.235, ayah: 1.87, u
 /** Baby Ais is drawn at 93% of Baby Mo: her hijab makes her head read ~8% bigger
  *  at the same size, and at 0.93 the twins' faces and heights match. */
 export const AIS_SCALE = 0.93;
+/** A few renders came out bigger or smaller than the rest of their set (face
+ *  width measured against the same character's other poses and checked by eye,
+ *  24 Dec 2026): this evens them out so the family keeps its sizes on every page.
+ *  Key = `${who}:${pose}`. */
+export const POSE_SCALE: Record<string, number> = {
+  "ais:peek-wall": 0.84, "ais:binoculars": 0.9, "ais:binoculars-2": 0.9,
+  "ayah:thumbs-up-stand": 1.12, "ayah:fix-toolbox": 0.9,
+  "umi:wave": 1.1,
+  "adam:tennis-oops-3": 0.92, "adam:pj-dua-bed": 0.92,
+};
 
 export const ADAM_POSES: FriendPose[] = [
   { name: "wave-hello", category: "greet", mood: "happy", use: "Standing, one hand up waving, big smile. Arrivals, hello, goodbye." },
