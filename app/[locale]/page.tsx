@@ -14,6 +14,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import AppStoreBadge from "@/components/AppStoreBadge";
+import { TwoWays } from "@/components/TwoWays";
 import { MobileNav } from "@/components/MobileNav";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
@@ -431,6 +432,9 @@ export default async function HomePage({
         </section>
 
         <StarDivider className="pt-14 sm:pt-16" />
+
+        {/* ── TWO WAYS TO PLAY — Baby Mo Web + the full iOS app + BabyMo Craft ── */}
+        <TwoWays lang={l} id="aplikasi" />
 
         {/* ── TERSIMPAN UNTUKMU — only renders if user has saves ── */}
         <SavedHomeSection locale={l} />

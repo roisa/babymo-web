@@ -386,6 +386,10 @@ html[data-lang="id"] .seg [data-set-lang="id"],html[data-lang="en"] .seg [data-s
 .faq details p{margin:0;padding:0 20px 18px;color:var(--soft);font-weight:600}
 
 /* final */
+.ways{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:820px){.ways{grid-template-columns:1fr 1.25fr}}
+.way{border-radius:32px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}.way h3{margin:2px 0 0;font-size:clamp(22px,2.6vw,28px);line-height:1.15}.way p{margin:6px 0 4px;color:var(--soft);font-weight:600;line-height:1.5}.way .cta{margin-top:auto;padding-top:10px}
+.way.main{box-shadow:0 0 0 2px rgba(45,140,255,.35),0 24px 50px -30px rgba(20,40,90,.5)}
+.way.craft{margin-top:16px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px}.way.craft img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}.way.craft>div:not(.cta){flex:1 1 260px}.way.craft .cta{margin:0;padding:0}
 .final{border-radius:44px;padding:48px 24px;text-align:center;position:relative;overflow:hidden}
 .final h2{font-size:clamp(34px,5.4vw,60px)}
 .final .cta{justify-content:center}
@@ -402,24 +406,19 @@ const AppleLogo = () => (
 );
 
 function StoreButton() {
-  const inner = (
-    <>
+  return (
+    <a className="btn store" href={APP_STORE_URL ?? "https://apps.apple.com/app/baby-mo-islamic-kids-games/id6831891898"}>
       <AppleLogo />
       <span>
-        <small><span data-l="id">{APP_STORE_URL ? "Unduh di" : "Segera di"}</span><span data-l="en">{APP_STORE_URL ? "Download on the" : "Coming soon to the"}</span></small>
+        <small><span data-l="id">Unduh di</span><span data-l="en">Download on the</span></small>
         <span className="big">App Store</span>
       </span>
-    </>
-  );
-  return APP_STORE_URL ? (
-    <a className="btn store" href={APP_STORE_URL}>{inner}</a>
-  ) : (
-    <span className="btn store soon" aria-disabled="true">{inner}</span>
+    </a>
   );
 }
 
 const TryButton = () => (
-  <a className="btn glass" href="https://play.babymo.id/">🎮 <B t={{ id: "Coba di browser", en: "Try it in your browser" }} /></a>
+  <a className="btn glass" href="https://play.babymo.id/">🎮 <B t={{ id: "Main game gratis di browser", en: "Play free games in the browser" }} /></a>
 );
 
 /* ───────────────────────── page ───────────────────────── */
@@ -461,7 +460,7 @@ export default function AppMarketingPage() {
           <header className="hero">
             <div className="wrap hg">
               <div>
-                <span className="chip glass"><b><B t={{ id: "Baru", en: "New" }} /></b><B t={{ id: "iPhone · iPad · Apple Watch", en: "iPhone · iPad · Apple Watch" }} /></span>
+                <span className="chip glass"><b><B t={{ id: "Sudah di App Store", en: "Now on the App Store" }} /></b><B t={{ id: "iPhone · iPad · Apple Watch", en: "iPhone · iPad · Apple Watch" }} /></span>
                 <h1>
                   <span data-l="id">Belajar Islam <span className="g">sambil bermain.</span></span>
                   <span data-l="en">Learn Islam <span className="g">through play.</span></span>
@@ -726,6 +725,7 @@ export default function AppMarketingPage() {
                     <li><B t={{ id: "Aplikasi Apple Watch sudah termasuk", en: "The Apple Watch app is included" }} /></li>
                     <li><B t={{ id: "Tanpa langganan, tanpa pembelian dalam aplikasi", en: "No subscription, no in-app purchases" }} /></li>
                     <li><B t={{ id: "Tanpa iklan, tanpa akun, bisa offline", en: "No ads, no account, works offline" }} /></li>
+                    <li><B t={{ id: "Kontrol orang tua: gerbang orang tua, batas waktu bermain, profil tiap anak", en: "Parental controls: grown-up gate, play-time limit, a profile for each child" }} /></li>
                   </ul>
                   <div className="cta"><StoreButton /><TryButton /></div>
                   <p style={{ margin: 0, color: "var(--soft)", fontSize: 14, fontWeight: 600 }}>
@@ -755,6 +755,42 @@ export default function AppMarketingPage() {
               <p className="c" style={{ marginTop: 16 }}>
                 <a href={asset("/support/")}><B t={{ id: "Semua pertanyaan di halaman Bantuan →", en: "All questions on the Support page →" }} /></a>
               </p>
+            </div>
+          </section>
+
+          {/* ── two ways + BabyMo Craft (owner, 24 Dec 2026) ── */}
+          <section id="dua-cara" style={{ paddingTop: 20 }}>
+            <div className="wrap">
+              <div className="c">
+                <div className="eyebrow"><B t={{ id: "Pilih caranya", en: "Choose your way" }} /></div>
+                <h2><B t={{ id: "Tenang untuk orang tua, siap dipakai untuk si kecil.", en: "Peace of mind for parents, ready to use for your child." }} /></h2>
+              </div>
+              <div className="ways">
+                <div className="way glass">
+                  <div className="eyebrow">Browser</div>
+                  <h3>Baby Mo Web</h3>
+                  <p><B t={{ id: "Coba game islami langsung di browser. Tanpa perlu instal.", en: "Try Islamic games directly in the browser. No installation required." }} /></p>
+                  <div className="cta"><TryButton /></div>
+                </div>
+                <div className="way glass main">
+                  <div className="eyebrow">iPhone · iPad</div>
+                  <h3><B t={{ id: "Baby Mo iOS — Pengalaman Lengkap", en: "Baby Mo iOS — Full Experience" }} /></h3>
+                  <p><B t={{ id: "Semua 19 game, bisa offline, aplikasi asli untuk iPhone & iPad, kontrol orang tua, tanpa iklan, dan sekali bayar.", en: "All 19 games, offline access, a native iPhone & iPad experience, parental controls, no advertisements and a one-time payment." }} /></p>
+                  <div className="cta"><StoreButton /></div>
+                </div>
+              </div>
+              <div className="way glass craft">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset("/island-craft/img/icon-180.png")} alt="" width={72} height={72} loading="lazy" />
+                <div>
+                  <h3><B t={{ id: "Juga dari Baby Mo: BabyMo Craft", en: "Also from Baby Mo: BabyMo Craft" }} /></h3>
+                  <p><B t={{ id: "Petualangan di pulau sambil belajar huruf hijaiyah, Iqro, sholat, dan bahasa Inggris.", en: "An island adventure where children learn the hijaiyah letters, Iqro, prayer and English." }} /></p>
+                </div>
+                <div className="cta">
+                  <a className="btn store" href="https://apps.apple.com/app/babymo-craft/id6833815711"><AppleLogo /><span><small><span data-l="id">Unduh di</span><span data-l="en">Download on the</span></small><span className="big">App Store</span></span></a>
+                  <a className="btn glass" href={asset("/island-craft/mocraft/")}><B t={{ id: "Tentang BabyMo Craft", en: "About BabyMo Craft" }} /></a>
+                </div>
+              </div>
             </div>
           </section>
 

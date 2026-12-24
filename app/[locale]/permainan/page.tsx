@@ -15,7 +15,7 @@ import { AppIcon } from "@/components/AppIcon";
 import { ParentPanel } from "@/components/ParentPanel";
 import { GAME_GROUPS, GAME_PROMO } from "@/lib/content/game-promo";
 import { asset } from "@/lib/i18n/config";
-import AppStoreBadge from "@/components/AppStoreBadge";
+import { TwoWays } from "@/components/TwoWays";
 
 const HUB = "https://play.babymo.id/";
 
@@ -239,28 +239,8 @@ export default async function GamesIndex({
           );
         })}
 
-        {/* ── The app ── */}
-        <section className="mb-16 overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#E8F4FF,#F1EAFF_55%,#E9FAF0)] p-6 dark:bg-[linear-gradient(135deg,#16263A,#231D38_55%,#152A20)] sm:p-10" aria-labelledby="app-cta">
-          <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="text-[13px] font-extrabold uppercase tracking-wide text-[#2D8CFF]">iPhone · iPad · Apple Watch</p>
-              <h2 id="app-cta" className="font-display mt-1 text-[28px] leading-tight text-ink sm:text-[34px]">
-                {l === "id" ? "Semua game ini juga ada di aplikasi Baby Mo." : "All these games are in the Baby Mo app too."}
-              </h2>
-              <p className="mt-2 max-w-xl text-[15.5px] leading-relaxed text-ink-soft">
-                {l === "id"
-                  ? "Bisa offline, tanpa iklan, tanpa akun — plus doa yang dibacakan, tasbih, dan jadwal sholat di Apple Watch."
-                  : "Works offline, no ads, no account — plus du'as read aloud, tasbih and prayer times on Apple Watch."}
-              </p>
-            </div>
-            <div className="flex flex-col items-start gap-3 md:items-center">
-              <AppStoreBadge lang={l} className="tap" />
-              <a href={asset("/app/")} className="tap text-[14.5px] font-bold text-[#2D8CFF] underline-offset-4 hover:underline">
-                {l === "id" ? "Lihat aplikasinya" : "See the app"} →
-              </a>
-            </div>
-          </div>
-        </section>
+        {/* ── Two ways to play: the web games here, the full experience in the iOS app ── */}
+        <TwoWays lang={l} bare />
 
         {/* ── For parents ── */}
         <ParentPanel locale={l} hint={l === "id" ? "Kenapa game Baby Mo aman untuk si kecil" : "Why Baby Mo games are safe for little ones"}>
