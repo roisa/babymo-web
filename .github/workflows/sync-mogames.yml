@@ -29,7 +29,7 @@ jobs:
           mkdir -p site/mogames
           rsync -a --delete \
             --exclude '.git' --exclude '.github' --exclude 'CNAME' --exclude '.nojekyll' \
-            --exclude '/ios/' --exclude '/docs/' --exclude '/tools/' --exclude '/store/' --exclude '/store-kit/' \
+            --exclude '/ios/' --exclude '/docs/' --exclude '/tools/' --exclude '/store/raw/' \
             --exclude '/NurConnect/store/' --exclude '/NurConnect/store-kit/' --exclude '/NurConnect/tools/' \
             --exclude '/NurConnect/voice/compare/' --exclude '/MoFashionShow/' --exclude '/MoOceanExplorer/' \
             game/ site/mogames/
