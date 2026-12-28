@@ -55,13 +55,14 @@ jobs:
       # Mo Games lives at babymo.id/mogames/: the roisa/mogames repo (branch main) copied in, minus what the
       # website does not need (App Store art, tools, iOS project, unfinished games), to stay under GitHub
       # Pages' 1 GB limit. sync-mogames.yml refreshes it hourly between deploys. Keep both exclude lists equal.
+      # The store kit page (/mogames/store-kit/) is published, but its pictures (/store/) are not: the kit loads them from GitHub.
       - name: Add Mo Games at /mogames/
         run: |
           git clone -q --depth 1 --branch main https://github.com/roisa/mogames.git /tmp/mogames
           mkdir -p out/mogames
           rsync -a --delete \
             --exclude '.git' --exclude '.github' --exclude 'CNAME' --exclude '.nojekyll' \
-            --exclude '/ios/' --exclude '/docs/' --exclude '/tools/' --exclude '/store/' --exclude '/store-kit/' \
+            --exclude '/ios/' --exclude '/docs/' --exclude '/tools/' --exclude '/store/' \
             --exclude '/NurConnect/store/' --exclude '/NurConnect/store-kit/' --exclude '/NurConnect/tools/' \
             --exclude '/NurConnect/voice/compare/' --exclude '/MoFashionShow/' --exclude '/MoOceanExplorer/' \
             /tmp/mogames/ out/mogames/
