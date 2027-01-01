@@ -439,7 +439,7 @@ export default async function HomePage({
             BabyMo Craft gets its own band (owner, 1 Jan 2027). */}
         <div className="mx-auto max-w-6xl px-5 pt-4 sm:px-7">
           <Reveal>
-            <CraftPromo lang={l} />
+            <CraftPromo lang={l} soft />
           </Reveal>
         </div>
 

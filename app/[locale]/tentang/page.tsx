@@ -284,8 +284,8 @@ export default async function AboutPage({
             </Reveal>
             <div className="mt-6 grid items-start gap-8 md:grid-cols-[auto_1fr]">
               <TrailerVideo
-                src={asset(`/assets/tentang/trailer-${l}-540-v2.mp4`)}
-                poster={asset(`/assets/tentang/trailer-${l}-poster-v2.jpg`)}
+                src={asset(`/assets/tentang/trailer-${l}-540-v3.mp4`)}
+                poster={asset(`/assets/tentang/trailer-${l}-poster-v3.jpg`)}
                 label={c.videoLabel}
                 soundOn={c.soundOn}
                 soundOff={c.soundOff}

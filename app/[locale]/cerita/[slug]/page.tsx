@@ -25,7 +25,7 @@ import { getDoaBySlug } from "@/lib/content/doa";
 import { getHadithBySlug } from "@/lib/content/hadith";
 import { getParentingBySlug } from "@/lib/content/parenting";
 import { labelize } from "@/lib/labelize";
-import { AppPlug } from "@/components/AppPlug";
+import { AppLine, AppPlug } from "@/components/AppPlug";
 import { seriesOf, ageOf } from "@/lib/cerita/series";
 
 export async function generateStaticParams() {
@@ -219,6 +219,7 @@ export default async function CatatanDetail({
               card={card}
             />
           )}
+          {isStory && <AppLine lang={l} story className="mt-2" />}
         </header>
 
         <div className="catatan-body">
@@ -332,7 +333,7 @@ export default async function CatatanDetail({
           </section>
         )}
 
-        <AppPlug lang={l} topic={isStory ? "story" : "general"} className="mt-12" />
+        {!isStory && <AppPlug lang={l} topic="general" className="mt-12" />}
 
         <hr className="my-12 border-hairline" />
 
