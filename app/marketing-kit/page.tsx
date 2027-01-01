@@ -492,7 +492,7 @@ export default function MarketingKit() {
           </section>
 
           <section className="sec" id="trailer">
-            <Sh c="#12A15A" icon="🎬" t="Baby Mo app trailer" small="34 s · 1080 × 1920 · MP4 · with sound" />
+            <Sh c="#12A15A" icon="🎬" t="Baby Mo app trailer" small="37 s · 1080 × 1920 · MP4 · with sound" />
             <p className="lead">One video for the whole app, recorded from the real app: Mo says salam → Hub → Doa Harian (the waking-up du&apos;a is read aloud) → Wudhu → Sholat → Cerita Mo → Dreamtime → end card with the App Store button. No music: Mo&apos;s read-aloud lines plus soft sounds. Use it as the pinned post, the App Store link ad, a Reel or a TikTok (turn on TikTok&apos;s “Promotional content” label there). Made with <code>tools/trailer/build.sh</code>; re-run it after big app changes.</p>
             <div className="cards three" style={{ marginTop: 14 }}>
               <div className="card tt">
@@ -502,7 +502,7 @@ export default function MarketingKit() {
                     <figure key={l}>
                       <video src={kitAsset(`/marketing-kit/reels/trailer-${l}-baby-mo.mp4`)} poster={kitAsset(`/marketing-kit/reels/trailer-${l}-baby-mo-cover.jpg`)} controls playsInline preload="none" />
                       <figcaption>
-                        <b>{l === "id" ? "Bahasa Indonesia" : "English"}</b> · 34 s<br />
+                        <b>{l === "id" ? "Bahasa Indonesia" : "English"}</b> · 37 s<br />
                         <a href={kitAsset(`/marketing-kit/reels/trailer-${l}-baby-mo.mp4`)} download>⬇ MP4</a> · <a href={kitAsset(`/marketing-kit/reels/trailer-${l}-baby-mo-cover.jpg`)} download>⬇ Cover</a>
                       </figcaption>
                     </figure>

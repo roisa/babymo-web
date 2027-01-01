@@ -118,3 +118,60 @@ export function CraftPromo({ lang, className = "" }: { lang: "id" | "en"; classN
     </section>
   );
 }
+
+const MINI = {
+  id: {
+    surah: "Belajar surat pendek sambil berpetualang",
+    letters: "Belajar huruf hijaiyah sambil berpetualang",
+    sub: "Di BabyMo Craft, si kecil mencari 28 huruf hijaiyah di pulau, belajar Iqro sampai surat pendek (Al-Fatihah, Al-Ikhlas, Al-Falaq, An-Nas, Al-‘Asr, Al-Kautsar), dan setiap huruf, kata, dan ayat dibacakan.",
+  },
+  en: {
+    surah: "Learn the short surahs on an island adventure",
+    letters: "Learn the hijaiyah letters on an island adventure",
+    sub: "In BabyMo Craft, children find all 28 hijaiyah letters on the island and read Iqro up to the short surahs (Al-Fatihah, Al-Ikhlas, Al-Falaq, An-Nas, Al-‘Asr, Al-Kautsar), with every letter, word and ayah read aloud.",
+  },
+};
+
+/** Smaller Craft box for the hijaiyah / short-surah articles and the surah pages. */
+export function CraftMini({ lang, topic = "letters", className = "" }: { lang: "id" | "en"; topic?: "letters" | "surah"; className?: string }) {
+  const t = T[lang];
+  const m = MINI[lang];
+  const page = asset(CRAFT_PAGE);
+  return (
+    <aside className={`overflow-hidden rounded-[24px] border border-hairline bg-[linear-gradient(160deg,#DDF1FF_0%,#E9F8EC_65%,#FFF6DC_100%)] dark:bg-[linear-gradient(160deg,#142A3A_0%,#16281D_65%,#2A2414_100%)] ${className}`}>
+      <a href={page} className="tap block">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={asset(`/assets/craft/${lang}-${topic === "surah" ? "iqro" : "letters"}-v1.webp`)}
+          alt={m[topic]}
+          width={480}
+          height={360}
+          loading="lazy"
+          className="block aspect-[16/7] h-auto w-full object-cover object-center"
+        />
+      </a>
+      <div className="p-5 sm:p-6">
+        <p className="flex items-center gap-2 text-[12.5px] font-extrabold uppercase tracking-wide text-[#2D8CFF]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset("/assets/craft/icon-v1.png")} alt="" width={24} height={24} className="h-6 w-6 rounded-[7px]" />
+          BabyMo Craft · {t.chip}
+        </p>
+        <p className="font-display mt-2 text-[21px] font-medium leading-snug text-ink">{m[topic]}</p>
+        <p className="mt-2 text-[14.5px] leading-relaxed text-ink-soft">{m.sub}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <a href={page} className="tap inline-flex min-h-[44px] items-center rounded-full bg-brave px-4 text-[14.5px] font-bold text-paper hover:bg-brave-deep">
+            {t.more} →
+          </a>
+          <a href={CRAFT_APP_URL} aria-label={`${t.small} App Store: BabyMo Craft`} className="tap inline-flex min-h-[44px] items-center gap-2 rounded-[12px] bg-black px-3.5 text-white hover:bg-[#1c1c1e]">
+            <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true" fill="currentColor"><path d={APPLE} /></svg>
+            <span className="text-left">
+              <small className="block text-[9.5px] font-semibold leading-none opacity-85">{t.small}</small>
+              <span className="block text-[14.5px] font-bold leading-[1.15]">App Store</span>
+            </span>
+          </a>
+        </div>
+        <p className="mt-3 text-[12.5px] font-semibold text-whisper">{t.safe}</p>
+      </div>
+    </aside>
+  );
+}

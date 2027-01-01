@@ -14,6 +14,7 @@ import { breadcrumbSchema, graph } from "@/lib/seo/schemas";
 import { getAllSurah, getSurahBySlug } from "@/lib/content/surah";
 import { getCatatanBySurah } from "@/lib/content/catatan";
 import { RelatedStories } from "@/components/RelatedStories";
+import { CraftMini } from "@/components/CraftPromo";
 
 export async function generateStaticParams() {
   const out: { locale: string; slug: string }[] = [];
@@ -199,6 +200,8 @@ export default async function SurahDetail({
             <dd className="mt-1 text-ink">{s.ayahCount}</dd>
           </div>
         </dl>
+
+        <CraftMini lang={l} topic="surah" className="mt-10" />
 
         <RelatedStories locale={l} stories={getCatatanBySurah(slug)} />
       </main>

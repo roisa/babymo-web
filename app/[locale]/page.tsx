@@ -39,6 +39,7 @@ import {
 } from "@/lib/islamic-calendar";
 import { labelize } from "@/lib/labelize";
 import { CraftPromo } from "@/components/CraftPromo";
+import { APP_STORE_URL } from "@/lib/content/store-pages";
 import { StoryArt } from "@/components/story-art/StoryArt";
 import { illusFor } from "@/lib/cerita/illus";
 import { ageOf } from "@/lib/cerita/series";
@@ -359,6 +360,14 @@ export default async function HomePage({
                         {l === "id" ? "Lembar aktivitas" : "Activity sheets"}
                       </Link>
                     </div>
+                    <a
+                      href={APP_STORE_URL ?? asset("/app/")}
+                      className="tap mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-paper/85 py-1.5 pl-1.5 pr-4 text-[13.5px] font-semibold text-ink-soft shadow-sm hover:text-ink dark:bg-paper-2/80"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={asset("/assets/baby-mo-app-icon-v1.png")} alt="" width={30} height={30} loading="lazy" className="h-[30px] w-[30px] rounded-[8px]" />
+                      {l === "id" ? "Gratis online di sini · offline di mana saja dengan aplikasi" : "Free online here · offline anywhere with the app"} →
+                    </a>
                   </div>
                   <div className="grid grid-cols-3 gap-2.5">
                     {allGames.slice(0, 6).map((g) => (

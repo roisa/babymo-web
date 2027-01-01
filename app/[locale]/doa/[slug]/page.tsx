@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppPlug } from "@/components/AppPlug";
 import { ParentPanel } from "@/components/ParentPanel";
 import { AppIcon } from "@/components/AppIcon";
 import { doaEmoji, doaTile } from "@/lib/doa-emoji";
@@ -250,6 +251,8 @@ export default async function DoaDetail({
             </div>
           </section>
         )}
+
+        <AppPlug lang={l} topic="doa" className="mt-14" />
 
         <RelatedStories locale={l} type="doa" slug={slug} />
 

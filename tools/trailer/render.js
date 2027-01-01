@@ -1,8 +1,9 @@
 // node render.js <lang> <app-www> <clips-dir> <icon.png> <outdir> [t]  → outdir/00001.png … at 30 fps (or one frame at t)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const [L,APP,CL,ICON,OUT,ONE]=process.argv.slice(2);
+const [L,APP,CL,ICON,OUT,ONE,CRAFT]=process.argv.slice(2);
+const CR=CRAFT||path.resolve(__dirname,'../../public/assets/craft');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
- const u='file://'+path.resolve(__dirname,'trailer.html')+`?lang=${L}&app=file://${path.resolve(APP)}&clips=file://${path.resolve(CL)}&icon=file://${path.resolve(ICON)}`;
+ const u='file://'+path.resolve(__dirname,'trailer.html')+`?lang=${L}&app=file://${path.resolve(APP)}&clips=file://${path.resolve(CL)}&icon=file://${path.resolve(ICON)}&craft=file://${path.resolve(CR)}`;
  p.on('pageerror',e=>console.log('ERR',e.message));
  const LS={};for(const d of fs.readdirSync(CL))if(d.startsWith(L+'-')&&fs.existsSync(path.join(CL,d,'list.txt')))LS[d.slice(L.length+1)]=fs.readFileSync(path.join(CL,d,'list.txt'),'utf8');
  await p.goto(u);const CFG=JSON.parse(fs.readFileSync(path.join(__dirname,'scenes.json'),'utf8'));
