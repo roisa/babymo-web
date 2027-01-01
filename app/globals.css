@@ -1475,3 +1475,25 @@ html.dark .parent-card { background: #2E2820; border-color: #8A5A34; }
 .continue-meta{font-size:13px;color:var(--color-whisper)}
 .continue-go{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sec-deep,#1E8C53);color:#fff;font-weight:800}
 .notes-more>summary{list-style:none;display:table;margin:0 auto;cursor:pointer}.notes-more>summary::-webkit-details-marker{display:none}.notes-more[open]>summary{display:none}
+
+/* ─── About page: Mo breathes, hops when tapped; bubbles pop (transform/opacity only) ── */
+@keyframes ab-breathe { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.5%) scale(1.015); } }
+@keyframes ab-hop {
+  0% { transform: translateY(0) scale(1,1); }
+  18% { transform: translateY(2%) scale(1.06,.94); }
+  45% { transform: translateY(-16%) scale(.97,1.04) rotate(-3deg); }
+  70% { transform: translateY(0) scale(1.04,.96); }
+  100% { transform: translateY(0) scale(1,1); }
+}
+@keyframes ab-pop { 0% { opacity: 0; transform: translateY(6px) scale(.9); } 100% { opacity: 1; transform: none; } }
+@keyframes ab-nudge { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,-5px); } }
+@keyframes ab-sway { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-0.6%); } }
+.ab-breathe { transform-origin: 50% 100%; animation: ab-breathe 3.2s ease-in-out infinite; }
+.ab-hop { transform-origin: 50% 100%; animation: ab-hop .7s cubic-bezier(.3,.7,.4,1) both; }
+.ab-pop { animation: ab-pop .28s cubic-bezier(.3,.7,.4,1.4) both; }
+.ab-nudge { animation: ab-nudge 1.6s ease-in-out infinite; }
+.ab-sway { animation: ab-sway 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ab-breathe, .ab-nudge, .ab-sway { animation: none; }
+  .ab-hop { animation-duration: .01s; }
+}
