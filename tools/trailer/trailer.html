@@ -72,7 +72,7 @@ html+=`<div class="sc" id="in"><div class="bg" style="background:radial-gradient
  <img class="mo" id="inMo" src="${A}/baby-mo-poses/baby-mo-pose-01.png" style="top:760px;width:1000px;margin-left:-500px"></div>`;
 T.sc.forEach((s,i)=>{const k=s[0],P=PAL[k],dark=k=='dream';
  html+=`<div class="sc" id="s${i}"><div class="bg" style="background:linear-gradient(165deg,${P[0]} 0%,${P[1]} 55%,${P[2]} 100%)"></div>${dots(18,i*31+5,dark?'#ffffff':'#ffffff')}
- <div class="cap" style="color:${dark?'#F7F4EC':'#152230'}"><div class="chip" style="${dark?'background:#343b7a;color:#fff':''}"><span style="width:16px;height:16px;border-radius:50%;background:${dark?'#FDBA74':'#22a35a'}"></span>${s[1]}</div><div class="h">${s[2]}</div><div class="s">${s[3]}</div></div>
+ <div class="cap" style="color:${dark?'#F7F4EC':'#152230'}"><div class="chip" style="${dark?'background:#343b7a;color:#fff':''}"><img src="${Q.get('icon')}" alt="">${s[1]}</div><div class="h">${s[2]}</div><div class="s">${s[3]}</div></div>
  <div class="ph"><div class="scr"><img></div></div></div>`});
 // BabyMo Craft slide (owner, 1 Jan 2027): the island game, right before the end card
 html+=`<div class="sc" id="cr"><div class="bg" style="background:linear-gradient(165deg,#DDF1FF 0%,#E3F6EA 55%,#FFF4CF 100%)"></div>${dots(18,77,'#ffffff')}

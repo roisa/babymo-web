@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { asset } from "@/lib/i18n/config";
 import { APP_STORE_URL } from "@/lib/content/store-pages";
 
@@ -6,7 +9,10 @@ import { APP_STORE_URL } from "@/lib/content/store-pages";
  * A small box at the end of story, du'a, article and learning pages. The first
  * line is matched to the page (topic). Web games on play.babymo.id are free;
  * never state the app's price here (Apple shows it per country).
+ * Shown in full on the first page of a visit only; on later pages it is a
+ * single line (owner, 1 Jan 2027: promote without looking like an ad).
  */
+const SEEN = "bm_site_plug";
 
 type Topic = "story" | "doa" | "game" | "learn" | "general";
 
@@ -71,9 +77,37 @@ function Plane() {
   );
 }
 
+const STORE = APP_STORE_URL || "https://apps.apple.com/app/baby-mo-islamic-kids-games/id6831891898";
+
+const LINE = {
+  id: { story: "Di aplikasi Baby Mo, cerita dibacakan dan gambarnya bisa disentuh", other: "Bisa offline di aplikasi Baby Mo" },
+  en: { story: "In the Baby Mo app, stories are read aloud and the pictures are tappable", other: "Works offline in the Baby Mo app" },
+};
+
+/** One quiet line with the app icon (story pages, and the app box after the first page of a visit). */
+export function AppLine({ lang, story = false, className = "" }: { lang: "id" | "en"; story?: boolean; className?: string }) {
+  return (
+    <a href={asset("/app/")} className={`tap inline-flex min-h-[44px] items-center gap-2.5 text-[14px] font-semibold text-whisper hover:text-ink ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={asset("/assets/baby-mo-app-icon-v1.png")} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 shrink-0 rounded-[8px]" />
+      <span>{LINE[lang][story ? "story" : "other"]} →</span>
+    </a>
+  );
+}
+
 export function AppPlug({ lang, topic = "general", className = "" }: { lang: "id" | "en"; topic?: Topic; className?: string }) {
+  const [short, setShort] = useState(false);
+  useEffect(() => {
+    try {
+      const page = location.pathname;
+      const seen = sessionStorage.getItem(SEEN);
+      if (seen && seen !== page) setShort(true);
+      else sessionStorage.setItem(SEEN, page);
+    } catch {}
+  }, []);
+  if (short) return <div className={className}><AppLine lang={lang} story={topic === "story"} /></div>;
   const t = T[lang];
-  const store = APP_STORE_URL || "https://apps.apple.com/app/baby-mo-islamic-kids-games/id6831891898";
+  const store = STORE;
   return (
     <aside className={`rounded-[26px] border border-hairline bg-[linear-gradient(150deg,#E9F8EE_0%,#EAF3FF_60%,#FFF6DF_100%)] p-5 shadow-[0_18px_40px_-28px_rgba(20,60,40,.5)] dark:bg-[linear-gradient(150deg,#15291D_0%,#152437_60%,#2A2414_100%)] sm:p-7 ${className}`}>
       <div className="flex items-center gap-3">

@@ -16,6 +16,8 @@ const T = {
   id: {
     chip: "Juga dari Baby Mo",
     h: "BabyMo Craft: petualangan pulau sambil belajar",
+    softChip: "Untuk si kecil yang sudah lebih besar",
+    softH: "Siap bertualang? Ajak ke pulau BabyMo Craft",
     sub: "Si kecil menjelajah pulau bersama Baby Mo, menemukan 28 huruf hijaiyah, belajar Iqro sampai surat pendek, sholat berjamaah di masjid desa, dan mengenal bahasa Inggris serta berhitung di sepanjang jalan.",
     pills: ["28 huruf hijaiyah", "Iqro & surat pendek", "Wudhu & sholat", "Bahasa Inggris & berhitung"],
     shots: [["letters", "Huruf hijaiyah"], ["iqro", "Iqro & surat pendek"], ["prayer", "Cara sholat"]],
@@ -27,6 +29,8 @@ const T = {
   en: {
     chip: "Also from Baby Mo",
     h: "BabyMo Craft: an island adventure that teaches",
+    softChip: "For a slightly older child",
+    softH: "Ready for an adventure? Take them to the BabyMo Craft island",
     sub: "Children explore a cozy island with Baby Mo, find all 28 hijaiyah letters, read up to short surahs, pray with the village at the masjid, and pick up English and maths along the way.",
     pills: ["28 hijaiyah letters", "Iqro & short surahs", "Wudu & prayer", "English & maths"],
     shots: [["letters", "Hijaiyah letters"], ["iqro", "Iqro & short surahs"], ["prayer", "How to pray"]],
@@ -40,7 +44,8 @@ const T = {
 const APPLE =
   "M16.37 12.3c-.02-2.22 1.82-3.29 1.9-3.34-1.04-1.52-2.65-1.72-3.22-1.75-1.36-.14-2.67.81-3.36.81-.7 0-1.76-.79-2.9-.77-1.49.02-2.87.87-3.64 2.2-1.56 2.7-.4 6.68 1.11 8.87.74 1.07 1.62 2.27 2.77 2.23 1.12-.05 1.54-.72 2.89-.72 1.34 0 1.73.72 2.9.7 1.2-.02 1.96-1.08 2.69-2.16.85-1.24 1.2-2.45 1.21-2.51-.03-.01-2.33-.89-2.35-3.56ZM14.17 5.78c.61-.75 1.03-1.78.92-2.81-.88.04-1.96.6-2.59 1.33-.57.65-1.07 1.71-.94 2.72.99.08 2-.5 2.61-1.24Z";
 
-export function CraftPromo({ lang, className = "" }: { lang: "id" | "en"; className?: string }) {
+/** soft (home page): family wording and no App Store badge, the hero cards already carry the download ask. */
+export function CraftPromo({ lang, className = "", soft = false }: { lang: "id" | "en"; className?: string; soft?: boolean }) {
   const t = T[lang];
   const page = asset(CRAFT_PAGE);
   return (
@@ -66,8 +71,8 @@ export function CraftPromo({ lang, className = "" }: { lang: "id" | "en"; classN
           </a>
 
           <div className="p-5 sm:p-8 md:order-1 md:pr-2">
-            <p className="text-[12.5px] font-extrabold uppercase tracking-wide text-[#2D8CFF]">{t.chip}</p>
-            <h2 id="craft-h" className="font-display mt-1.5 text-[25px] font-medium leading-tight text-ink sm:text-[32px]">{t.h}</h2>
+            <p className="text-[12.5px] font-extrabold uppercase tracking-wide text-[#2D8CFF]">{soft ? t.softChip : t.chip}</p>
+            <h2 id="craft-h" className="font-display mt-1.5 text-[25px] font-medium leading-tight text-ink sm:text-[32px]">{soft ? t.softH : t.h}</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{t.sub}</p>
             <ul className="mt-4 hidden flex-wrap gap-2 sm:flex">
               {t.pills.map((p) => (
@@ -99,6 +104,7 @@ export function CraftPromo({ lang, className = "" }: { lang: "id" | "en"; classN
               >
                 {t.more} →
               </a>
+              {!soft && (
               <a
                 href={CRAFT_APP_URL}
                 aria-label={`${t.small} App Store: BabyMo Craft`}
@@ -110,6 +116,7 @@ export function CraftPromo({ lang, className = "" }: { lang: "id" | "en"; classN
                   <span className="block text-[15.5px] font-bold leading-[1.15]">App Store</span>
                 </span>
               </a>
+              )}
             </div>
             <p className="mt-3 text-[12.5px] font-semibold text-whisper">{t.safe}</p>
           </div>
