@@ -81,6 +81,8 @@ export function buildMetadata({
         "max-video-preview": -1,
       },
     },
+    // Safari on iPhone/iPad shows its own "Baby Mo — Open / Get" banner.
+    itunes: { appId: "6831891898" },
     other: {
       "format-detection": "telephone=no",
     },

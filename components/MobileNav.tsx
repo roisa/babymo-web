@@ -112,6 +112,9 @@ export function MobileNav({ locale }: Props) {
             <li key={it.href} className="flex-1">
               <Link
                 href={pathFor(locale, it.href)}
+                // No viewport prefetch: the bar is on every page and /cerita's
+                // payload alone is ~220 KB gzipped (iPhone audit, 1 Jan 2027).
+                prefetch={false}
                 aria-current={active ? "page" : undefined}
                 className={`${it.sec ? `sec-${it.sec}` : ""} tabbar-item relative flex flex-col items-center gap-0.5 rounded-[24px] py-1.5 text-[11px] font-bold transition ${active ? "is-active" : ""} ${
                   active ? (it.sec ? "text-[var(--sec-deep)]" : "text-brave-deep") : "text-whisper active:text-ink"

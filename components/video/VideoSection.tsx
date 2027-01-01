@@ -21,10 +21,12 @@ export function VideoSection({ locale, compact = false }: Props) {
 
   if (compact) {
     return (
-      <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-7 sm:pb-20">
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-5 pb-10 sm:px-7 sm:pb-20">
+        <div className="-mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-6 sm:grid sm:gap-4 sm:overflow-visible sm:px-0 md:grid-cols-3 [&::-webkit-scrollbar]:hidden">
           {videos.map((v) => (
-            <VideoCard key={v.id} video={v} locale={locale} />
+            <div key={v.id} className="w-[80%] shrink-0 snap-start sm:w-auto">
+              <VideoCard video={v} locale={locale} />
+            </div>
           ))}
         </div>
       </section>

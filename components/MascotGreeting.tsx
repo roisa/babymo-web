@@ -47,10 +47,10 @@ export function MascotGreeting({ locale }: Props) {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none absolute left-0 top-[6%] z-10 sm:left-2"
+      className="pointer-events-none absolute left-0 top-[26%] z-10 sm:left-2 sm:top-[6%] md:left-0"
     >
       <div
-        className={`relative max-w-[15rem] rounded-2xl rounded-br-sm border border-hairline bg-paper px-3.5 py-2 text-[13px] font-semibold text-ink shadow-[0_8px_24px_-10px_rgba(15,18,19,0.3)] transition-all duration-300 ${
+        className={`relative w-max max-w-[min(11.5rem,46vw)] rounded-2xl sm:w-auto sm:max-w-[15rem] rounded-br-sm border border-hairline bg-paper px-3.5 py-2 text-[13px] font-semibold text-ink shadow-[0_8px_24px_-10px_rgba(15,18,19,0.3)] transition-all duration-300 ${
           visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
         }`}
       >

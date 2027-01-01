@@ -14,7 +14,6 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import HeroApps from "@/components/HeroApps";
-import { TwoWays } from "@/components/TwoWays";
 import { MobileNav } from "@/components/MobileNav";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
@@ -32,7 +31,6 @@ import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/content/blog";
 import { getAllGames } from "@/lib/content/games";
 import { GameIcon } from "@/components/GameIcon";
 import { getAllCatatan } from "@/lib/content/catatan";
-import { posePath } from "@/lib/games/poses";
 import {
   getCurrentIslamicEvent,
   eventStatus,
@@ -40,6 +38,9 @@ import {
   currentHijriMonth,
 } from "@/lib/islamic-calendar";
 import { labelize } from "@/lib/labelize";
+import { StoryArt } from "@/components/story-art/StoryArt";
+import { illusFor } from "@/lib/cerita/illus";
+import { ageOf } from "@/lib/cerita/series";
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -69,8 +70,12 @@ export default async function HomePage({
   const { doa: doaToday, contextEvent: doaEvent } = getDoaOfTheDay();
   const posts = allPosts.slice(0, 3);
   const allCerita = getAllCatatan();
-  const latestCerita = allCerita.filter((n) => n.kind === "story").slice(0, 3);
-  if (latestCerita.length < 3) latestCerita.push(...allCerita.filter((n) => !latestCerita.includes(n)).slice(0, 3 - latestCerita.length));
+  // Bedtime row: real picture-book covers (same art as the Stories shelf).
+  const coverBooks = allCerita
+    .filter((n) => n.kind === "story")
+    .map((n) => ({ n, art: illusFor(n.slug)?.[0] }))
+    .filter((b): b is { n: (typeof allCerita)[number]; art: NonNullable<typeof b.art> } => !!b.art)
+    .slice(0, 4);
   // Auto-pick a seasonal event from the Islamic calendar. Falls back
   // to the hard-coded Hijri new year post if the matching blog slug
   // hasn't been written yet.
@@ -103,14 +108,14 @@ export default async function HomePage({
             <HeroAura />
           </div>
 
-          <div className="mx-auto max-w-6xl px-5 pb-14 pt-12 sm:px-7 sm:pb-20 sm:pt-20">
-            <div className="grid items-center gap-12 md:grid-cols-[1.05fr_0.95fr]">
+          <div className="mx-auto max-w-6xl px-5 pb-14 pt-2 sm:px-7 sm:pb-20 sm:pt-20">
+            <div className="grid items-center gap-1 sm:gap-12 md:grid-cols-[1.05fr_0.95fr]">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-brave-soft px-3 py-1 text-[12.5px] font-semibold normal-case-label text-brave-deep">
+                <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-brave-soft px-3 py-1 text-[12.5px] font-semibold normal-case-label text-brave-deep [@media(max-height:600px)]:hidden sm:mt-0">
                   <span className="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-brave text-brave" />
                   {dict.home.eyebrow}
                 </span>
-                <h1 className="font-display hero-words mt-5 text-[38px] font-medium leading-[1.06] text-ink sm:text-[50px] md:text-[56px]">
+                <h1 className="font-display hero-words mt-3 text-[33px] font-medium leading-[1.08] text-ink [@media(max-height:600px)]:text-[28px] min-[400px]:text-[35px] sm:mt-5 sm:text-[50px] md:text-[56px]">
                   {heroWords.slice(0, heroSplit).map((w, i) => (
                     <Fragment key={i}>
                       <span>{w}</span>{" "}
@@ -119,10 +124,10 @@ export default async function HomePage({
                   {/* Second clause = one gradient phrase (inline, so it wraps). */}
                   <span className="hero-grad text-grad-hero">{dict.home.heroTitleB}</span>
                 </h1>
-                <p className="mt-6 max-w-lg text-[17px] leading-[1.6] text-whisper">
+                <p className="mt-3 max-w-lg text-[16px] leading-[1.55] text-whisper sm:mt-6 sm:text-[17px] sm:leading-[1.6]">
                   {dict.home.heroSub}
                 </p>
-                <div className="mt-9 flex flex-wrap items-center gap-3">
+                <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-9">
                   <a
                     href="#sehari"
                     className="magnet tap inline-flex items-center gap-2 rounded-full bg-brave px-5 py-3 text-[14px] font-semibold text-paper shadow-[0_10px_24px_-8px_rgba(30,140,83,0.42)] hover:bg-brave-deep"
@@ -140,7 +145,7 @@ export default async function HomePage({
                 <HeroApps lang={l} />
               </div>
 
-              <div className="relative isolate mx-auto w-full max-w-md md:max-w-none">
+              <div className="relative isolate order-first w-full sm:order-none sm:mx-auto sm:max-w-md md:max-w-none">
                 {/* Baby Mo speech bubble — random rotating greeting */}
                 <MascotGreeting locale={l} />
                 {/* Sparkles around mascot */}
@@ -155,7 +160,10 @@ export default async function HomePage({
                     static layer declaratively so only one Baby Mo ever shows. */}
                 {/* Soft 8-point star halo behind Baby Mo */}
                 <Star8 className="star-halo pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[86%] -translate-x-1/2 -translate-y-1/2 text-brave-soft" />
-                <HeroMascot alt="Baby Mo" tapHint={l === "id" ? "👆 Ketuk Baby Mo!" : "👆 Tap Baby Mo!"} />
+                {/* Phones: Mo stands on the right, his bubble on the left (row). */}
+                <div className="mb-3 ml-auto mr-1 w-[200px] [@media(max-height:600px)]:mb-1 [@media(max-height:600px)]:w-[150px] sm:mx-0 sm:mb-0 sm:w-full">
+                  <HeroMascot alt="Baby Mo" tapHint={l === "id" ? "👆 Ketuk Baby Mo!" : "👆 Tap Baby Mo!"} />
+                </div>
               </div>
             </div>
           </div>
@@ -382,38 +390,29 @@ export default async function HomePage({
                   </div>
                   <Link
                     href={pathFor(l, "/cerita")}
-                    className="tap whitespace-nowrap text-[13.5px] font-semibold text-sage-deep hover:underline"
+                    prefetch={false}
+                    className="tap -my-3 whitespace-nowrap py-3 text-[14px] font-semibold text-sage-deep hover:underline"
                   >
                     {dict.home.viewAll} →
                   </Link>
                 </div>
-                <div className="mt-8 grid gap-5 md:grid-cols-3">
-                  {latestCerita.map((n) => (
+                <div className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+                  {coverBooks.map(({ n, art }, i) => (
                     <Link
                       key={n.slug}
                       href={pathFor(l, `/cerita/${n.slug}`)}
-                      className="lift tap group flex flex-col rounded-[22px] border border-hairline bg-paper p-6"
+                      className="shelf-book tap group block w-[46%] shrink-0 snap-start sm:w-auto"
+                      style={{ ["--tilt" as string]: `${(i % 3) - 1}deg` }}
                     >
-                      {n.pose && (
-                        <div className="relative mx-auto mb-3">
-                          <div className="absolute inset-0 -z-10 rounded-full bg-gradient-to-br from-brave-soft via-sage-soft to-transparent blur-xl opacity-70" />
-                          <img
-                            src={asset(posePath(n.pose))}
-                            alt=""
-                            width={92}
-                            height={92}
-                            className="h-[92px] w-[92px] select-none object-contain transition-transform duration-300 group-hover:scale-105"
-                            draggable={false}
-                            loading="lazy"
-                          />
+                      <div className="book-cover relative">
+                        <div className="book-art book-art--illus overflow-hidden">
+                          <StoryArt scene={art} title={art.alt[l]} portrait />
                         </div>
-                      )}
-                      <h4 className="text-center font-serif text-[18px] font-medium leading-snug text-ink group-hover:text-sage-deep">
-                        {n.title[l]}
-                      </h4>
-                      <p className="mt-2 line-clamp-2 text-center text-[14px] leading-relaxed text-whisper">
-                        {n.hook[l]}
-                      </p>
+                        <span className="book-spine" aria-hidden />
+                        <span className="book-chip">👶 {l === "id" ? `${ageOf(n.slug)} th` : `ages ${ageOf(n.slug)}`}</span>
+                        <span className="book-title font-display">{n.title[l]}</span>
+                      </div>
+                      <p className="mt-2 line-clamp-2 px-1 text-[13px] leading-snug text-whisper">{n.hook[l]}</p>
                     </Link>
                   ))}
                 </div>
@@ -424,8 +423,9 @@ export default async function HomePage({
 
         <StarDivider className="pt-14 sm:pt-16" />
 
-        {/* ── TWO WAYS TO PLAY — Baby Mo Web + the full iOS app + BabyMo Craft ── */}
-        <TwoWays lang={l} id="aplikasi" />
+        {/* Both apps live in the hero (HeroApps) and web games in Daytime, so the
+            old "two ways to play" block is no longer repeated here (iPhone audit,
+            1 Jan 2027: it added ~1.8 screens). It stays on /permainan. */}
 
         {/* ── TERSIMPAN UNTUKMU — only renders if user has saves ── */}
         <SavedHomeSection locale={l} />
@@ -466,7 +466,7 @@ export default async function HomePage({
                   </p>
                   <Link
                     href={pathFor(l, "/tentang")}
-                    className="tap inline-flex self-start text-[13.5px] font-semibold text-sage-deep hover:underline"
+                    className="tap -my-3 inline-flex self-start py-3 text-[14px] font-semibold text-sage-deep hover:underline"
                   >
                     {l === "id" ? "Cerita di balik Baby Mo" : "The story behind Baby Mo"} →
                   </Link>
@@ -519,12 +519,12 @@ export default async function HomePage({
             />
           </Reveal>
           <Reveal stagger>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <div className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 md:grid-cols-3 [&::-webkit-scrollbar]:hidden">
               {posts.map((p) => (
                 <Link
                   key={p.slug}
                   href={pathFor(l, `/blog/${p.slug}`)}
-                  className="lift tap group rounded-[22px] border border-hairline bg-paper p-6"
+                  className="lift tap group w-[80%] shrink-0 snap-start rounded-[22px] border border-hairline bg-paper p-5 sm:w-auto sm:p-6"
                 >
                   <div className="text-[12.5px] font-semibold normal-case-label text-sage-deep">
                     {labelize(p.tags[0])}
@@ -532,7 +532,7 @@ export default async function HomePage({
                   <h3 className="mt-3 font-serif text-[17px] font-medium leading-snug text-ink group-hover:text-sage-deep">
                     {p.title[l]}
                   </h3>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-whisper">
+                  <p className="mt-2 line-clamp-3 text-[14.5px] leading-relaxed text-whisper sm:line-clamp-none">
                     {p.excerpt[l]}
                   </p>
                   <div className="mt-5 text-[12px] text-whisper">
@@ -548,7 +548,7 @@ export default async function HomePage({
         <section className="border-t border-hairline bg-paper-2">
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-7 sm:py-20">
             <Reveal>
-              <div className="mb-10 max-w-2xl">
+              <div className="mb-6 max-w-2xl sm:mb-10">
                 <h2 className="tracking-display font-serif text-3xl font-medium text-ink sm:text-4xl">
                   {dict.home.sections.followTitle}
                 </h2>
@@ -559,7 +559,7 @@ export default async function HomePage({
             </Reveal>
 
             <Reveal stagger>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:grid-cols-3">
                 <SocialCard
                   href="https://www.youtube.com/@babymo.official"
                   icon={<YouTubeIcon />}
@@ -656,7 +656,7 @@ export default async function HomePage({
           itemListSchema(
             l,
             dict.home.sections.ceritaTitle,
-            latestCerita.map((n) => ({
+            coverBooks.map(({ n }) => ({
               name: n.title[l],
               url: absoluteUrl(l, `/cerita/${n.slug}`),
             })),
@@ -704,7 +704,7 @@ function SocialCard({
       href={href}
       target="_blank"
       rel="noopener"
-      className="lift tap group flex h-full flex-col gap-3 rounded-[22px] border border-hairline bg-paper p-5"
+      className="lift tap group flex h-full flex-col items-center gap-2 rounded-[22px] border border-hairline bg-paper p-3.5 text-center sm:items-stretch sm:gap-3 sm:p-5 sm:text-left"
     >
       <span
         className={`flex h-10 w-10 items-center justify-center rounded-2xl ${accent}`}
@@ -713,9 +713,9 @@ function SocialCard({
       </span>
       <div>
         <p className="font-serif text-[16px] font-medium text-ink">{label}</p>
-        <p className="mt-0.5 truncate text-[13.5px] text-whisper">{handle}</p>
+        <p className="mt-0.5 hidden truncate text-[13.5px] text-whisper sm:block">{handle}</p>
       </div>
-      <p className="mt-auto text-[12.5px] font-semibold text-sage-deep opacity-0 transition group-hover:opacity-100">
+      <p className="mt-auto hidden text-[12.5px] font-semibold text-sage-deep opacity-0 transition group-hover:opacity-100 sm:block">
         {locale === "id" ? "Buka →" : "Open →"}
       </p>
     </a>
@@ -773,7 +773,7 @@ function SectionHead({
       {viewAll && (
         <Link
           href={viewAll.href}
-          className="tap hidden whitespace-nowrap text-[13.5px] font-semibold text-sage-deep hover:underline sm:inline-flex"
+          className="tap -my-3 inline-flex shrink-0 items-center whitespace-nowrap py-3 text-[14px] font-semibold text-sage-deep hover:underline"
         >
           {viewAll.label} →
         </Link>

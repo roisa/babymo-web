@@ -59,7 +59,7 @@ export default function HeroApps({ lang }: { lang: "id" | "en" }) {
               />
               <span className="mt-3 block font-display text-[18px] font-semibold leading-tight text-ink sm:text-[20px]">{a.name}</span>
               <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{a.tag}</span>
-              <span className="mt-1 block text-[11.5px] font-semibold text-whisper">{a.dev}</span>
+              <span className="mt-1 block text-[12.5px] font-semibold leading-snug text-whisper">{a.dev}</span>
               <span className="mt-auto flex pt-3.5">
                 <span className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] border border-white/25 bg-black px-3 py-2 text-white shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)] transition-colors group-hover:bg-[#1c1c1e]">
                   <svg viewBox="0 0 24 24" width={22} height={22} aria-hidden="true" fill="currentColor" className="shrink-0">
@@ -75,7 +75,7 @@ export default function HeroApps({ lang }: { lang: "id" | "en" }) {
           ) : null,
         )}
       </div>
-      <a href={asset("/app/")} className="tap mt-3 inline-block text-[13.5px] font-semibold text-whisper hover:text-ink">
+      <a href={asset("/app/")} className="tap mt-1 inline-block py-3 text-[14px] font-semibold text-whisper hover:text-ink">
         {t.about} →
       </a>
     </div>

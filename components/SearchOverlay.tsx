@@ -152,7 +152,7 @@ export function SearchOverlay({ locale }: Props) {
         type="button"
         aria-label={locale === "id" ? "Cari" : "Search"}
         onClick={() => setOpen(true)}
-        className="tap flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-paper/60 text-ink-soft transition hover:border-sage/40 hover:text-sage-deep"
+        className="tap hit flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-paper/60 text-ink-soft transition hover:border-sage/40 hover:text-sage-deep"
       >
         <SearchIcon />
       </button>

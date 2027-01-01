@@ -84,6 +84,7 @@ export function Header({ locale, currentPath }: Props) {
                 <li key={it.href}>
                   <Link
                     href={pathFor(locale, it.href)}
+                    prefetch={false}
                     aria-current={isActive ? "page" : undefined}
                     className={`nav-sec sec-${it.sec} tap inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[14px] font-bold transition`}
                   >
