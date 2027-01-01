@@ -25,6 +25,11 @@ body{font-family:'Fredoka','Nunito',sans-serif;color:#152230}
 .badge b{display:block;font:700 62px/1.1 -apple-system,'Nunito',sans-serif;letter-spacing:-.01em}
 .pills{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:0 60px}
 .pill{padding:14px 28px;border-radius:99px;background:rgba(255,255,255,.9);font-weight:600;font-size:34px;color:#14532d}
+.tab{position:absolute;left:34px;right:34px;border-radius:46px;background:#0d0f12;padding:16px;box-shadow:0 50px 80px -40px rgba(10,30,60,.55)}
+.tab img{display:block;width:100%;border-radius:32px}
+.cards{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:24px}
+.card{width:322px;text-align:center;font-weight:600;font-size:30px;color:#123049}
+.card img{display:block;width:322px;height:242px;border-radius:26px;border:4px solid #fff;box-shadow:0 20px 34px -18px rgba(10,30,60,.5);margin-bottom:14px}
 .spark{position:absolute;font-size:56px;color:#fff}
 </style></head><body><div id="st"></div>
 <script>
@@ -38,6 +43,7 @@ const T={id:{
      ['sholat','Sholat','Latihan sholat bareng Mo','Gerakan & bacaan, satu per satu'],
      ['book','Cerita Mo','Buku cerita bergambar','Dibacakan & bisa disentuh'],
      ['dream','Dreamtime','Rutinitas tidur yang tenang','Gosok gigi, doa, lalu tidur']],
+ cr:['Juga dari Baby Mo','Petualangan pulau sambil belajar','Huruf hijaiyah, Iqro & sholat',['Huruf hijaiyah','Iqro','Cara sholat'],'BabyMo Craft di App Store'],
  p:['Tanpa iklan','Tanpa akun','Bisa offline'],small:'Unduh di',dev:'iPhone · iPad · Apple Watch'},
 en:{tag:'A little friend for Muslim families',intro:'Du\u2019as, prayer & stories for ages 2–8',
  sc:[['hub','Baby Mo','One app, so many good habits','Du\u2019as, prayer, letters, stories & games'],
@@ -46,16 +52,17 @@ en:{tag:'A little friend for Muslim families',intro:'Du\u2019as, prayer & storie
      ['sholat','Prayer','Practise prayer with Mo','Each move and recitation, one by one'],
      ['book','Mo\u2019s Stories','Picture books to read together','Read aloud & tap to play'],
      ['dream','Dreamtime','A calm bedtime routine','Brush teeth, du\u2019a, then sleep']],
+ cr:['Also from Baby Mo','An island adventure that teaches','Hijaiyah letters, Iqro & prayer',['Hijaiyah letters','Iqro','How to pray'],'BabyMo Craft on the App Store'],
  p:['No ads','No accounts','Works offline'],small:'Download on the',dev:'iPhone · iPad · Apple Watch'}}[L];
 // scene table: [start,end,clip offset,palette]
 const PAL={hub:['#E6F6EC','#CFEFDC','#FFF4CF'],doa:['#FFF2D6','#FFE2C7','#FFD9E6'],wudhu:['#DDF3FF','#CBE8FF','#E3F7F1'],sholat:['#E8F7EE','#D6F1E3','#EAF2FF'],book:['#FFE9D6','#FFE0EC','#F3E6FF'],dream:['#262C66','#3B2F7A','#1B3B5C']};
-let S=[],END=0,TOTAL=0;
+let S=[],END=0,TOTAL=0,CR=null;const CD=Q.get('craft');
 const ez=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), eb=x=>{x=Math.max(0,Math.min(1,x));const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const st=document.getElementById('st');
 function dots(n,seed,col){let h='';let r=seed;const R=()=>(r=(r*9301+49297)%233280)/233280;for(let i=0;i<n;i++){const s=10+R()*34;h+=`<div class="dot" data-v="${(R()*40+10).toFixed(1)}" style="left:${R()*1080}px;top:${R()*1920}px;width:${s}px;height:${s}px;background:${col}"></div>`}return h}
 // frames of each clip: list.txt durations → cumulative times
 const FR={};
-async function loadClips(){for(const s of T.sc){const k=s[0];const txt=window.LISTS[k];const f=[],t=[];let c=0;txt.split('\n').forEach((ln,i,a)=>{if(ln.startsWith('file ')){f.push(ln.slice(5));t.push(c)}else if(ln.startsWith('duration '))c+=+ln.slice(9)});FR[k]={f,t}}}
+async function loadClips(){for(const s of T.sc){const k=s[0];const txt=window.LISTS[k];if(!txt)continue;const f=[],t=[];let c=0;txt.split('\n').forEach((ln,i,a)=>{if(ln.startsWith('file ')){f.push(ln.slice(5));t.push(c)}else if(ln.startsWith('duration '))c+=+ln.slice(9)});FR[k]={f,t}}}
 function frameAt(k,tt){const F=FR[k];let lo=0,hi=F.t.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(F.t[m]<=tt)lo=m;else hi=m-1}return `${CL}/${L}-${k}/${F.f[lo]}`}
 let html='';
 // intro
@@ -67,6 +74,12 @@ T.sc.forEach((s,i)=>{const k=s[0],P=PAL[k],dark=k=='dream';
  html+=`<div class="sc" id="s${i}"><div class="bg" style="background:linear-gradient(165deg,${P[0]} 0%,${P[1]} 55%,${P[2]} 100%)"></div>${dots(18,i*31+5,dark?'#ffffff':'#ffffff')}
  <div class="cap" style="color:${dark?'#F7F4EC':'#152230'}"><div class="chip" style="${dark?'background:#343b7a;color:#fff':''}"><span style="width:16px;height:16px;border-radius:50%;background:${dark?'#FDBA74':'#22a35a'}"></span>${s[1]}</div><div class="h">${s[2]}</div><div class="s">${s[3]}</div></div>
  <div class="ph"><div class="scr"><img></div></div></div>`});
+// BabyMo Craft slide (owner, 1 Jan 2027): the island game, right before the end card
+html+=`<div class="sc" id="cr"><div class="bg" style="background:linear-gradient(165deg,#DDF1FF 0%,#E3F6EA 55%,#FFF4CF 100%)"></div>${dots(18,77,'#ffffff')}
+ <div class="cap" style="color:#123049"><div class="chip"><img src="${CD}/icon-v1.png">BabyMo Craft</div><div class="h">${T.cr[1]}</div><div class="s">${T.cr[2]}</div></div>
+ <div class="tab" id="crTab" style="top:560px"><div style="overflow:hidden;border-radius:32px"><img id="crIsl" src="${CD}/${L}-island-v1.webp"></div></div>
+ <div class="cards" id="crCards" style="top:1150px">${['letters','iqro','prayer'].map((f,i)=>`<div class="card"><img src="${CD}/${L}-${f}-v1.webp">${T.cr[3][i]}</div>`).join('')}</div>
+ <div class="big" id="crFoot" style="top:1530px;font-weight:600;font-size:40px;color:#123049"><img src="${CD}/icon-v1.png" style="width:150px;height:150px;border-radius:36px;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)"><div style="margin-top:18px">${T.cr[4]}</div></div></div>`;
 html+=`<div class="sc" id="en"><div class="bg" style="background:radial-gradient(130% 80% at 50% 25%,#FFFFFF 0%,#E3F6EA 50%,#A9E0C0 100%)"></div>${dots(26,99,'#ffffff')}
  <div class="big" id="enT" style="top:170px"><img class="icon" src="${Q.get('icon')}"><div class="h" style="font-size:120px;margin-top:26px;color:#14532d">Baby Mo</div>
  <div class="pills" style="margin-top:26px">${T.p.map(x=>`<span class="pill">✓ ${x}</span>`).join('')}</div>
@@ -87,11 +100,16 @@ window.render=async function(t){
   const c=el.querySelector('.cap');const ca=ez((lt+0.05)/0.5);c.style.transform=`translateY(${(1-ca)*-40}px)`;c.style.opacity=ca;
   const h=c.querySelector('.h');const ha=eb((lt-0.05)/0.55);h.style.transform=`scale(${0.9+0.1*ha})`;
   const im=el.querySelector('.scr img');const src=frameAt(T.sc[i][0],Math.max(0,s[2]+lt));if(im.getAttribute('src')!==src){im.setAttribute('src',src);imgs.push(im)}});
+ if(CR){const ce=$('cr');const co=vis(ce,CR[0],CR[1],t);if(co>0){drift(ce,t);const lt=t-CR[0];
+  const c=ce.querySelector('.cap');const ca=ez((lt+0.05)/0.5);c.style.transform=`translateY(${(1-ca)*-40}px)`;c.style.opacity=ca;
+  const a=ez((lt+0.1)/0.6);$('crTab').style.transform=`translateY(${(1-a)*260}px)`;$('crIsl').style.transform=`scale(${1.02+0.05*Math.min(1,lt/4)})`;
+  [...$('crCards').children].forEach((k,i)=>{const b=eb((lt-0.5-i*0.28)/0.5);k.style.opacity=Math.max(0,Math.min(1,b*1.5));k.style.transform=`translateY(${(1-b)*120}px) scale(${0.8+0.2*b})`});
+  const f=ez((lt-1.5)/0.5);$('crFoot').style.opacity=f;$('crFoot').style.transform=`translateY(${(1-f)*30}px)`}}
  const ee=$('en');const eo=vis(ee,END,TOTAL,t);if(eo>0){drift(ee,t-END);const lt=t-END;const a=ez((lt+.1)/.6);$('enT').style.cssText+=`;opacity:${a};transform:translateY(${(1-a)*50}px)`;
   const m=eb((lt-0.25)/0.7);$('enMo').style.transform=`translateY(${(1-m)*420}px) rotate(${Math.sin(lt*3)*1.5}deg)`;
   const bp=1+0.04*Math.max(0,Math.sin((lt-1.2)*4.2))*(lt>1.2?1:0);$('badge').style.transform=`scale(${bp})`;}
  await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));
 };
-window.start=async(cfg)=>{S=cfg.scenes.map(x=>[x.a,x.b,x.off]);END=cfg.end;TOTAL=window.TOTAL=cfg.total;await loadClips();await document.fonts.ready;
+window.start=async(cfg)=>{S=cfg.scenes.map(x=>[x.a,x.b,x.off]);END=cfg.end;CR=cfg.craft?[cfg.craft.a,cfg.craft.b]:null;TOTAL=window.TOTAL=cfg.total;await loadClips();await document.fonts.ready;
  document.querySelectorAll('.sc').forEach(sc=>{const c=sc.querySelector('.cap'),ph=sc.querySelector('.ph');if(!c||!ph)return;sc.style.opacity=1;const top=c.getBoundingClientRect().bottom+56;const h=Math.min(1330,1880-top),w=Math.round(h*0.4655);ph.style.top=top+'px';ph.style.height=h+'px';ph.style.width=w+'px';ph.style.marginLeft=(-w/2)+'px';sc.style.opacity=0});await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))};
 </script></body></html>

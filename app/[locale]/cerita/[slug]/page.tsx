@@ -25,6 +25,7 @@ import { getDoaBySlug } from "@/lib/content/doa";
 import { getHadithBySlug } from "@/lib/content/hadith";
 import { getParentingBySlug } from "@/lib/content/parenting";
 import { labelize } from "@/lib/labelize";
+import { AppPlug } from "@/components/AppPlug";
 import { seriesOf, ageOf } from "@/lib/cerita/series";
 
 export async function generateStaticParams() {
@@ -330,6 +331,8 @@ export default async function CatatanDetail({
             </p>
           </section>
         )}
+
+        <AppPlug lang={l} topic={isStory ? "story" : "general"} className="mt-12" />
 
         <hr className="my-12 border-hairline" />
 

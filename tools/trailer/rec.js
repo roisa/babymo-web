@@ -31,6 +31,9 @@ const CLIPS={
 for(const k of want){const C=CLIPS[k];
  const c=await b.newContext({...devices['iPhone 13'],viewport:{width:390,height:844},screen:{width:390,height:844},deviceScaleFactor:3,locale:id?'id-ID':'en-US'});
  await c.addInitScript(l=>{try{localStorage.setItem('bm_lang',l)}catch(e){}},L);
+ // the pages change with the time of day (du'a button, greetings): record daytime screens at 07:30, Dreamtime at 19:30
+ await c.addInitScript(h=>{const RD=Date;const n=new RD();const want=new RD(n.getFullYear(),n.getMonth(),n.getDate(),h,30).getTime();const OFF=want-RD.now();
+  class D extends RD{constructor(...a){if(a.length)super(...a);else super(RD.now()+OFF)}static now(){return RD.now()+OFF}}window.Date=D;},k==='dream'?19:7);
  const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(B+C.url);await p.waitForTimeout(2500);if(C.prep){await C.prep(p);await p.waitForTimeout(2500);}
  // slow the page from here on

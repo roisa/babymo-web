@@ -1,4 +1,15 @@
 import Link from "next/link";
+import { AppPlug } from "@/components/AppPlug";
+import { CraftMini } from "@/components/CraftPromo";
+
+// Articles where BabyMo Craft fits (it teaches the letters, Iqro and short surahs)
+const CRAFT_POSTS: Record<string, "letters" | "surah"> = {
+  "game-huruf-hijaiyah-anak": "letters",
+  "game-belajar-hijaiyah-anak": "letters",
+  "puzzle-hijaiyah-belajar-sambil-bermain": "letters",
+  "cara-mengenalkan-huruf-hijaiyah-pada-anak": "letters",
+  "surat-pendek-untuk-anak": "surah",
+};
 import { notFound } from "next/navigation";
 import { type Locale, absoluteUrl, isLocale, locales, pathFor } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -149,6 +160,9 @@ export default async function BlogDetail({
         )}
 
         {post.kit && <MultiplicationKit kit={post.kit} locale={l} />}
+
+        {CRAFT_POSTS[slug] && <CraftMini lang={l} topic={CRAFT_POSTS[slug]} className="mt-12" />}
+        <AppPlug lang={l} topic={slug.startsWith("game-") ? "game" : "general"} className={CRAFT_POSTS[slug] ? "mt-6" : "mt-12"} />
       </main>
 
       <Footer locale={l} currentPath={`/blog/${slug}`} />
