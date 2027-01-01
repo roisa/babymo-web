@@ -231,26 +231,26 @@ h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif { font-weight: 700; }
 
 /* Big-headline word-by-word reveal on initial paint */
 @keyframes word-rise {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .hero-words > span {
   display: inline-block;
   opacity: 0;
-  animation: word-rise 700ms cubic-bezier(.2,.7,.2,1) forwards;
+  animation: word-rise 420ms cubic-bezier(.2,.7,.2,1) forwards;
 }
-.hero-words > span:nth-child(1) { animation-delay:  60ms; }
-.hero-words > span:nth-child(2) { animation-delay: 130ms; }
-.hero-words > span:nth-child(3) { animation-delay: 200ms; }
-.hero-words > span:nth-child(4) { animation-delay: 270ms; }
-.hero-words > span:nth-child(5) { animation-delay: 340ms; }
-.hero-words > span:nth-child(6) { animation-delay: 410ms; }
-.hero-words > span:nth-child(7) { animation-delay: 480ms; }
-.hero-words > span:nth-child(8) { animation-delay: 550ms; }
-.hero-words > span:nth-child(9) { animation-delay: 620ms; }
-.hero-words > span:nth-child(10) { animation-delay: 690ms; }
-.hero-words > span:nth-child(11) { animation-delay: 760ms; }
-.hero-words > span:nth-child(12) { animation-delay: 830ms; }
+.hero-words > span:nth-child(1) { animation-delay: 20ms; }
+.hero-words > span:nth-child(2) { animation-delay: 55ms; }
+.hero-words > span:nth-child(3) { animation-delay: 90ms; }
+.hero-words > span:nth-child(4) { animation-delay: 125ms; }
+.hero-words > span:nth-child(5) { animation-delay: 160ms; }
+.hero-words > span:nth-child(6) { animation-delay: 195ms; }
+.hero-words > span:nth-child(7) { animation-delay: 230ms; }
+.hero-words > span:nth-child(8) { animation-delay: 265ms; }
+.hero-words > span:nth-child(9) { animation-delay: 300ms; }
+.hero-words > span:nth-child(10) { animation-delay: 335ms; }
+.hero-words > span:nth-child(11) { animation-delay: 370ms; }
+.hero-words > span:nth-child(12) { animation-delay: 405ms; }
 
 /* Mascot: gentle breathing float */
 @keyframes mascot-breathe {
@@ -776,7 +776,7 @@ html.dark .sec-sticker { border-color: color-mix(in srgb, var(--sec) 40%, transp
 }
 .book-chip {
   position: absolute; left: 22px; top: 10px;
-  border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700;
+  border-radius: 999px; padding: 2px 9px; font-size: 12.5px; font-weight: 700;
   background: rgba(255,255,255,0.9); color: #3B2F7A;
 }
 @media (prefers-reduced-motion: reduce) { .shelf-book, .shelf-book:hover { transform: none; } }
@@ -885,14 +885,14 @@ html.dark body {
 .glass-tabbar {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%),
-    color-mix(in srgb, var(--color-paper) 94%, transparent);
+    color-mix(in srgb, var(--color-paper) 99%, transparent);
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 0 0 1px var(--color-hairline), 0 14px 34px -14px rgba(15, 18, 19, 0.35);
 }
 html.dark .glass-tabbar {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 60%),
-    color-mix(in srgb, var(--color-paper-2) 94%, transparent);
+    color-mix(in srgb, var(--color-paper-2) 99%, transparent);
   border-color: rgba(255, 255, 255, 0.08);
 }
 .tabbar-item.is-active { background: var(--sec-soft, var(--color-brave-soft)); }
@@ -963,8 +963,8 @@ html.dark .text-grad, html.dark .text-grad-hero, html.dark h1.font-display:not(.
 /* Night sky section on the homepage: moonlit gradient on dark blue. */
 .moment--malam { --grad: linear-gradient(100deg, #FFE7A3, #CFC6F7); --grad-dark: linear-gradient(100deg, #FFE7A3, #CFC6F7); }
 /* The hero clause is inline (it must wrap), so it fades in instead of rising. */
-.hero-words > span.hero-grad { display: inline; animation: hero-grad-in 900ms ease 400ms both; }
-@keyframes hero-grad-in { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+.hero-words > span.hero-grad { display: inline; animation: hero-grad-in 450ms ease 160ms both; }
+@keyframes hero-grad-in { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: blur(0); } }
 .magnet[class*="c4302b"] { --btn-glow: rgba(196, 48, 43, 0.5); }
 
 /* Momen (videos) — coral red, a friendly cousin of YouTube red */
@@ -1496,4 +1496,12 @@ html.dark .parent-card { background: #2E2820; border-color: #8A5A34; }
 @media (prefers-reduced-motion: reduce) {
   .ab-breathe, .ab-nudge, .ab-sway { animation: none; }
   .ab-hop { animation-duration: .01s; }
+}
+
+/* ─── Bigger tap area without a bigger look (Apple: at least 44 × 44 pt) ── */
+.hit { position: relative; }
+.hit::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: max(100%, 44px); height: max(100%, 44px);
+  transform: translate(-50%, -50%);
 }

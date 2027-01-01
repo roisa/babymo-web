@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterGroup } from "@/components/FooterGroup";
 import Image from "next/image";
 import { type Locale, asset, pathFor, whatsappNumber, whatsappUrl } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -11,10 +12,10 @@ export function Footer({ locale, currentPath }: Props) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 border-t border-mist bg-paper">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+    <footer className="mt-16 border-t border-mist bg-paper sm:mt-24">
+      <div className="mx-auto max-w-6xl px-5 pb-28 pt-10 sm:px-8 sm:py-16">
+        <div className="grid gap-0 sm:grid-cols-3 sm:gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="pb-5 sm:col-span-3 sm:pb-0 md:col-span-1">
             <Link href={pathFor(locale)} className="inline-flex items-center gap-2.5">
               <Image src={asset("/assets/logo-96.png")} alt="" width={36} height={36} className="h-9 w-9" />
               <span className="font-serif text-lg font-semibold text-ink">Baby Mo</span>
@@ -93,7 +94,7 @@ export function Footer({ locale, currentPath }: Props) {
           </FooterCol>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-mist pt-6 text-xs text-whisper sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start sm:mt-12 justify-between gap-3 border-t border-mist pt-6 text-xs text-whisper sm:flex-row sm:items-center">
           <p>© {year} Baby Mo. {dict.footer.rights}</p>
           <p>
             Powered by{" "}
@@ -101,7 +102,7 @@ export function Footer({ locale, currentPath }: Props) {
               href="https://ibracreative.com"
               target="_blank"
               rel="noopener"
-              className="font-semibold text-ink-soft hover:text-ink hover:underline"
+              className="hit inline-block font-semibold text-ink-soft hover:text-ink hover:underline"
             >
               ibracreative.com
             </a>
@@ -113,20 +114,13 @@ export function Footer({ locale, currentPath }: Props) {
 }
 
 function FooterCol({ heading, children }: { heading: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h3 className="mb-3 text-xs font-semibold normal-case-label text-ink">
-        {heading}
-      </h3>
-      <ul className="space-y-2 text-sm">{children}</ul>
-    </div>
-  );
+  return <FooterGroup heading={heading}>{children}</FooterGroup>;
 }
 
 function FooterLink({ locale, href, children }: { locale: Locale; href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={pathFor(locale, href)} className="text-whisper transition hover:text-ink">
+      <Link href={pathFor(locale, href)} prefetch={false} className="text-whisper transition hover:text-ink">
         {children}
       </Link>
     </li>

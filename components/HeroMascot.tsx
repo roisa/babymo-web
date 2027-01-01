@@ -22,7 +22,10 @@ import { MASCOT_LINES, setMascotIndex } from "./mascot-store";
 
 type Props = { alt?: string; /** Small label under Baby Mo inviting a tap. */ tapHint?: string };
 
-const poseUrl = (p: string) => asset(`/baby-mo-poses/${p}.png`);
+// 720px WebP copies (~30 KB) of the 800px PNG poses; only the next pose is
+// preloaded, not the whole set (it used to fetch ~830 KB on load).
+const poseUrl = (p: string) => asset(`/assets/hero-poses/${p}-v1.webp`);
+const preload = (p: string) => { const i = new Image(); i.src = poseUrl(p); };
 
 export function HeroMascot({ alt = "Baby Mo", tapHint = "👆 Ketuk Baby Mo!" }: Props) {
   const [poseA, setPoseA] = useState<string | null>(null);
@@ -36,10 +39,16 @@ export function HeroMascot({ alt = "Baby Mo", tapHint = "👆 Ketuk Baby Mo!" }:
   const [hop, setHop] = useState(0);
 
   /** Show the next random pose + matching speech line. */
+  const nextRef = useRef(-1);
+  function pickNext() {
+    let n = idxRef.current;
+    while (n === idxRef.current) n = Math.floor(Math.random() * MASCOT_LINES.length);
+    nextRef.current = n;
+    preload(MASCOT_LINES[n]!.pose);
+  }
   function advance() {
-    let next = idxRef.current;
-    while (next === idxRef.current)
-      next = Math.floor(Math.random() * MASCOT_LINES.length);
+    if (nextRef.current < 0) pickNext();
+    const next = nextRef.current;
     idxRef.current = next;
     setMascotIndex(next);
     const pose = MASCOT_LINES[next]!.pose;
@@ -48,6 +57,7 @@ export function HeroMascot({ alt = "Baby Mo", tapHint = "👆 Ketuk Baby Mo!" }:
     else setPoseA(pose);
     showARef.current = !showARef.current;
     setShowA(showARef.current);
+    pickNext();
   }
 
   function startTimer() {
@@ -84,10 +94,7 @@ export function HeroMascot({ alt = "Baby Mo", tapHint = "👆 Ketuk Baby Mo!" }:
     setPoseA(MASCOT_LINES[start]!.pose);
 
     // Preload the rest so cross-fades are instant.
-    MASCOT_LINES.forEach((l) => {
-      const pre = new Image();
-      pre.src = poseUrl(l.pose);
-    });
+    pickNext();
 
     startTimer();
     return () => {

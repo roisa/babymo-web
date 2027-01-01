@@ -6,6 +6,7 @@ import type { EnrichedVideo } from "@/lib/youtube/types";
 import { CATEGORY_LABEL } from "@/lib/youtube/video-overlay";
 import type { Locale } from "@/lib/i18n/config";
 import { VideoModal } from "./VideoModal";
+import { calmCaption, calmTitle } from "@/lib/youtube/calm-title";
 
 type Props = {
   video: EnrichedVideo;
@@ -22,11 +23,11 @@ type Props = {
 export function VideoCard({ video, locale, story }: Props) {
   const [open, setOpen] = useState(false);
 
-  const title = video.overlay.title?.[locale] ?? video.title;
-  const caption =
-    video.overlay.caption?.[locale] ??
-    video.description.split("\n")[0]?.slice(0, 140) ??
-    "";
+  const title = video.overlay.title?.[locale] ?? calmTitle(video.title, locale);
+  const song = /🎵|\bLAGU\b/i.test(video.title);
+  let caption = video.overlay.caption?.[locale] ?? calmCaption(video.description);
+  if (caption.toLowerCase().replace(/[^a-z]/g, "") === title.toLowerCase().replace(/[^a-z]/g, ""))
+    caption = song ? (locale === "id" ? "Lagu anak islami bersama Baby Mo" : "An Islamic kids' song with Baby Mo") : "";
   const category = video.overlay.category ?? "family-activities";
   const categoryLabel = CATEGORY_LABEL[locale][category];
 
@@ -68,7 +69,7 @@ export function VideoCard({ video, locale, story }: Props) {
 
           {/* Duration pill */}
           {video.duration && (
-            <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[10.5px] font-semibold text-paper">
+            <span className="absolute right-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[12px] font-semibold text-paper">
               {video.duration}
             </span>
           )}

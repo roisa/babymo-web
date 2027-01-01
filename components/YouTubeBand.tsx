@@ -14,9 +14,9 @@ export function YouTubeBand({ locale: l }: Props) {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-4 sm:px-7">
       <div className="relative overflow-hidden rounded-[28px] border border-[#c4302b]/20 bg-gradient-to-br from-[#fff4f3] via-paper to-[#fff7f0] dark:border-[#f87264]/25 dark:from-[#2a1614] dark:via-paper dark:to-[#20120f]">
-        <div className="grid items-center gap-7 p-7 sm:grid-cols-[0.85fr_1.15fr] sm:p-10">
+        <div className="grid items-center gap-7 p-6 sm:grid-cols-[0.85fr_1.15fr] sm:p-10">
           {/* Mascot + play badge */}
-          <div className="relative order-1 mx-auto w-full max-w-[220px] sm:order-none">
+          <div className="relative order-1 mx-auto hidden w-full max-w-[220px] sm:order-none sm:block">
             <div
               aria-hidden
               className="absolute inset-0 -z-10 m-auto h-[72%] w-[72%] rounded-full bg-[#c4302b]/10 blur-2xl"

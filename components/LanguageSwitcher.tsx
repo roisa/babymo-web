@@ -42,7 +42,7 @@ export function LanguageSwitcher({ currentLocale, path, variant = "compact" }: P
             aria-current={active ? "true" : undefined}
             className={
               variant === "compact"
-                ? `rounded-full px-2.5 py-1 transition ${
+                ? `hit rounded-full px-2.5 py-1 transition ${
                     active
                       ? "bg-ink text-paper"
                       : "text-whisper hover:text-ink"

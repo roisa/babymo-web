@@ -42,7 +42,7 @@ export function ThemeToggle({ locale }: Props) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="tap flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-paper/60 text-ink-soft transition hover:border-brave/40 hover:text-brave-deep"
+      className="tap hit flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-paper/60 text-ink-soft transition hover:border-brave/40 hover:text-brave-deep"
     >
       {/* Until mounted, render the moon (matches default light mode) */}
       {mounted && dark ? <SunIcon /> : <MoonIcon />}
