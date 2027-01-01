@@ -320,7 +320,7 @@ export default function MarketingKit() {
 
           <nav className="toc" aria-label="Sections">
             <a href="#big">Big picture</a><a href="#buy">Why parents buy</a><a href="#message">Message</a><a href="#who">Audience</a><a href="#plan">90-day plan</a><a href="#targets">Targets</a>
-            <a href="#foundation">Foundation</a><a href="#content">Content engine</a><a href="#tiktok">TikTok</a><a href="#designs">Designs &amp; Reels</a><a href="#captions">Captions</a>
+            <a href="#foundation">Foundation</a><a href="#content">Content engine</a><a href="#trailer">App trailer</a><a href="#tiktok">TikTok</a><a href="#designs">Designs &amp; Reels</a><a href="#captions">Captions</a>
             <a href="#buyers">Get buyers</a><a href="#calendar">Calendar</a><a href="#rules">Rules</a><a href="#measure">Measure</a><a href="#vision">Vision</a><a href="#links">Links</a>
           </nav>
 
@@ -488,6 +488,29 @@ export default function MarketingKit() {
                   <ol className="scenes">{s.frames.map((fr, i) => <li key={i}>{fr.id}<br /><span className="muted">{fr.en}</span></li>)}</ol>
                 </div>
               ))}
+            </div>
+          </section>
+
+          <section className="sec" id="trailer">
+            <Sh c="#12A15A" icon="🎬" t="Baby Mo app trailer" small="34 s · 1080 × 1920 · MP4 · with sound" />
+            <p className="lead">One video for the whole app, recorded from the real app: Mo says salam → Hub → Doa Harian (the waking-up du&apos;a is read aloud) → Wudhu → Sholat → Cerita Mo → Dreamtime → end card with the App Store button. No music: Mo&apos;s read-aloud lines plus soft sounds. Use it as the pinned post, the App Store link ad, a Reel or a TikTok (turn on TikTok&apos;s “Promotional content” label there). Made with <code>tools/trailer/build.sh</code>; re-run it after big app changes.</p>
+            <div className="cards three" style={{ marginTop: 14 }}>
+              <div className="card tt">
+                <h3>Baby Mo · app trailer</h3>
+                <div className="ttv">
+                  {(["id", "en"] as const).map((l) => (
+                    <figure key={l}>
+                      <video src={kitAsset(`/marketing-kit/reels/trailer-${l}-baby-mo.mp4`)} poster={kitAsset(`/marketing-kit/reels/trailer-${l}-baby-mo-cover.jpg`)} controls playsInline preload="none" />
+                      <figcaption>
+                        <b>{l === "id" ? "Bahasa Indonesia" : "English"}</b> · 34 s<br />
+                        <a href={kitAsset(`/marketing-kit/reels/trailer-${l}-baby-mo.mp4`)} download>⬇ MP4</a> · <a href={kitAsset(`/marketing-kit/reels/trailer-${l}-baby-mo-cover.jpg`)} download>⬇ Cover</a>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <CopyBlock id="trailer-cid" label="CAPTION · ID" text={"Doa harian, belajar wudhu & sholat, buku cerita bergambar, sampai rutinitas tidur — semua bareng Baby Mo 💚\nTanpa iklan · Tanpa akun · Bisa offline.\nUnduh Baby Mo di App Store (link di bio).\n\n#BabyMo #AnakMuslim #DoaAnak #BelajarSholat #ParentingIslami"} />
+                <CopyBlock id="trailer-cen" label="CAPTION · EN" text={"Daily du'as, wudu & prayer practice, picture books and a calm bedtime routine — all with Baby Mo 💚\nNo ads · No accounts · Works offline.\nGet Baby Mo on the App Store (link in bio).\n\n#BabyMo #MuslimKids #IslamicParenting #DuasForKids"} />
+              </div>
             </div>
           </section>
 
