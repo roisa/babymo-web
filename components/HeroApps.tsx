@@ -1,5 +1,6 @@
 import { APP_STORE_URL } from "@/lib/content/store-pages";
 import { CRAFT_APP_URL } from "@/components/TwoWays";
+import { CRAFT_PAGE } from "@/components/CraftPromo";
 import { asset } from "@/lib/i18n/config";
 
 /**
@@ -11,6 +12,7 @@ const T = {
     label: "Unduh aplikasinya",
     small: "Unduh di",
     about: "Lihat semua fitur aplikasi",
+    craft: "Tentang BabyMo Craft",
     apps: [
       { name: "Baby Mo", tag: "Doa, sholat, wudhu & cerita", dev: "iPhone · iPad · Apple Watch" },
       { name: "BabyMo Craft", tag: "Petualangan pulau sambil belajar hijaiyah", dev: "iPhone · iPad" },
@@ -20,6 +22,7 @@ const T = {
     label: "Get the apps",
     small: "Download on the",
     about: "See everything in the app",
+    craft: "About BabyMo Craft",
     apps: [
       { name: "Baby Mo", tag: "Du'as, prayer, wudhu & stories", dev: "iPhone · iPad · Apple Watch" },
       { name: "BabyMo Craft", tag: "An island adventure with the hijaiyah letters", dev: "iPhone · iPad" },
@@ -33,7 +36,7 @@ const APPLE =
 export default function HeroApps({ lang }: { lang: "id" | "en" }) {
   const t = T[lang];
   const urls = [APP_STORE_URL, CRAFT_APP_URL];
-  const icons = [asset("/assets/baby-mo-app-icon-v1.png"), asset("/island-craft/img/icon-180.png")];
+  const icons = [asset("/assets/baby-mo-app-icon-v1.png"), asset("/assets/craft/icon-v1.png")];
   const tints = ["from-brave-soft/90", "from-sky-soft/90"];
   return (
     <div className="mt-8 max-w-[560px]">
@@ -75,9 +78,14 @@ export default function HeroApps({ lang }: { lang: "id" | "en" }) {
           ) : null,
         )}
       </div>
-      <a href={asset("/app/")} className="tap mt-1 inline-block py-3 text-[14px] font-semibold text-whisper hover:text-ink">
-        {t.about} →
-      </a>
+      <div className="mt-1 flex flex-wrap gap-x-5">
+        <a href={asset("/app/")} className="tap inline-block py-3 text-[14px] font-semibold text-whisper hover:text-ink">
+          {t.about} →
+        </a>
+        <a href={asset(CRAFT_PAGE)} className="tap inline-block py-3 text-[14px] font-semibold text-whisper hover:text-ink">
+          {t.craft} →
+        </a>
+      </div>
     </div>
   );
 }

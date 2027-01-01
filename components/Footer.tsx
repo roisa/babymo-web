@@ -60,6 +60,11 @@ export function Footer({ locale, currentPath }: Props) {
                 Mo Games
               </a>
             </li>
+            <li>
+              <a href={asset("/island-craft/mocraft/")} className="text-whisper transition hover:text-ink">
+                BabyMo Craft
+              </a>
+            </li>
             <FooterLink locale={locale} href="/teman-tumbuh">
               {locale === "id" ? "Teman Tumbuh" : "Teman Tumbuh"}
             </FooterLink>
