@@ -222,10 +222,10 @@ export default async function HomePage({
         )}
 
         {/* ── SATU HARI BERSAMA BABY MO — the vision, shown not told ── */}
-        <section id="sehari" className="day scroll-mt-20">
+        <section className="day">
           <div className="mx-auto max-w-6xl px-5 pt-14 sm:px-7 sm:pt-20">
             <Reveal>
-              <div className="max-w-2xl">
+              <div id="sehari" className="max-w-2xl scroll-mt-[-12px]">
                 <h2 className="tracking-display font-display text-grad text-[32px] font-medium leading-tight sm:text-[42px]">
                   {l === "id" ? "Satu hari bersama Baby Mo" : "A day with Baby Mo"}
                 </h2>
@@ -242,14 +242,34 @@ export default async function HomePage({
           <Reveal>
             <div className="moment moment--pagi">
               <span aria-hidden className="sky-sun" />
-              <div className="mx-auto max-w-6xl px-5 py-12 sm:px-7 sm:py-16">
-                <div className="grid items-stretch gap-5 md:grid-cols-[0.95fr_1.05fr]">
-                  <div className="flex flex-col justify-center">
+              <div className="mx-auto max-w-6xl px-5 pb-12 pt-8 sm:px-7 sm:py-16">
+                <div className="grid gap-x-5 gap-y-4 md:grid-cols-[0.95fr_1.05fr] md:grid-rows-[1fr_auto]">
+                  <div className="md:col-start-1 md:row-start-1 md:self-end">
                     <MomentLabel icon="🌅" text={l === "id" ? "Pagi · Doa hari ini" : "Morning · Today's du'a"} />
                     <h3 className="font-display text-grad mt-3 text-[28px] font-medium leading-tight sm:text-[36px]">
                       {doaToday.title[l]}
                     </h3>
-                    <p className="mt-3 text-[15.5px] leading-relaxed text-whisper">
+                  </div>
+                  <Link
+                    href={pathFor(l, `/doa/${doaToday.slug}`)}
+                    className="lift tap group flex flex-col justify-center rounded-[28px] border border-hairline bg-paper p-6 sm:p-10 md:col-start-2 md:row-span-2 md:row-start-1"
+                  >
+                    <p
+                      dir="rtl"
+                      lang="ar"
+                      className="font-arabic text-[26px] leading-[1.9] text-ink sm:text-[38px]"
+                    >
+                      {doaToday.arabic}
+                    </p>
+                    <p className="mt-4 text-[15px] leading-relaxed text-whisper group-hover:text-ink-soft">
+                      {doaToday.translation[l]}
+                    </p>
+                    <p className="mt-3 text-[12.5px] text-whisper">
+                      — {doaToday.source.reference}
+                    </p>
+                  </Link>
+                  <div className="md:col-start-1 md:row-start-2 md:self-start">
+                    <p className="mt-1 text-[15.5px] leading-relaxed text-whisper">
                       {doaEvent
                         ? l === "id"
                           ? `Bertepatan dengan ${doaEvent.name.id} — baca bersama si kecil hari ini.`
@@ -291,24 +311,6 @@ export default async function HomePage({
                       </a>
                     </div>
                   </div>
-                  <Link
-                    href={pathFor(l, `/doa/${doaToday.slug}`)}
-                    className="lift tap group flex flex-col justify-center rounded-[28px] border border-hairline bg-paper p-8 sm:p-10"
-                  >
-                    <p
-                      dir="rtl"
-                      lang="ar"
-                      className="font-arabic text-[30px] leading-[1.9] text-ink sm:text-[38px]"
-                    >
-                      {doaToday.arabic}
-                    </p>
-                    <p className="mt-5 text-[15px] leading-relaxed text-whisper group-hover:text-ink-soft">
-                      {doaToday.translation[l]}
-                    </p>
-                    <p className="mt-4 text-[12.5px] text-whisper">
-                      — {doaToday.source.reference}
-                    </p>
-                  </Link>
                 </div>
 
                 {/* Prayer times — client-side, location-aware */}

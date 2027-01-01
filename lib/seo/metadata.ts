@@ -38,7 +38,7 @@ export function buildMetadata({
 
   const languages: Record<string, string> = {};
   for (const l of locales) languages[l] = absoluteUrl(l, path);
-  languages["x-default"] = absoluteUrl("id", path);
+  languages["x-default"] = absoluteUrl("en", path);
 
   return {
     title: fullTitle,

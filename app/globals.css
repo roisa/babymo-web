@@ -613,7 +613,7 @@ html.dark .sky-cloud { background: #2B3A48; opacity: 0.55; }
 
 /* Phones: tuck the sun/moon into the corner so they never sit on text. */
 @media (max-width: 639px) {
-  .sky-sun { left: auto; right: 4%; top: 1%; width: 52px; }
+  .sky-sun { left: auto; right: 24px; top: 22px; width: 46px; box-shadow: 0 0 0 8px rgba(251, 210, 78, 0.14), 0 0 26px rgba(251, 210, 78, 0.35); }
   .sky-moon { left: auto; right: 7%; top: 48px; width: 40px; box-shadow: inset -9px 6px 0 0 #FCEBA6; }
 }
 
