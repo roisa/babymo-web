@@ -17,6 +17,35 @@ import type { VideoOverlay } from "./types";
  * Slug-to-id mapping verified against YouTube Data API on 2026-05-27.
  */
 export const videoOverlay: Record<string, VideoOverlay> = {
+  // ── Home page row (1 Jan 2027): calm bilingual captions for the three
+  //    newest videos; the YouTube descriptions are Indonesian only. ─────
+  MzWCEuzZ5jA: {
+    // "😮 KELIHATANNYA SAMA, TAPI ADA YANG BIKIN PENASARAN! 🔍 | TEMUKAN EMOJI BABY MO EPS 33" (3:05)
+    category: "family-activities",
+    title: { id: "Temukan Emoji · Eps 33", en: "Find the Emoji · Ep 33" },
+    caption: {
+      id: "Semua emoji tampak sama, tapi satu berbeda. Amati mata, bentuk, dan warnanya bareng Baby Mo.",
+      en: "All the emojis look alike, but one is different. Look closely at the eyes, shapes and colours with Baby Mo.",
+    },
+  },
+  "0udz_eOxVFA": {
+    // "🎵 BABY MO - ALHAMDULILLAH AKU SEHAT" (1:46)
+    category: "morning-routine",
+    title: { id: "Alhamdulillah Aku Sehat", en: "Alhamdulillah, I'm Healthy" },
+    caption: {
+      id: "Lagu pagi tentang bersyukur: badan sehat dan kuat, semua nikmat dari Allah.",
+      en: "A morning song about gratitude: a healthy, strong body is a gift from Allah.",
+    },
+  },
+  O4XJcD2G1AE: {
+    // "🐣 YUK, LIHAT GAMBAR INI! ADA YANG BERUBAH! 👀 | TEMUKAN PERBEDAAN GAMBAR BABY MO EPISODE 19" (13:27)
+    category: "family-activities",
+    title: { id: "Temukan Perbedaan · Eps 19", en: "Spot the Difference · Ep 19" },
+    caption: {
+      id: "Dua gambar yang hampir sama. Cari warna, bentuk, dan benda kecil yang berubah bareng Baby Mo.",
+      en: "Two pictures that look almost the same. Find the colours, shapes and little things that changed, with Baby Mo.",
+    },
+  },
   // ── Daily doa shorts (Mei 2026) ─────────────────────────────────
   orXDAOHAKw8: {
     // "Doa Sebelum Tidur - Baby Mo" (0:32)
