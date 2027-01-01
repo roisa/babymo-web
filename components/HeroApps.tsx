@@ -33,7 +33,7 @@ const APPLE =
 export default function HeroApps({ lang }: { lang: "id" | "en" }) {
   const t = T[lang];
   const urls = [APP_STORE_URL, CRAFT_APP_URL];
-  const icons = [asset("/assets/apple-touch-icon.png"), asset("/island-craft/img/icon-180.png")];
+  const icons = [asset("/assets/baby-mo-app-icon-v1.png"), asset("/island-craft/img/icon-180.png")];
   const tints = ["from-brave-soft/90", "from-sky-soft/90"];
   return (
     <div className="mt-8 max-w-[560px]">
@@ -55,7 +55,7 @@ export default function HeroApps({ lang }: { lang: "id" | "en" }) {
                 alt=""
                 width={60}
                 height={60}
-                className="h-[60px] w-[60px] rounded-[15px] shadow-[0_6px_14px_-6px_rgba(0,0,0,0.35)] ring-1 ring-black/5 sm:h-[68px] sm:w-[68px] sm:rounded-[17px]"
+                className="h-[60px] w-[60px] rounded-[14px] shadow-[0_6px_14px_-6px_rgba(0,0,0,0.35)] ring-1 ring-black/5 sm:h-[68px] sm:w-[68px] sm:rounded-[16px]"
               />
               <span className="mt-3 block font-display text-[18px] font-semibold leading-tight text-ink sm:text-[20px]">{a.name}</span>
               <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{a.tag}</span>
