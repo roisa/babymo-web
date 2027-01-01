@@ -22,7 +22,6 @@ import { HeroAura } from "@/components/HeroAura";
 import { VideoSection } from "@/components/video/VideoSection";
 import { SavedHomeSection } from "@/components/SavedShelf";
 import { BookmarkButton } from "@/components/BookmarkButton";
-import { PrayerWidget } from "@/components/PrayerWidget";
 import { MascotGreeting } from "@/components/MascotGreeting";
 import { HeroMascot } from "@/components/HeroMascot";
 import { Star8, StarDivider } from "@/components/Star8";
@@ -313,10 +312,6 @@ export default async function HomePage({
                   </div>
                 </div>
 
-                {/* Prayer times — client-side, location-aware */}
-                <div className="mx-auto mt-8 max-w-2xl">
-                  <PrayerWidget locale={l} />
-                </div>
               </div>
             </div>
           </Reveal>

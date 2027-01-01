@@ -2,7 +2,7 @@
   "name": "babymo-web",
   "version": "0.1.0",
   "private": true,
-  "description": "Baby Mo \u2014 Islamic parenting knowledge platform for Indonesian Muslim families.",
+  "description": "Baby Mo — Islamic parenting knowledge platform for Indonesian Muslim families.",
   "scripts": {
     "dev": "next dev",
     "og": "node scripts/generate-og.mjs",
@@ -20,7 +20,6 @@
     "build:rekam-cerita": "tsx scripts/build-rekam-cerita.ts"
   },
   "dependencies": {
-    "adhan": "^4.4.3",
     "jspdf": "^2.5.2",
     "next": "15.5.18",
     "react": "19.0.0",
