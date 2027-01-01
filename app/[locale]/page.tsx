@@ -38,6 +38,7 @@ import {
   currentHijriMonth,
 } from "@/lib/islamic-calendar";
 import { labelize } from "@/lib/labelize";
+import { CraftPromo } from "@/components/CraftPromo";
 import { StoryArt } from "@/components/story-art/StoryArt";
 import { illusFor } from "@/lib/cerita/illus";
 import { ageOf } from "@/lib/cerita/series";
@@ -425,7 +426,13 @@ export default async function HomePage({
 
         {/* Both apps live in the hero (HeroApps) and web games in Daytime, so the
             old "two ways to play" block is no longer repeated here (iPhone audit,
-            1 Jan 2027: it added ~1.8 screens). It stays on /permainan. */}
+            1 Jan 2027: it added ~1.8 screens). It stays on /permainan.
+            BabyMo Craft gets its own band (owner, 1 Jan 2027). */}
+        <div className="mx-auto max-w-6xl px-5 pt-4 sm:px-7">
+          <Reveal>
+            <CraftPromo lang={l} />
+          </Reveal>
+        </div>
 
         {/* ── TERSIMPAN UNTUKMU — only renders if user has saves ── */}
         <SavedHomeSection locale={l} />

@@ -23,6 +23,7 @@ import { getAllDzikir } from "@/lib/content/dzikir";
 import { getAllBacaanSholat } from "@/lib/content/bacaan-sholat";
 import { getAllPuasa } from "@/lib/content/puasa";
 import { currentHijriMonth, getCurrentIslamicEvent } from "@/lib/islamic-calendar";
+import { CraftPromo } from "@/components/CraftPromo";
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -212,6 +213,9 @@ export default async function LearnHub({
             </li>
           </ul>
         </section>
+
+        {/* ── BabyMo Craft: letters, Iqro and prayer as an island game ── */}
+        <CraftPromo lang={l} className="mt-16" />
 
         {/* ── This Hijri month ── */}
         <section className="mt-16">
