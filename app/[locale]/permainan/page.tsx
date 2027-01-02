@@ -15,7 +15,7 @@ import { AppIcon } from "@/components/AppIcon";
 import { ParentPanel } from "@/components/ParentPanel";
 import { GAME_GROUPS, GAME_PROMO } from "@/lib/content/game-promo";
 import { asset } from "@/lib/i18n/config";
-import { TwoWays } from "@/components/TwoWays";
+import { AppWorld, CraftWorld, MoGamesWorld, WebHead, WorldTiles } from "@/components/games/PlayWorlds";
 
 const HUB = "https://play.babymo.id/";
 
@@ -124,8 +124,8 @@ export default async function GamesIndex({
           title={l === "id" ? "Ayo main bareng Baby Mo!" : "Let's play with Baby Mo!"}
           sub={
             l === "id"
-              ? `${games.length} game islami untuk belajar doa, huruf Arab, dan akhlak baik — gratis dimainkan di browser, sambil tertawa.`
-              : `${games.length} Islamic games for learning du'as, Arabic letters and good character — free to play in the browser, while laughing.`
+              ? `${games.length} game islami gratis di browser, aplikasi Baby Mo dan BabyMo Craft untuk iPhone & iPad, plus koleksi Mo Games. Belajar doa, huruf hijaiyah, dan akhlak baik sambil tertawa.`
+              : `${games.length} free Islamic games in the browser, the Baby Mo and BabyMo Craft apps for iPhone & iPad, and the Mo Games collection. Learn du'as, hijaiyah letters and good character while laughing.`
           }
         >
           <a href={HUB} target="_blank" rel="noopener" className="sec-btn tap inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14.5px] font-bold">
@@ -141,6 +141,15 @@ export default async function GamesIndex({
             </li>
           ))}
         </ul>
+
+        {/* ── The worlds (owner, 2 Jan 2027): the app, BabyMo Craft and the newest Mo Games, each with video ── */}
+        <WorldTiles l={l} />
+        <AppWorld l={l} />
+        <CraftWorld l={l} />
+        <MoGamesWorld l={l} />
+
+        {/* ── The free web games ── */}
+        <WebHead l={l} />
 
         {/* ── Spotlight: start here ── */}
         {spotlight && (
@@ -165,37 +174,6 @@ export default async function GamesIndex({
             </div>
           </section>
         )}
-
-        {/* ── Mo Games: the collection at babymo.id/mogames/ (its own site, copied in by deploy.yml) ── */}
-        <section className="mb-16 overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#E85A00,#CC6400_55%,#138A28)] p-6 text-white [text-shadow:0_1px_2px_rgba(0,0,0,.22)] sm:p-10" aria-labelledby="mogames">
-          <div className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset("/mogames/brand/icon-512.png")}
-              alt=""
-              width={168}
-              height={168}
-              className="mx-auto h-32 w-32 rounded-[28%] shadow-[0_18px_36px_-14px_rgba(0,0,0,.45)] sm:h-40 sm:w-40"
-            />
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/25 px-3 py-1 text-[13px] font-bold">
-                🎮 {l === "id" ? "Koleksi game Baby Mo" : "The Baby Mo game collection"}
-              </p>
-              <h2 id="mogames" className="font-display mt-3 text-[32px] leading-tight sm:text-[40px]">Mo Games</h2>
-              <p className="font-display mt-2 text-[20px] leading-snug">
-                {l === "id" ? "25 game islami dalam satu tempat." : "25 Islamic games in one place."}
-              </p>
-              <p className="mt-2 max-w-xl text-[15.5px] leading-relaxed text-white/95">
-                {l === "id"
-                  ? "Puzzle, menggambar, musik, memanah, memancing, ular tangga dan lainnya, bersama Baby Mo dan Baby Ais. Mulai dengan Bismillah, berhenti saat waktu sholat, tanpa iklan."
-                  : "Puzzles, drawing, music, archery, fishing, snakes and ladders and more, with Baby Mo and Baby Ais. Start with Bismillah, pause at prayer time, no ads."}
-              </p>
-              <a href={asset("/mogames/")} className="tap mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15.5px] font-bold text-[#E05A00] shadow-[0_10px_24px_-12px_rgba(0,0,0,.45)]">
-                ▶ {l === "id" ? "Main Mo Games" : "Play Mo Games"}
-              </a>
-            </div>
-          </div>
-        </section>
 
         {/* ── Games grouped by what children learn ── */}
         {GAME_GROUPS.map((grp) => {
@@ -239,8 +217,6 @@ export default async function GamesIndex({
           );
         })}
 
-        {/* ── Two ways to play: the web games here, the full experience in the iOS app ── */}
-        <TwoWays lang={l} bare />
 
         {/* ── For parents ── */}
         <ParentPanel locale={l} hint={l === "id" ? "Kenapa game Baby Mo aman untuk si kecil" : "Why Baby Mo games are safe for little ones"}>
