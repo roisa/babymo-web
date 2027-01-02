@@ -39,6 +39,17 @@ function Checks({ items }: { items: string[] }) {
   );
 }
 
+/** Featured Mo Games (owner, 2 Jan 2027: "not just new but also the featured games, like the
+ *  sunnah archery game"). Lines follow each game's own start screen. */
+const FEAT_MO: { dir: string; name: string; age: string; id: string; en: string }[] = [
+  { dir: "MoArchery", name: "Mo Archery", age: "3+", id: "Memanah, olahraga yang dianjurkan Rasulullah \uFDFA. Tarik busur, pecahkan rintangan: 100 level di 10 dunia, plus Celengan Sedekah.", en: "Archery, a sport the Prophet \uFDFA encouraged. Pull back the bow and break the barriers: 100 levels in 10 worlds, plus a Sadaqah Jar." },
+  { dir: "MoJourney", name: "Journey to Jannah", age: "3+", id: "Lari dan lompat bersama Baby Mo & Baby Ais dalam perjalanan ke masjid.", en: "Run and jump with Baby Mo & Baby Ais on the walk to the masjid." },
+  { dir: "BabyMoMusic", name: "Baby Mo Music", age: "1+", id: "Piano, drum, rebana, angklung, dan lainnya. Dimulai dengan Bismillah.", en: "Piano, drums, daff, angklung and more. It starts with Bismillah." },
+  { dir: "MoFishing", name: "Mo Fishing", age: "5+", id: "Lempar kail, sentak, dan gulung ikannya, dari kolam sampai lautan.", en: "Throw the hook, strike and reel in the fish, from the pond to the ocean." },
+  { dir: "MoColorAndDraw", name: "Mo Color & Draw", age: "3+", id: "Warnai Mo & teman-teman, masjid, hewan dalam Al-Qur\u2019an, atau ketuk Magic!", en: "Colour Mo & friends, the masjid, animals in the Qur\u2019an, or tap Magic!" },
+  { dir: "SnakesAndLadders", name: "Snakes and Ladders", age: "3+", id: "Lempar dadu, naiki tangga, hati-hati ular. Seru dimainkan sekeluarga.", en: "Roll the dice, climb the ladders, mind the snakes. Fun for the whole family." },
+];
+
 /** The newest Mo Games (folders in roisa/mogames, added 16–17 Dec 2026). Lines from the Mo Games home page. */
 const NEW_MO: { dir: string; name: string; id: string; en: string }[] = [
   { dir: "MoKiteFight", name: "Mo Kite Fight", id: "Adu layangan: putuskan benang lawan", en: "Layangan: cut the other kites' strings" },
@@ -57,7 +68,7 @@ const T = {
     tiles: [
       ["#app", "/assets/baby-mo-app-icon-v1.png", "Aplikasi Baby Mo", "Doa, sholat, cerita & 19 game · offline"],
       ["#craft", "/assets/craft/icon-v1.png", "BabyMo Craft", "Petualangan pulau: hijaiyah & Iqro"],
-      ["#mogames", "/mogames/brand/icon-512.png", "Mo Games", "25 game seru, ada 8 yang baru"],
+      ["#mogames", "/mogames/brand/icon-512.png", "Mo Games", "25 game seru: memanah, musik & yang baru"],
       ["#web", "", "Game di browser", "Gratis, langsung main"],
     ],
     appEy: "iPhone · iPad · Apple Watch",
@@ -73,8 +84,13 @@ const T = {
     crList: ["28 huruf hijaiyah", "Iqro & surat pendek", "Wudhu & sholat", "Bahasa Inggris & berhitung"],
     crMore: "Lihat BabyMo Craft",
     moEy: "Koleksi game Baby Mo",
-    moH: "Baru di Mo Games",
-    moS: "25 game seru bersama Baby Mo dan Baby Ais, langsung di browser: puzzle, musik, memanah, memancing, dan kini adu layangan, kelereng, biliar, dan lainnya. Selalu dimulai dengan Bismillah.",
+    moH: "Mo Games: main dengan cara islami",
+    moS: "25 game seru bersama Baby Mo dan Baby Ais, langsung di browser. Setiap game dimulai dengan Bismillah, dan saat waktu sholat tiba, game berhenti sejenak mengajak sholat dulu.",
+    moChips: ["Berhenti saat waktu sholat", "Tanpa iklan", "Tanpa data", "Bisa offline"],
+    moFeat: "Pilihan",
+    moFeatH: "Game pilihan",
+    moNewH: "Baru di Mo Games",
+    moAge: "Usia",
     moNew: "Baru",
     moPlay: "Main Mo Games",
     webH: "Game Baby Mo di browser",
@@ -85,7 +101,7 @@ const T = {
     tiles: [
       ["#app", "/assets/baby-mo-app-icon-v1.png", "Baby Mo app", "Du'as, prayer, stories & 19 games · offline"],
       ["#craft", "/assets/craft/icon-v1.png", "BabyMo Craft", "An island adventure: letters & Iqro"],
-      ["#mogames", "/mogames/brand/icon-512.png", "Mo Games", "25 fun games, 8 of them new"],
+      ["#mogames", "/mogames/brand/icon-512.png", "Mo Games", "25 fun games: archery, music & new ones"],
       ["#web", "", "Browser games", "Free, play straight away"],
     ],
     appEy: "iPhone · iPad · Apple Watch",
@@ -101,8 +117,13 @@ const T = {
     crList: ["28 hijaiyah letters", "Iqro & short surahs", "Wudu & prayer", "English & maths"],
     crMore: "See BabyMo Craft",
     moEy: "The Baby Mo game collection",
-    moH: "New in Mo Games",
-    moS: "25 fun games with Baby Mo and Baby Ais, right in the browser: puzzles, music, archery, fishing, and now kite fights, marbles, billiards and more. Every game starts with Bismillah.",
+    moH: "Mo Games: play the Islamic way",
+    moS: "25 fun games with Baby Mo and Baby Ais, right in the browser. Every game starts with Bismillah, and when it is time to pray, the game pauses and invites everyone to pray first.",
+    moChips: ["Pauses at prayer time", "No ads", "No data collected", "Works offline"],
+    moFeat: "Featured",
+    moFeatH: "Featured games",
+    moNewH: "New in Mo Games",
+    moAge: "Ages",
     moNew: "New",
     moPlay: "Play Mo Games",
     webH: "Baby Mo games in the browser",
@@ -221,8 +242,48 @@ export function MoGamesWorld({ l }: { l: Locale }) {
         </div>
       </div>
       <p className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,.22)]">{t.moS}</p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {t.moChips.map((c) => (
+          <li key={c} className="rounded-full bg-white/20 px-3 py-1 text-[13px] font-bold">✓ {c}</li>
+        ))}
+      </ul>
 
-      <ul className="-mx-6 mt-6 flex snap-x gap-3.5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+      <h3 className="font-display mt-8 text-[22px] leading-tight [text-shadow:0_1px_2px_rgba(0,0,0,.22)] sm:text-[26px]">⭐ {t.moFeatH}</h3>
+      <ul className="-mx-6 mt-4 flex snap-x gap-3.5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
+        {FEAT_MO.map((g) => {
+          const slug = g.dir.toLowerCase();
+          return (
+            <li key={g.dir} className="w-[82%] shrink-0 snap-start sm:w-auto">
+              <a href={asset(`/mogames/${g.dir}/`)} className="tap lift group block h-full overflow-hidden rounded-[22px] bg-paper text-ink shadow-[0_16px_30px_-18px_rgba(0,0,0,.5)]">
+                <span className="relative block">
+                  <video
+                    className="block aspect-[720/332] h-auto w-full bg-[#1d3b52] object-cover"
+                    src={asset(`/games/video/mogames/${slug}-v1.mp4`)}
+                    poster={asset(`/games/video/mogames/${slug}-v1.webp`)}
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    aria-label={g.name}
+                    data-autoplay=""
+                  />
+                  <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-0.5 text-[12px] font-extrabold text-[#C2410C] shadow">⭐ {t.moFeat}</span>
+                </span>
+                <span className="block p-4">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="text-[17px] font-bold leading-tight">{g.name}</span>
+                    <span className="shrink-0 rounded-full bg-[var(--color-sun-soft)] px-2 py-0.5 text-[12px] font-bold text-[var(--color-sun-deep)]">{t.moAge} {g.age}</span>
+                  </span>
+                  <span className="mt-1.5 block text-[14px] leading-snug text-ink-soft">{g[l]}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <h3 className="font-display mt-8 text-[22px] leading-tight [text-shadow:0_1px_2px_rgba(0,0,0,.22)] sm:text-[26px]">✨ {t.moNewH}</h3>
+      <ul className="-mx-6 mt-4 flex snap-x gap-3.5 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
         {NEW_MO.map((g) => {
           const slug = g.dir.toLowerCase();
           return (
